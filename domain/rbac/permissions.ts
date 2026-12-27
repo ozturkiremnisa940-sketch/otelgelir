@@ -108,7 +108,14 @@ export const PERMISSIONS = {
   SECURITY_KEY_ROTATE: "security.key.rotate",
   SECURITY_BACKUP_DRILL: "security.backup.drill",
   SECURITY_INCIDENT_MANAGE: "security.incident.manage",
-  SECURITY_DATA_GOVERNANCE: "security.governance.manage"
+  SECURITY_DATA_GOVERNANCE: "security.governance.manage",
+
+  // Faz 15: Pilot, Demo ve Pazarlama
+  PILOT_READ: "pilot.hub.read",
+  PILOT_DEMO_RESET: "pilot.demo.reset",
+  PILOT_BASELINE_MANAGE: "pilot.baseline.manage",
+  PILOT_FEEDBACK_WRITE: "pilot.feedback.write",
+  MARKETING_LEAD_MANAGE: "marketing.lead.manage"
 } as const satisfies Record<string, PermissionCode>;
 
 export type KnownPermission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -239,7 +246,10 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.SECURITY_BACKUP_DRILL, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.SECURITY_INCIDENT_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.DASHBOARD_SCHEDULE_MANAGE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.DASHBOARD_FX_MANAGE, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.DASHBOARD_FX_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PILOT_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PILOT_BASELINE_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PILOT_FEEDBACK_WRITE, conditions: { requireSameProperty: true } }
     ]
   },
   FRONT_DESK: {

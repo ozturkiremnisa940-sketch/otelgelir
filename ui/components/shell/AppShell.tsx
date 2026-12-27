@@ -58,6 +58,8 @@ export function AppShell({
     { href: "/channels", icon: "⇄", label: t.shell.nav.channels },
     { href: "/energy", icon: "⚡", label: t.shell.nav.energy },
     { href: "/security", icon: "🛡", label: t.shell.nav.security },
+    { href: "/pilot", icon: "🚀", label: t.shell.nav.pilot },
+    { href: "/landing", icon: "✦", label: t.shell.nav.landing },
     { href: "/admin", icon: "⚙", label: t.shell.nav.admin },
     { href: "/ui-kit", icon: "◈", label: t.shell.nav.uiKit },
     { href: "/sessions", icon: "⌘", label: t.sessions.title },

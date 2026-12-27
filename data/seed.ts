@@ -1,4 +1,5 @@
 import { ROLE_TEMPLATES } from "@/domain/rbac/permissions";
+import { generateTwelveMonthDemoSeries } from "@/domain/pilot/pilot-rules";
 import type { PropertySettingsValue } from "@/domain/auth/types";
 import type { UUID } from "@/domain/shared/types";
 import type {
@@ -2944,6 +2945,120 @@ export const PHASE14_DEMO_DATA = {
       legalHold: true,
       lastPurgedAtUtc: null,
       nextReviewAtUtc: "2027-12-31T00:00:00.000Z"
+    }
+  ]
+};
+
+export const PHASE15_DEMO_DATA = {
+  twelveMonthSeries: generateTwelveMonthDemoSeries(2026, 60),
+  baselines: [
+    {
+      id: "pilot-base-a1-0",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      label: "Pilot Öncesi Başlangıç (Eski Sistem)",
+      measuredAtDate: "2026-11-01" as const,
+      pilotStatus: "BASELINE" as const,
+      fbWasteRateBps: 780, // %7,80
+      energyCostPerOccupiedRoomMinor: 14_200, // 142 TL/dolu oda
+      adrMinor: 315_000, // 3.150 TL
+      revparMinor: 226_800, // 2.268 TL
+      monthCloseDurationMinutes: 480, // 8 saat
+      parallelRunMatchRateBps: 0,
+      rollbackPlanReady: true,
+      rollbackTriggerNotes: "İlk 14 gün eski PMS paralel çalışır; %99.5 mutabakat altında geçiş durdurulur.",
+      version: 1
+    },
+    {
+      id: "pilot-base-a1-1",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      label: "Pilot 4. Hafta (Paralel Çalışma)",
+      measuredAtDate: "2026-12-27" as const,
+      pilotStatus: "PARALLEL_RUN" as const,
+      fbWasteRateBps: 490, // %4,90 (-290 bps)
+      energyCostPerOccupiedRoomMinor: 11_800, // 118 TL/dolu oda
+      adrMinor: 342_000, // 3.420 TL
+      revparMinor: 266_760, // 2.667,60 TL
+      monthCloseDurationMinutes: 115, // 1 saat 55 dk
+      parallelRunMatchRateBps: 9980, // %99,80
+      rollbackPlanReady: true,
+      rollbackTriggerNotes: "Geri dönüş planı hazır: günlük CSV/JSON anlık görüntüsü + son 24 saat yevmiye yedeklemesi.",
+      version: 2
+    },
+    {
+      id: "pilot-base-b1-0",
+      tenantId: TENANT_B,
+      propertyId: PROP_B1,
+      label: "B Oteli Pilot Başlangıç",
+      measuredAtDate: "2026-12-01" as const,
+      pilotStatus: "BASELINE" as const,
+      fbWasteRateBps: 650,
+      energyCostPerOccupiedRoomMinor: 13_000,
+      adrMinor: 280_000,
+      revparMinor: 196_000,
+      monthCloseDurationMinutes: 360,
+      parallelRunMatchRateBps: 0,
+      rollbackPlanReady: true,
+      rollbackTriggerNotes: "Eski sistem salt-okunur modda tutulur.",
+      version: 1
+    }
+  ],
+  feedbacks: [
+    {
+      id: "fb-pilot-1",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      authorUserId: USER_A_DESK,
+      roleCode: "FRONT_DESK" as const,
+      moduleCode: "PMS",
+      severity: "INFO" as const,
+      rating: 5 as const,
+      comment: "Sürükle-bırak oda takvimi ve klavye kısayolları yoğun check-in saatinde çok hızlandırdı.",
+      status: "TRIAGED" as const,
+      createdAtUtc: "2026-12-26T14:20:00.000Z"
+    },
+    {
+      id: "fb-pilot-2",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      authorUserId: USER_A_ACCOUNTANT,
+      roleCode: "ACCOUNTANT" as const,
+      moduleCode: "FINANCE",
+      severity: "IMPROVEMENT" as const,
+      rating: 4 as const,
+      comment: "Mizan satırından kaynak adisyona tek tıkla inmek ay sonu kapanışını 8 saatten 2 saatin altına düşürdü.",
+      status: "OPEN" as const,
+      createdAtUtc: "2026-12-27T09:10:00.000Z"
+    }
+  ],
+  resetLogs: [
+    {
+      id: "demo-rst-a1-1",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      triggeredByUserId: USER_A_ADMIN,
+      triggeredAtUtc: "2026-12-27T08:00:00.000Z",
+      monthsGenerated: 12,
+      totalReservationsSeeded: 794,
+      totalFolioEntriesSeeded: 2382,
+      status: "COMPLETED" as const
+    }
+  ],
+  demoLeads: [
+    {
+      id: "lead-a1-1",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      hotelName: "Akdeniz Yıldızı Resort",
+      contactName: "Selin Kaya",
+      contactEmail: "selin@akdenizyildizi.example",
+      contactPhone: "+90 532 000 11 22",
+      roomCount: 85,
+      interestedPackage: "KURUMSAL" as const,
+      notes: "RMS ve enerji kaçak radarı için 7 dakikalık canlı demo talep edildi.",
+      status: "DEMO_SCHEDULED" as const,
+      createdAtUtc: "2026-12-26T11:30:00.000Z"
     }
   ]
 };

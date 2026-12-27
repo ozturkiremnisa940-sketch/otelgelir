@@ -32,6 +32,8 @@ export const MESSAGES = {
         energy: "Enerji",
         dashboard: "Yönetim Dashboard",
         security: "Güvenlik & Yedekleme",
+        pilot: "Pilot & Demo",
+        landing: "Tanıtım & Paketler",
         admin: "Yönetim",
         uiKit: "UI Kit Vitrini"
       }
@@ -406,6 +408,32 @@ export const MESSAGES = {
         notifyKvkk: "KVKK Bildirimi İşaretle"
       },
       empty: "Bu görünümde güvenlik veya tatbikat kaydı bulunamadı."
+    },
+    pilot: {
+      title: "Pilot Operasyon ve Demo Merkezi",
+      subtitle: "12 aylık gerçekçi demo verisi, tek tuşla sıfırlama, rol bazlı tur, başlangıç ölçümü, paralel çalışma ve 7 dakikalık sunum",
+      tabs: {
+        demo: "12 Aylık Demo & Sıfırlama",
+        tour: "Rol Turu & Kılavuz",
+        baseline: "Pilot Ölçümü & Geri Dönüş",
+        scenario: "7 Dakikalık Sunum",
+        feedback: "Pilot Geri Bildirimi"
+      },
+      actions: {
+        resetDemo: "Tek Tuşla Demo Verisini Sıfırla",
+        submitFeedback: "Geri Bildirim Gönder"
+      },
+      empty: "Bu görünümde pilot kaydı bulunamadı."
+    },
+    landing: {
+      title: "OtelOS — Otel İşletme ve Kârlılık Platformu",
+      subtitle: "Ciroyu değil net kârı yönetin: 9 entegre modül, tek veri omurgası, sıfır kör nokta",
+      tabs: {
+        overview: "Değer Vaadi & 9 Modül",
+        packages: "Paketler",
+        roi: "ROI Hesaplayıcı",
+        demoRequest: "Demo Talebi"
+      }
     }
   },
   en: {
@@ -439,6 +467,8 @@ export const MESSAGES = {
         energy: "Energy",
         dashboard: "Executive Dashboard",
         security: "Security & Backup",
+        pilot: "Pilot & Demo",
+        landing: "Showcase & Pricing",
         admin: "Admin",
         uiKit: "UI Kit Showcase"
       }
@@ -813,6 +843,32 @@ export const MESSAGES = {
         notifyKvkk: "Mark KVKK Notified"
       },
       empty: "No security or drill records in this view."
+    },
+    pilot: {
+      title: "Pilot Operations & Demo Hub",
+      subtitle: "12-month realistic demo data, one-click reset, role onboarding tour, baseline measurement, parallel run and 7-minute pitch",
+      tabs: {
+        demo: "12-Month Demo & Reset",
+        tour: "Role Tour & Guide",
+        baseline: "Pilot Baseline & Rollback",
+        scenario: "7-Minute Presentation",
+        feedback: "Pilot Feedback"
+      },
+      actions: {
+        resetDemo: "One-Click Reset Demo Data",
+        submitFeedback: "Submit Feedback"
+      },
+      empty: "No pilot records found in this view."
+    },
+    landing: {
+      title: "OtelOS — Hotel Operations & Profitability Platform",
+      subtitle: "Manage net profit, not just top-line revenue: 9 integrated modules, single data backbone",
+      tabs: {
+        overview: "Value Prop & 9 Modules",
+        packages: "Packages",
+        roi: "ROI Calculator",
+        demoRequest: "Request Demo"
+      }
     }
   }
 } as const;

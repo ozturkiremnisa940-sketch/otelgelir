@@ -55,7 +55,11 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       path.resolve(process.cwd(), "service/db/migrations/0012_phase14_security_performance_backup.sql"),
       "utf8"
     );
-    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}\n${migration07}\n${migration08}\n${migration09}\n${migration10}\n${migration11}\n${migration12}`;
+    const migration13 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0013_phase15_pilot_demo_marketing.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}\n${migration07}\n${migration08}\n${migration09}\n${migration10}\n${migration11}\n${migration12}\n${migration13}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
@@ -225,7 +229,11 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       security_key_versions: [{ tenantId: tenantA }, { tenantId: tenantB }],
       backup_restore_drills: [{ tenantId: tenantA }, { tenantId: tenantB }],
       security_incidents: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      data_governance_records: [{ tenantId: tenantA }, { tenantId: tenantB }]
+      data_governance_records: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      pilot_baseline_measurements: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      pilot_feedback_entries: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      demo_reset_logs: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      marketing_demo_leads: [{ tenantId: tenantA }, { tenantId: tenantB }]
     };
 
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>

@@ -114,3 +114,12 @@
 - `ui/next.config.ts`, `.github/workflows/ci.yml`, `tests/perf/k6-load-soak-stress.js` ve `docs/GUVENLIK_VE_OLAY_MUDAHALE.md`: CSP/HSTS/X-Frame-Options başlıkları, CI güvenlik adımı, k6 load/soak/stress senaryoları ve tatbikat raporu (412 sn) eklendi.
 - `ui/app/security/page.tsx`, `ui/components/shell/AppShell.tsx`, `ui/i18n/messages.ts`, `data/seed.ts` (`PHASE14_DEMO_DATA`), `tests/security/security-performance-backup.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` tamamlandı.
 - Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+
+
+## Faz 15 — Pilot, Demo ve Pazarlama (2026-12-27)
+- `domain/pilot/` (`types.ts`, `pilot-rules.ts`) ve `domain/rbac/permissions.ts`: Temel/Pro/Kurumsal paket katmanları, 9 modül vitrini, 8 adımlı 7 dakikalık sunum senaryosu, 6 rol için ilk kullanım turu/kılavuzu, varsayımları açık ROI hesaplayıcısı (kuruş tamsayı), 12 aylık mevsimsel demo veri üreticisi ve pilot başlangıç/paralel çalışma karşılaştırması eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0013_phase15_pilot_demo_marketing.sql`: `pilot_baseline_measurements`, `pilot_feedback_entries`, `demo_reset_logs` ve `marketing_demo_leads` tabloları `FORCE ROW LEVEL SECURITY` ile eklendi.
+- `service/pilot/pilot-demo-service.ts`: tek tuşla idempotent demo sıfırlama, başlangıç ölçümü ve paralel çalışma durum güncellemesi (optimistic locking), pilot geri bildirimi ve demo talebi servisleri RBAC, tenant izolasyonu ve audit log ile yazıldı.
+- `ui/app/pilot/page.tsx`, `ui/app/landing/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: Pilot & Demo Merkezi (12 aylık seri, tek tuşla sıfırlama, rol rehberi, başlangıç ölçümü & geri dönüş planı, 7 dk sunum, geri bildirim; yükleniyor/boş/hata/yetkisiz durumları) ve Tanıtım Sitesi (9 modül, paketler, ROI hesaplayıcı, demo talebi) TR/EN desteğiyle eklendi.
+- `data/seed.ts` (`PHASE15_DEMO_DATA`), `tests/pilot/pilot-demo-marketing.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.

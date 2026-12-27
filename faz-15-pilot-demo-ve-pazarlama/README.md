@@ -4,13 +4,13 @@
 
 **Bağımlılık:** Faz 14
 
-- [ ] Tanıtım sitesi: değer vaadi, 9 modül, ekran görüntüleri, demo talebi
-- [ ] 12 aylık gerçekçi demo verisi ve tek tuşla sıfırlama
-- [ ] Rol bazlı ilk kullanım turu ve kullanım kılavuzu
-- [ ] Pilot öncesi başlangıç ölçümü: fire oranı, enerji/dolu oda, ADR, RevPAR, kapanış süresi
-- [ ] Paralel çalışma, geri dönüş planı, pilot geri bildirimi
-- [ ] Paketler: Temel (PMS, POS, Yönetim), Pro (+F&B, Finans, Kanal), Kurumsal (+RMS, Enerji, çoklu tesis)
-- [ ] Yatırım getirisi hesaplayıcısı (varsayımlar açıkça yazılı)
+- [x] Tanıtım sitesi: değer vaadi, 9 modül, ekran görüntüleri, demo talebi
+- [x] 12 aylık gerçekçi demo verisi ve tek tuşla sıfırlama
+- [x] Rol bazlı ilk kullanım turu ve kullanım kılavuzu
+- [x] Pilot öncesi başlangıç ölçümü: fire oranı, enerji/dolu oda, ADR, RevPAR, kapanış süresi
+- [x] Paralel çalışma, geri dönüş planı, pilot geri bildirimi
+- [x] Paketler: Temel (PMS, POS, Yönetim), Pro (+F&B, Finans, Kanal), Kurumsal (+RMS, Enerji, çoklu tesis)
+- [x] Yatırım getirisi hesaplayıcısı (varsayımlar açıkça yazılı)
 
 ### 7 dakikalık sunum senaryosu
 1. Genel müdür ekranı: "Ciro yüksek, peki kâr nerede?"
@@ -23,10 +23,10 @@
 8. Başka otelin kullanıcısı bu verileri göremez
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

@@ -776,7 +776,11 @@ export const TENANT_SCOPED_TABLES = [
   "security_key_versions",
   "backup_restore_drills",
   "security_incidents",
-  "data_governance_records"
+  "data_governance_records",
+  "pilot_baseline_measurements",
+  "pilot_feedback_entries",
+  "demo_reset_logs",
+  "marketing_demo_leads"
 ] as const;
 
 /**
@@ -3188,5 +3192,116 @@ export const dataGovernanceRecords = pgTable(
       name: "fk_data_gov_tenant_property"
     }),
     uniqueIndex("uq_data_gov_asset").on(t.tenantId, t.propertyId, t.assetName)
+  ]
+);
+
+/**
+ * Faz 15: Pilot öncesi başlangıç ölçümü, paralel çalışma ve geri dönüş planı.
+ */
+export const pilotBaselineMeasurements = pgTable(
+  "pilot_baseline_measurements",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    label: text("label").notNull(),
+    measuredAtDate: text("measured_at_date").notNull(),
+    pilotStatus: text("pilot_status").notNull(),
+    fbWasteRateBps: integer("fb_waste_rate_bps").notNull(),
+    energyCostPerOccupiedRoomMinor: integer("energy_cost_per_occupied_room_minor").notNull(),
+    adrMinor: integer("adr_minor").notNull(),
+    revparMinor: integer("revpar_minor").notNull(),
+    monthCloseDurationMinutes: integer("month_close_duration_minutes").notNull(),
+    parallelRunMatchRateBps: integer("parallel_run_match_rate_bps").notNull().default(0),
+    rollbackPlanReady: boolean("rollback_plan_ready").notNull().default(true),
+    rollbackTriggerNotes: text("rollback_trigger_notes").notNull().default(""),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_pilot_baseline_tenant_property"
+    })
+  ]
+);
+
+/**
+ * Faz 15: Pilot kullanıcı geri bildirimleri.
+ */
+export const pilotFeedbackEntries = pgTable(
+  "pilot_feedback_entries",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    authorUserId: uuid("author_user_id").notNull(),
+    roleCode: text("role_code").notNull(),
+    moduleCode: text("module_code").notNull(),
+    severity: text("severity").notNull(),
+    rating: integer("rating").notNull(),
+    comment: text("comment").notNull(),
+    status: text("status").notNull().default("OPEN"),
+    createdAtUtc: timestamp("created_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_pilot_feedback_tenant_property"
+    })
+  ]
+);
+
+/**
+ * Faz 15: Tek tuşla demo sıfırlama ve 12 aylık veri üretim kayıtları.
+ */
+export const demoResetLogs = pgTable(
+  "demo_reset_logs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    triggeredByUserId: uuid("triggered_by_user_id").notNull(),
+    triggeredAtUtc: timestamp("triggered_at_utc", { withTimezone: true }).notNull().defaultNow(),
+    monthsGenerated: integer("months_generated").notNull(),
+    totalReservationsSeeded: integer("total_reservations_seeded").notNull(),
+    totalFolioEntriesSeeded: integer("total_folio_entries_seeded").notNull(),
+    status: text("status").notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_demo_reset_tenant_property"
+    })
+  ]
+);
+
+/**
+ * Faz 15: Tanıtım sitesi demo talepleri.
+ */
+export const marketingDemoLeads = pgTable(
+  "marketing_demo_leads",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    hotelName: text("hotel_name").notNull(),
+    contactName: text("contact_name").notNull(),
+    contactEmail: text("contact_email").notNull(),
+    contactPhone: text("contact_phone").notNull(),
+    roomCount: integer("room_count").notNull(),
+    interestedPackage: text("interested_package").notNull(),
+    notes: text("notes").notNull().default(""),
+    status: text("status").notNull().default("NEW"),
+    createdAtUtc: timestamp("created_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_marketing_leads_tenant_property"
+    })
   ]
 );
