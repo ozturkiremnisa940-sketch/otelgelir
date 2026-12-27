@@ -31,3 +31,11 @@
 - `data/seed.ts` (`PHASE4_DEMO_DATA`), `ui/i18n/messages.ts` (TR/EN) ve `tests/admin/` + `tests/isolation/rls-and-tenant.test.ts` güncellendi.
 - Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` henüz yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
 
+## Faz 5 — Modül 1A: PMS Oda Envanteri ve Rezervasyon (2026-12-27)
+- `domain/pms/` (`types.ts`, `inventory.ts`, `reservation.ts`, `guest.ts`) ve `domain/rbac/permissions.ts`: oda tipi/fiziksel oda/kat/bölge/özellik, tarih bazlı envanter ve overbooking hesabı, 6 rezervasyon durumu, gecelik fiyat dökümü, iptal/no-show cezası, depozito, grup bloku, KVKK rızalı misafir profili, mükerrer birleştirme ve pickup değişiklik geçmişi eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0003_phase5_pms_inventory_reservations.sql`: `room_inventory_daily`, `guests`, `group_blocks`, `rate_plans`, `reservations` (`EXCLUDE USING gist` çakışma engeli), `reservation_nightly_rates`, `reservation_change_history` tabloları `FORCE ROW LEVEL SECURITY` ile eklendi.
+- `service/pms/` (`inventory-service.ts`, `guest-service.ts`, `reservation-service.ts`): `InventoryMutex` eşzamanlı envanter kilidi, idempotency, optimistic locking ve zincirleme audit log kuruldu.
+- `ui/app/pms/page.tsx`, `ui/components/pms/` (`TapeChart.tsx`, `NewReservationWizard.tsx`), `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: sürükle-bırak + klavye alternatifli tape chart, 3 adımda yeni rezervasyon sihirbazı, geliş/gidiş/içeride listeleri, günlük envanter ve misafir birleştirme ekranları eklendi.
+- `data/seed.ts` (`PHASE5_DEMO_DATA`), `tests/pms/` (100 eşzamanlı istek kabul testi, çakışma/durum/pickup/KVKK/birleştirme testleri) ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` henüz yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+

@@ -8,6 +8,15 @@ import type {
   TenantSubscription,
   UserMembershipSummary
 } from "@/domain/admin/types";
+import type {
+  GroupBlock,
+  GuestProfile,
+  PmsPhysicalRoom,
+  PmsRoomType,
+  RatePlan,
+  Reservation,
+  ReservationChangeHistoryEntry
+} from "@/domain/pms/types";
 
 export interface SeedDataset {
   readonly tenants: readonly { id: UUID; slug: string; name: string }[];
@@ -668,4 +677,447 @@ export const PHASE4_DEMO_DATA = {
       version: 1
     }
   ] satisfies readonly TenantSubscription[]
+};
+
+/**
+ * Faz 5 Modül 1A (PMS Oda Envanteri ve Rezervasyon) demo & test verisi.
+ */
+export const PHASE5_DEMO_DATA = {
+  businessDate: "2026-12-27" as const,
+  roomTypes: [
+    {
+      id: "61000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "STD",
+      name: "Standart Oda",
+      baseCapacity: 2,
+      maxCapacity: 3,
+      baseRateMinor: 380000,
+      currency: "TRY",
+      features: ["WIFI", "KLIMA", "KASA"],
+      defaultOverbookingLimit: 1,
+      version: 1
+    },
+    {
+      id: "61000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "DLX",
+      name: "Deluxe Deniz",
+      baseCapacity: 2,
+      maxCapacity: 3,
+      baseRateMinor: 550000,
+      currency: "TRY",
+      features: ["WIFI", "KLIMA", "DENIZ_MANZARA", "BALKON"],
+      defaultOverbookingLimit: 0,
+      version: 1
+    },
+    {
+      id: "61000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "SUI",
+      name: "Boğaz Süit",
+      baseCapacity: 2,
+      maxCapacity: 4,
+      baseRateMinor: 920000,
+      currency: "TRY",
+      features: ["WIFI", "KLIMA", "DENIZ_MANZARA", "JAKUZI", "TERAS"],
+      defaultOverbookingLimit: 0,
+      version: 1
+    }
+  ] satisfies readonly PmsRoomType[],
+  rooms: [
+    {
+      id: "62000000-0000-4000-8000-000000000101",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      roomNumber: "101",
+      roomTypeCode: "STD",
+      floor: 1,
+      zone: "KUZEY",
+      features: ["WIFI", "KLIMA", "KASA"],
+      status: "CLEAN",
+      version: 1
+    },
+    {
+      id: "62000000-0000-4000-8000-000000000102",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      roomNumber: "102",
+      roomTypeCode: "STD",
+      floor: 1,
+      zone: "KUZEY",
+      features: ["WIFI", "KLIMA", "KASA"],
+      status: "INSPECTED",
+      version: 1
+    },
+    {
+      id: "62000000-0000-4000-8000-000000000103",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      roomNumber: "103",
+      roomTypeCode: "STD",
+      floor: 1,
+      zone: "GUNEY",
+      features: ["WIFI", "KLIMA"],
+      status: "OOO",
+      version: 1
+    },
+    {
+      id: "62000000-0000-4000-8000-000000000201",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      roomNumber: "201",
+      roomTypeCode: "DLX",
+      floor: 2,
+      zone: "BOGAZ",
+      features: ["WIFI", "KLIMA", "DENIZ_MANZARA", "BALKON"],
+      status: "CLEAN",
+      version: 1
+    },
+    {
+      id: "62000000-0000-4000-8000-000000000202",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      roomNumber: "202",
+      roomTypeCode: "DLX",
+      floor: 2,
+      zone: "BOGAZ",
+      features: ["WIFI", "KLIMA", "DENIZ_MANZARA", "BALKON"],
+      status: "DIRTY",
+      version: 1
+    },
+    {
+      id: "62000000-0000-4000-8000-000000000301",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      roomNumber: "301",
+      roomTypeCode: "SUI",
+      floor: 3,
+      zone: "BOGAZ",
+      features: ["WIFI", "KLIMA", "DENIZ_MANZARA", "JAKUZI", "TERAS"],
+      status: "INSPECTED",
+      version: 1
+    }
+  ] satisfies readonly PmsPhysicalRoom[],
+  ratePlans: [
+    {
+      id: "63000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "BAR",
+      name: "Esnek Günlük Fiyat (BAR)",
+      baseRateMinor: 420000,
+      currency: "TRY",
+      depositRequiredBps: 2000,
+      taxRateBps: 1000,
+      cancellationPolicy: {
+        freeCancelUntilHoursBeforeCheckIn: 24,
+        penaltyType: "FIRST_NIGHT",
+        penaltyValue: 10000,
+        noShowPenaltyBps: 10000
+      },
+      isActive: true
+    },
+    {
+      id: "63000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "NONREF",
+      name: "İadesiz Ön Ödemeli",
+      baseRateMinor: 360000,
+      currency: "TRY",
+      depositRequiredBps: 10000,
+      taxRateBps: 1000,
+      cancellationPolicy: {
+        freeCancelUntilHoursBeforeCheckIn: 9999,
+        penaltyType: "PERCENTAGE",
+        penaltyValue: 10000,
+        noShowPenaltyBps: 10000
+      },
+      isActive: true
+    }
+  ] satisfies readonly RatePlan[],
+  guests: [
+    {
+      id: "64000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      fullName: "Emre Karahan",
+      email: "emre.karahan@example.com",
+      phone: "+905321112233",
+      nationality: "TR",
+      idNumberMasked: "123*****890",
+      vipLevel: "GOLD",
+      kvkkConsentGiven: true,
+      kvkkConsentAt: new Date("2026-11-15T10:00:00Z"),
+      kvkkConsentVersion: "KVKK-v2.1",
+      mergedIntoGuestId: null,
+      stayHistory: [
+        {
+          reservationId: "65000000-0000-4000-8000-000000000001",
+          confirmationCode: "RES-2026-5001",
+          propertyId: "11000000-0000-4000-8000-000000000001",
+          checkInDate: "2026-12-27",
+          checkOutDate: "2026-12-30",
+          roomTypeCode: "DLX",
+          totalAmountMinor: 1386000,
+          currency: "TRY",
+          status: "CONFIRMED"
+        }
+      ],
+      notes: "Yüksek kat tercih eder.",
+      version: 1,
+      createdAt: new Date("2026-11-15T10:00:00Z"),
+      updatedAt: new Date("2026-12-20T14:00:00Z")
+    },
+    {
+      id: "64000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      fullName: "Selin Aksoy",
+      email: "selin.aksoy@example.com",
+      phone: "+905334445566",
+      nationality: "TR",
+      idNumberMasked: "456*****112",
+      vipLevel: "NONE",
+      kvkkConsentGiven: true,
+      kvkkConsentAt: new Date("2026-12-25T11:00:00Z"),
+      kvkkConsentVersion: "KVKK-v2.1",
+      mergedIntoGuestId: null,
+      stayHistory: [
+        {
+          reservationId: "65000000-0000-4000-8000-000000000002",
+          confirmationCode: "RES-2026-5002",
+          propertyId: "11000000-0000-4000-8000-000000000001",
+          checkInDate: "2026-12-26",
+          checkOutDate: "2026-12-28",
+          roomTypeCode: "STD",
+          totalAmountMinor: 924000,
+          currency: "TRY",
+          status: "CHECKED_IN"
+        }
+      ],
+      notes: null,
+      version: 1,
+      createdAt: new Date("2026-12-25T11:00:00Z"),
+      updatedAt: new Date("2026-12-26T15:00:00Z")
+    },
+    {
+      id: "64000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      fullName: "Emre Karahan (Mükerrer)",
+      email: "e.karahan@example.com",
+      phone: "+905321112233",
+      nationality: "TR",
+      idNumberMasked: "123*****890",
+      vipLevel: "NONE",
+      kvkkConsentGiven: true,
+      kvkkConsentAt: new Date("2026-12-01T09:00:00Z"),
+      kvkkConsentVersion: "KVKK-v2.1",
+      mergedIntoGuestId: null,
+      stayHistory: [
+        {
+          reservationId: "65000000-0000-4000-8000-000000000003",
+          confirmationCode: "RES-2026-4990",
+          propertyId: "11000000-0000-4000-8000-000000000001",
+          checkInDate: "2026-12-25",
+          checkOutDate: "2026-12-27",
+          roomTypeCode: "SUI",
+          totalAmountMinor: 2024000,
+          currency: "TRY",
+          status: "CHECKED_IN"
+        }
+      ],
+      notes: "OTA kanalından gelen ikinci profil.",
+      version: 1,
+      createdAt: new Date("2026-12-01T09:00:00Z"),
+      updatedAt: new Date("2026-12-01T09:00:00Z")
+    }
+  ] satisfies readonly GuestProfile[],
+  groupBlocks: [
+    {
+      id: "66000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      groupName: "Kış Teknoloji Zirvesi 2026",
+      contactName: "Deniz Arslan",
+      contactEmail: "deniz@techsummit.example",
+      segment: "GROUP",
+      checkInDate: "2026-12-28",
+      checkOutDate: "2026-12-31",
+      allocations: [
+        { roomTypeCode: "STD", blockedCount: 2, pickedUpCount: 0 },
+        { roomTypeCode: "DLX", blockedCount: 1, pickedUpCount: 0 }
+      ],
+      status: "DEFINITE",
+      version: 1,
+      createdAt: new Date("2026-12-15T10:00:00Z")
+    }
+  ] satisfies readonly GroupBlock[],
+  reservations: [
+    {
+      id: "65000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      confirmationCode: "RES-2026-5001",
+      status: "CONFIRMED",
+      channel: "DIRECT",
+      segment: "VIP",
+      roomTypeCode: "DLX",
+      assignedRoomId: "62000000-0000-4000-8000-000000000201",
+      assignedRoomNumber: "201",
+      guestId: "64000000-0000-4000-8000-000000000001",
+      guestName: "Emre Karahan",
+      groupBlockId: null,
+      checkInDate: "2026-12-27",
+      checkOutDate: "2026-12-30",
+      nights: 3,
+      adults: 2,
+      children: 0,
+      ratePlanCode: "BAR",
+      nightlyRates: [
+        { businessDate: "2026-12-27", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" },
+        { businessDate: "2026-12-28", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" },
+        { businessDate: "2026-12-29", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" }
+      ],
+      totalAmountMinor: 1386000,
+      currency: "TRY",
+      deposit: {
+        requiredMinor: 277200,
+        paidMinor: 277200,
+        currency: "TRY",
+        status: "PAID",
+        paidAt: new Date("2026-12-20T14:00:00Z")
+      },
+      cancellationPolicy: {
+        freeCancelUntilHoursBeforeCheckIn: 24,
+        penaltyType: "FIRST_NIGHT",
+        penaltyValue: 10000,
+        noShowPenaltyBps: 10000
+      },
+      penaltyAppliedMinor: 0,
+      optionExpiresAt: null,
+      notes: "Havalimanı transferi talep edildi.",
+      version: 1,
+      createdAt: new Date("2026-12-20T14:00:00Z"),
+      updatedAt: new Date("2026-12-20T14:00:00Z")
+    },
+    {
+      id: "65000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      confirmationCode: "RES-2026-5002",
+      status: "CHECKED_IN",
+      channel: "BOOKING_COM",
+      segment: "LEISURE",
+      roomTypeCode: "STD",
+      assignedRoomId: "62000000-0000-4000-8000-000000000101",
+      assignedRoomNumber: "101",
+      guestId: "64000000-0000-4000-8000-000000000002",
+      guestName: "Selin Aksoy",
+      groupBlockId: null,
+      checkInDate: "2026-12-26",
+      checkOutDate: "2026-12-28",
+      nights: 2,
+      adults: 2,
+      children: 0,
+      ratePlanCode: "BAR",
+      nightlyRates: [
+        { businessDate: "2026-12-26", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" },
+        { businessDate: "2026-12-27", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" }
+      ],
+      totalAmountMinor: 924000,
+      currency: "TRY",
+      deposit: {
+        requiredMinor: 184800,
+        paidMinor: 184800,
+        currency: "TRY",
+        status: "PAID",
+        paidAt: new Date("2026-12-25T11:00:00Z")
+      },
+      cancellationPolicy: {
+        freeCancelUntilHoursBeforeCheckIn: 24,
+        penaltyType: "FIRST_NIGHT",
+        penaltyValue: 10000,
+        noShowPenaltyBps: 10000
+      },
+      penaltyAppliedMinor: 0,
+      optionExpiresAt: null,
+      notes: null,
+      version: 1,
+      createdAt: new Date("2026-12-25T11:00:00Z"),
+      updatedAt: new Date("2026-12-26T15:00:00Z")
+    },
+    {
+      id: "65000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      confirmationCode: "RES-2026-4990",
+      status: "CHECKED_IN",
+      channel: "CORPORATE",
+      segment: "CORPORATE",
+      roomTypeCode: "SUI",
+      assignedRoomId: "62000000-0000-4000-8000-000000000301",
+      assignedRoomNumber: "301",
+      guestId: "64000000-0000-4000-8000-000000000003",
+      guestName: "Emre Karahan (Mükerrer)",
+      groupBlockId: null,
+      checkInDate: "2026-12-25",
+      checkOutDate: "2026-12-27",
+      nights: 2,
+      adults: 1,
+      children: 0,
+      ratePlanCode: "NONREF",
+      nightlyRates: [
+        { businessDate: "2026-12-25", ratePlanCode: "NONREF", baseRateMinor: 360000, taxMinor: 36000, totalMinor: 396000, currency: "TRY" },
+        { businessDate: "2026-12-26", ratePlanCode: "NONREF", baseRateMinor: 360000, taxMinor: 36000, totalMinor: 396000, currency: "TRY" }
+      ],
+      totalAmountMinor: 792000,
+      currency: "TRY",
+      deposit: {
+        requiredMinor: 792000,
+        paidMinor: 792000,
+        currency: "TRY",
+        status: "PAID",
+        paidAt: new Date("2026-12-20T09:00:00Z")
+      },
+      cancellationPolicy: {
+        freeCancelUntilHoursBeforeCheckIn: 9999,
+        penaltyType: "PERCENTAGE",
+        penaltyValue: 10000,
+        noShowPenaltyBps: 10000
+      },
+      penaltyAppliedMinor: 0,
+      optionExpiresAt: null,
+      notes: "Bugün çıkış yapacak.",
+      version: 1,
+      createdAt: new Date("2026-12-20T09:00:00Z"),
+      updatedAt: new Date("2026-12-25T14:00:00Z")
+    }
+  ] satisfies readonly Reservation[],
+  changeHistory: [
+    {
+      id: "67000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      reservationId: "65000000-0000-4000-8000-000000000001",
+      changeType: "CREATED",
+      changedAt: new Date("2026-12-27T08:15:00Z"),
+      businessDate: "2026-12-27",
+      previousStatus: null,
+      newStatus: "CONFIRMED",
+      previousNights: 0,
+      newNights: 3,
+      previousAmountMinor: 0,
+      newAmountMinor: 1386000,
+      nightsDelta: 3,
+      amountDeltaMinor: 1386000,
+      actorUserId: "14000000-0000-4000-8000-000000000002",
+      reason: null
+    }
+  ] satisfies readonly ReservationChangeHistoryEntry[]
 };

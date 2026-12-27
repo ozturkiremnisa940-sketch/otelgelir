@@ -6,31 +6,31 @@
 **Bağımlılık:** Faz 4
 
 ### Envanter
-- [ ] Oda tipi, fiziksel oda, özellik, kat, bölge
-- [ ] Tarih bazlı: fiziksel, bakım/kapalı, satılabilir, satılan, overbooking limiti
-- [ ] Aynı odaya çakışan atamayı veritabanı kısıtıyla engelle
-- [ ] Eşzamanlı rezervasyonda envanter kilidi
+- [x] Oda tipi, fiziksel oda, özellik, kat, bölge
+- [x] Tarih bazlı: fiziksel, bakım/kapalı, satılabilir, satılan, overbooking limiti
+- [x] Aynı odaya çakışan atamayı veritabanı kısıtıyla engelle
+- [x] Eşzamanlı rezervasyonda envanter kilidi
 
 ### Rezervasyon
-- [ ] Durumlar: opsiyonlu, onaylı, konaklıyor, çıkış yaptı, iptal, no-show
-- [ ] Kanal, segment, oda tipi, LOS, kişi sayısı, fiyat planı, gecelik fiyat dökümü
-- [ ] İptal ve no-show politikası, depozito
-- [ ] Grup rezervasyonu ve blok oda
-- [ ] Misafir profili, konaklama geçmişi, mükerrer kayıt birleştirme, KVKK rıza kaydı
-- [ ] Rezervasyon değişiklik geçmişi (pickup hesabı bunu kullanacak)
+- [x] Durumlar: opsiyonlu, onaylı, konaklıyor, çıkış yaptı, iptal, no-show
+- [x] Kanal, segment, oda tipi, LOS, kişi sayısı, fiyat planı, gecelik fiyat dökümü
+- [x] İptal ve no-show politikası, depozito
+- [x] Grup rezervasyonu ve blok oda
+- [x] Misafir profili, konaklama geçmişi, mükerrer kayıt birleştirme, KVKK rıza kaydı
+- [x] Rezervasyon değişiklik geçmişi (pickup hesabı bunu kullanacak)
 
 ### Arayüz
-- [ ] Tape chart: sürükle-bırak taşıma, uzatma, sürüklemenin klavye alternatifi
-- [ ] 3 adımda yeni rezervasyon
-- [ ] Geliş, gidiş, içeride listeleri
+- [x] Tape chart: sürükle-bırak taşıma, uzatma, sürüklemenin klavye alternatifi
+- [x] 3 adımda yeni rezervasyon
+- [x] Geliş, gidiş, içeride listeleri
 
 **Kabul:** 100 eşzamanlı istekte satış sınırı hiç aşılmıyor.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

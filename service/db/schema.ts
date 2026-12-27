@@ -1,5 +1,6 @@
 import {
   boolean,
+  date,
   index,
   integer,
   jsonb,
@@ -605,6 +606,8 @@ export const propertyRoomTypes = pgTable(
     maxCapacity: integer("max_capacity").notNull().default(3),
     baseRateMinor: integer("base_rate_minor").notNull(),
     currency: text("currency").notNull().default("TRY"),
+    features: jsonb("features").notNull().default([]),
+    defaultOverbookingLimit: integer("default_overbooking_limit").notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
     version: integer("version").notNull().default(1)
@@ -631,6 +634,8 @@ export const propertyRooms = pgTable(
     roomNumber: text("room_number").notNull(),
     roomTypeCode: text("room_type_code").notNull(),
     floor: integer("floor").notNull(),
+    zone: text("zone").notNull().default("MAIN"),
+    features: jsonb("features").notNull().default([]),
     status: text("status").notNull().default("CLEAN"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -690,5 +695,246 @@ export const TENANT_SCOPED_TABLES = [
   "notifications",
   "property_room_types",
   "property_rooms",
-  "tenant_subscriptions"
+  "tenant_subscriptions",
+  "room_inventory_daily",
+  "guests",
+  "group_blocks",
+  "rate_plans",
+  "reservations",
+  "reservation_nightly_rates",
+  "reservation_change_history"
 ] as const;
+
+/**
+ * Faz 5: Tarih ve oda tipi bazlı günlük envanter ve overbooking limiti.
+ */
+export const roomInventoryDaily = pgTable(
+  "room_inventory_daily",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    roomTypeCode: text("room_type_code").notNull(),
+    physicalCount: integer("physical_count").notNull(),
+    outOfOrderCount: integer("out_of_order_count").notNull().default(0),
+    sellableCount: integer("sellable_count").notNull(),
+    soldCount: integer("sold_count").notNull().default(0),
+    overbookingLimit: integer("overbooking_limit").notNull().default(0),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_inventory_daily_tenant_property"
+    }),
+    uniqueIndex("uq_inventory_daily_tenant_prop_date_type").on(
+      t.tenantId,
+      t.propertyId,
+      t.businessDate,
+      t.roomTypeCode
+    )
+  ]
+);
+
+/**
+ * Faz 5: Misafir profilleri, KVKK rıza kaydı ve mükerrer birleştirme.
+ */
+export const guests = pgTable(
+  "guests",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    fullName: text("full_name").notNull(),
+    email: text("email").notNull().default(""),
+    phone: text("phone").notNull().default(""),
+    nationality: text("nationality").notNull().default("TR"),
+    idNumberMasked: text("id_number_masked").notNull().default(""),
+    vipLevel: text("vip_level").notNull().default("NONE"),
+    kvkkConsentGiven: boolean("kvkk_consent_given").notNull().default(false),
+    kvkkConsentAt: timestamp("kvkk_consent_at", { withTimezone: true }),
+    kvkkConsentVersion: text("kvkk_consent_version"),
+    mergedIntoGuestId: uuid("merged_into_guest_id"),
+    notes: text("notes"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_guests_tenant_property"
+    }),
+    index("idx_guests_tenant_prop_name").on(t.tenantId, t.propertyId, t.fullName)
+  ]
+);
+
+/**
+ * Faz 5: Grup rezervasyonları ve blok oda tahsisleri.
+ */
+export const groupBlocks = pgTable(
+  "group_blocks",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    groupName: text("group_name").notNull(),
+    contactName: text("contact_name").notNull(),
+    contactEmail: text("contact_email").notNull(),
+    segment: text("segment").notNull().default("GROUP"),
+    checkInDate: date("check_in_date").notNull(),
+    checkOutDate: date("check_out_date").notNull(),
+    allocations: jsonb("allocations").notNull().default([]),
+    status: text("status").notNull().default("TENTATIVE"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_group_blocks_tenant_property"
+    })
+  ]
+);
+
+/**
+ * Faz 5: Fiyat planları, iptal/no-show ve depozito politikaları.
+ */
+export const ratePlans = pgTable(
+  "rate_plans",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    baseRateMinor: integer("base_rate_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    depositRequiredBps: integer("deposit_required_bps").notNull().default(0),
+    taxRateBps: integer("tax_rate_bps").notNull().default(1000),
+    cancellationPolicy: jsonb("cancellation_policy").notNull().default({}),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_rate_plans_tenant_property"
+    }),
+    uniqueIndex("uq_rate_plans_tenant_prop_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+/**
+ * Faz 5: Rezervasyonlar (aynı fiziksel odaya çakışan atama DB EXCLUDE kısıtıyla engellenir).
+ */
+export const reservations = pgTable(
+  "reservations",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    confirmationCode: text("confirmation_code").notNull(),
+    status: text("status").notNull().default("CONFIRMED"),
+    channel: text("channel").notNull().default("DIRECT"),
+    segment: text("segment").notNull().default("LEISURE"),
+    roomTypeCode: text("room_type_code").notNull(),
+    assignedRoomId: uuid("assigned_room_id"),
+    guestId: uuid("guest_id").notNull(),
+    groupBlockId: uuid("group_block_id"),
+    checkInDate: date("check_in_date").notNull(),
+    checkOutDate: date("check_out_date").notNull(),
+    nights: integer("nights").notNull(),
+    adults: integer("adults").notNull().default(2),
+    children: integer("children").notNull().default(0),
+    ratePlanCode: text("rate_plan_code").notNull(),
+    totalAmountMinor: integer("total_amount_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    depositRequiredMinor: integer("deposit_required_minor").notNull().default(0),
+    depositPaidMinor: integer("deposit_paid_minor").notNull().default(0),
+    depositStatus: text("deposit_status").notNull().default("NOT_REQUIRED"),
+    cancellationPolicy: jsonb("cancellation_policy").notNull().default({}),
+    penaltyAppliedMinor: integer("penalty_applied_minor").notNull().default(0),
+    optionExpiresAt: timestamp("option_expires_at", { withTimezone: true }),
+    notes: text("notes"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_reservations_tenant_property"
+    }),
+    uniqueIndex("uq_reservations_tenant_confirmation").on(t.tenantId, t.confirmationCode),
+    index("idx_reservations_tenant_prop_dates").on(t.tenantId, t.propertyId, t.checkInDate, t.checkOutDate)
+  ]
+);
+
+/**
+ * Faz 5: Rezervasyon gecelik fiyat dökümü.
+ */
+export const reservationNightlyRates = pgTable(
+  "reservation_nightly_rates",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    reservationId: uuid("reservation_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    ratePlanCode: text("rate_plan_code").notNull(),
+    baseRateMinor: integer("base_rate_minor").notNull(),
+    taxMinor: integer("tax_minor").notNull(),
+    totalMinor: integer("total_minor").notNull(),
+    currency: text("currency").notNull().default("TRY")
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_res_nightly_tenant_property"
+    }),
+    uniqueIndex("uq_res_nightly_res_date").on(t.tenantId, t.reservationId, t.businessDate)
+  ]
+);
+
+/**
+ * Faz 5: Pickup hesabı için rezervasyon değişiklik geçmişi.
+ */
+export const reservationChangeHistory = pgTable(
+  "reservation_change_history",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    reservationId: uuid("reservation_id").notNull(),
+    changeType: text("change_type").notNull(),
+    changedAt: timestamp("changed_at", { withTimezone: true }).notNull().defaultNow(),
+    businessDate: date("business_date").notNull(),
+    previousStatus: text("previous_status"),
+    newStatus: text("new_status").notNull(),
+    previousNights: integer("previous_nights").notNull(),
+    newNights: integer("new_nights").notNull(),
+    previousAmountMinor: integer("previous_amount_minor").notNull(),
+    newAmountMinor: integer("new_amount_minor").notNull(),
+    nightsDelta: integer("nights_delta").notNull(),
+    amountDeltaMinor: integer("amount_delta_minor").notNull(),
+    actorUserId: uuid("actor_user_id").notNull(),
+    reason: text("reason")
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_res_history_tenant_property"
+    }),
+    index("idx_res_history_tenant_prop_date").on(t.tenantId, t.propertyId, t.businessDate)
+  ]
+);

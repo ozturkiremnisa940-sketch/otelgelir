@@ -15,7 +15,11 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       path.resolve(process.cwd(), "service/db/migrations/0002_phase4_admin_module.sql"),
       "utf8"
     );
-    const sql = `${migration01}\n${migration02}`;
+    const migration03 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0003_phase5_pms_inventory_reservations.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}\n${migration03}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
@@ -93,7 +97,14 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       notifications: [{ tenantId: tenantA }, { tenantId: tenantB }],
       property_room_types: [{ tenantId: tenantA }, { tenantId: tenantB }],
       property_rooms: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      tenant_subscriptions: [{ tenantId: tenantA }, { tenantId: tenantB }]
+      tenant_subscriptions: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      room_inventory_daily: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      guests: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      group_blocks: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      rate_plans: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      reservations: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      reservation_nightly_rates: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      reservation_change_history: [{ tenantId: tenantA }, { tenantId: tenantB }]
     };
 
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>

@@ -48,6 +48,7 @@ export function AppShell({
 
   const navItems = [
     { href: "/", icon: "⌂", label: t.shell.nav.home },
+    { href: "/pms", icon: "🛏", label: t.shell.nav.pms },
     { href: "/admin", icon: "⚙", label: t.shell.nav.admin },
     { href: "/ui-kit", icon: "◈", label: t.shell.nav.uiKit },
     { href: "/sessions", icon: "⌘", label: t.sessions.title },

@@ -134,6 +134,38 @@ export const MESSAGES = {
       csvImportTitle: "CSV ile Toplu İçe Aktarım",
       validateCsv: "Önizle & Doğrula",
       commitCsv: "İçe Aktar"
+    },
+    pms: {
+      title: "Modül 1A: PMS Oda Envanteri & Rezervasyon",
+      subtitle: "Sürükle-bırak oda takvimi, tarih bazlı envanter, 3 adımda rezervasyon ve misafir profilleri.",
+      newReservation: "Yeni Rezervasyon",
+      tabs: {
+        tapeChart: "Oda Takvimi (Tape Chart)",
+        lists: "Geliş / Gidiş / İçeride",
+        inventory: "Günlük Envanter",
+        guests: "Misafir & Grup"
+      },
+      kpis: {
+        arrivals: "Bugün Geliş",
+        departures: "Bugün Gidiş",
+        inHouse: "İçerideki Odalar",
+        availableToSell: "Satılabilir Kalan"
+      },
+      wizard: {
+        title: "3 Adımda Yeni Rezervasyon",
+        step1: "1. Tarih & Oda Tipi",
+        step2: "2. Misafir & KVKK",
+        step3: "3. Fiyat Planı & Onay",
+        next: "İleri",
+        back: "Geri",
+        submit: "Rezervasyonu Oluştur"
+      },
+      lists: {
+        arrivals: "Geliş Listesi",
+        departures: "Gidiş Listesi",
+        inHouse: "İçerideki Misafirler"
+      },
+      keyboardHint: "Klavye: Yön tuşları ile taşı/uzat (←/→ gün taşı, +1/-1 gece uzat)"
     }
   },
   en: {
@@ -269,6 +301,38 @@ export const MESSAGES = {
       csvImportTitle: "Bulk CSV Import",
       validateCsv: "Preview & Validate",
       commitCsv: "Commit Import"
+    },
+    pms: {
+      title: "Module 1A: PMS Room Inventory & Reservations",
+      subtitle: "Drag-and-drop tape chart, date-based inventory, 3-step booking wizard and guest profiles.",
+      newReservation: "New Reservation",
+      tabs: {
+        tapeChart: "Tape Chart",
+        lists: "Arrivals / Departures / In-House",
+        inventory: "Daily Inventory",
+        guests: "Guests & Groups"
+      },
+      kpis: {
+        arrivals: "Today Arrivals",
+        departures: "Today Departures",
+        inHouse: "In-House Rooms",
+        availableToSell: "Available to Sell"
+      },
+      wizard: {
+        title: "3-Step New Reservation",
+        step1: "1. Dates & Room Type",
+        step2: "2. Guest & KVKK",
+        step3: "3. Rate Plan & Confirm",
+        next: "Next",
+        back: "Back",
+        submit: "Create Reservation"
+      },
+      lists: {
+        arrivals: "Arrivals",
+        departures: "Departures",
+        inHouse: "In-House"
+      },
+      keyboardHint: "Keyboard: Move/extend reservation (←/→ shift day, +1/-1 extend night)"
     }
   }
 } as const;

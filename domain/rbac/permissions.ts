@@ -24,6 +24,8 @@ export const PERMISSIONS = {
   // Folio & Finans & POS & PMS (Faz 2 ABAC testleri ve rol şablonları için temel izinler)
   PMS_RESERVATION_READ: "pms.reservation.read",
   PMS_RESERVATION_WRITE: "pms.reservation.write",
+  PMS_INVENTORY_MANAGE: "pms.inventory.manage",
+  PMS_GUEST_MANAGE: "pms.guest.manage",
   PMS_FRONT_DESK_CHECKIN: "pms.frontdesk.checkin",
   PMS_FRONT_DESK_CHECKOUT: "pms.frontdesk.checkout",
   PMS_HOUSEKEEPING_UPDATE: "pms.housekeeping.update",
@@ -106,6 +108,8 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.AUDIT_LOG_VERIFY, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_RESERVATION_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_RESERVATION_WRITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_INVENTORY_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_GUEST_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_FRONT_DESK_CHECKIN, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_FRONT_DESK_CHECKOUT, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FOLIO_CHARGE_CREATE, conditions: { requireSameProperty: true } },
@@ -138,6 +142,7 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.ADMIN_NOTIFICATION_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_RESERVATION_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_RESERVATION_WRITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_GUEST_MANAGE, conditions: { requireSameProperty: true } },
       {
         permission: PERMISSIONS.PMS_FRONT_DESK_CHECKIN,
         conditions: { requireSameProperty: true, requireActiveShift: true }
