@@ -71,3 +71,12 @@
 - `ui/app/finance/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 5 sekmeli Finans & USALI ekranı (Mizan & Drill-Down, USALI Eşleme, Mutabakat & Dönem Kilidi, Fatura & Yaşlandırma, Vergi/e-Fatura/KVKK) TR/EN desteğiyle eklendi.
 - `data/seed.ts` (`PHASE9_DEMO_DATA`), `tests/finance/finance-usali-compliance.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
 - Not: Yerel ortamda Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+
+
+## Faz 10 — Modül 7: Enerji ve Kayıp/Kaçak (2026-12-27)
+- `domain/energy/` (`types.ts`, `energy-rules.ts`) ve `domain/rbac/permissions.ts`: sayaç ve alt sayaç ağacı, çarpan/sıfırlanma (rollover)/eksik veri enterpolasyonu, CSV ayrıştırma, doluluk/hava/çalışma saati normalizasyonlu açıklanabilir OLS baz çizgisi + güven aralığı, anomali tespiti, ana-alt sayaç farkı, gece tarifesi yük kaydırma, rezervasyonsuz boş kat kapatma önerisi ve TL tasarruf hesaplama kuralları eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0008_phase10_energy_and_leak_detection.sql`: 9 yeni enerji tablosu `FORCE ROW LEVEL SECURITY` ile eklendi.
+- `service/energy/` (`iot-adapter.ts`, `energy-service.ts`): `SimulatedEnergyIoTAdapter` (su kaçağı + yüksek doluluk senaryoları), `InMemoryEnergyService` (okuma/CSV/enterpolasyon, baz çizgi, saha notu+fotoğraflı doğrulama görevi, yük kaydırma, onaylı kat kapatma, idempotency, optimistic locking ve audit log) yazıldı.
+- `ui/app/energy/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 4 sekmeli Enerji & Kayıp/Kaçak ekranı (Kat/Bölge Isı Haritası & Baz Çizgi, Sayaç Ağacı & CSV/Elle Giriş, Anomali Doğrulama Yan Paneli, Tasarruf & Kat Kapatma) TR/EN desteğiyle eklendi.
+- `data/seed.ts` (`PHASE10_DEMO_DATA`), `tests/energy/energy-and-leak.test.ts` (kabul testi dahil) ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel ortamda Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.

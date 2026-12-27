@@ -747,7 +747,16 @@ export const TENANT_SCOPED_TABLES = [
   "fin_einvoice_documents",
   "fin_kvkk_consents",
   "fin_retention_policies",
-  "fin_kvkk_requests"
+  "fin_kvkk_requests",
+  "energy_meters",
+  "energy_meter_readings",
+  "energy_daily_metrics",
+  "energy_baseline_models",
+  "energy_anomaly_tasks",
+  "energy_tariff_schedules",
+  "energy_load_shift_plans",
+  "energy_floor_closure_recommendations",
+  "energy_verified_savings"
 ] as const;
 
 /**
@@ -2313,6 +2322,255 @@ export const finKvkkRequests = pgTable(
       columns: [t.tenantId, t.propertyId],
       foreignColumns: [properties.tenantId, properties.id],
       name: "fk_fin_kvkk_req_tenant_property"
+    })
+  ]
+);
+
+/**
+ * Faz 10: Enerji sayaçları ve alt sayaç ağacı.
+ */
+export const energyMeters = pgTable(
+  "energy_meters",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    utilityType: text("utility_type").notNull(),
+    level: text("level").notNull(),
+    parentMeterId: uuid("parent_meter_id"),
+    zoneName: text("zone_name").notNull(),
+    floorNumber: integer("floor_number"),
+    unit: text("unit").notNull(),
+    multiplier: integer("multiplier").notNull().default(1),
+    rolloverMaxValue: integer("rollover_max_value"),
+    isActive: boolean("is_active").notNull().default(true)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_energy_meters_tenant_property"
+    }),
+    uniqueIndex("uq_energy_meters_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const energyMeterReadings = pgTable(
+  "energy_meter_readings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    meterId: uuid("meter_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    readingTimestampUtc: timestamp("reading_timestamp_utc", { withTimezone: true }).notNull(),
+    rawIndex: integer("raw_index").notNull(),
+    previousIndex: integer("previous_index"),
+    consumptionUnits: integer("consumption_units").notNull(),
+    source: text("source").notNull(),
+    qualityFlag: text("quality_flag").notNull().default("OK"),
+    isInterpolated: boolean("is_interpolated").notNull().default(false),
+    note: text("note"),
+    createdByUserId: uuid("created_by_user_id")
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_energy_readings_tenant_property"
+    }),
+    index("idx_energy_readings_meter_date").on(t.tenantId, t.propertyId, t.meterId, t.businessDate)
+  ]
+);
+
+export const energyDailyMetrics = pgTable(
+  "energy_daily_metrics",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    occupiedRooms: integer("occupied_rooms").notNull(),
+    totalRooms: integer("total_rooms").notNull(),
+    occupancyRateBps: integer("occupancy_rate_bps").notNull(),
+    avgTempCelsius: integer("avg_temp_celsius").notNull(),
+    heatingDegreeDays: integer("heating_degree_days").notNull(),
+    coolingDegreeDays: integer("cooling_degree_days").notNull(),
+    operatingHours: integer("operating_hours").notNull(),
+    season: text("season").notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_energy_metrics_tenant_property"
+    }),
+    uniqueIndex("uq_energy_metrics_date").on(t.tenantId, t.propertyId, t.businessDate)
+  ]
+);
+
+export const energyBaselineModels = pgTable(
+  "energy_baseline_models",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    meterId: uuid("meter_id").notNull(),
+    utilityType: text("utility_type").notNull(),
+    coefficientsJson: jsonb("coefficients_json").notNull(),
+    residualStdDevScaled: integer("residual_std_dev_scaled").notNull(),
+    rSquaredBps: integer("r_squared_bps").notNull(),
+    sampleCount: integer("sample_count").notNull(),
+    zThresholdScaled: integer("z_threshold_scaled").notNull().default(200),
+    trainedAt: timestamp("trained_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_energy_baseline_tenant_property"
+    }),
+    index("idx_energy_baseline_meter").on(t.tenantId, t.propertyId, t.meterId)
+  ]
+);
+
+export const energyAnomalyTasks = pgTable(
+  "energy_anomaly_tasks",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    meterId: uuid("meter_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    utilityType: text("utility_type").notNull(),
+    actualUnits: integer("actual_units").notNull(),
+    expectedUnits: integer("expected_units").notNull(),
+    upperBoundUnits: integer("upper_bound_units").notNull(),
+    excessUnits: integer("excess_units").notNull(),
+    estimatedLossMinor: integer("estimated_loss_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    status: text("status").notNull().default("OPEN"),
+    assignedToUserId: uuid("assigned_to_user_id"),
+    fieldNote: text("field_note"),
+    photoUrl: text("photo_url"),
+    verifiedByUserId: uuid("verified_by_user_id"),
+    verifiedAt: timestamp("verified_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_energy_anomaly_tenant_property"
+    }),
+    index("idx_energy_anomaly_status").on(t.tenantId, t.propertyId, t.status)
+  ]
+);
+
+export const energyTariffSchedules = pgTable(
+  "energy_tariff_schedules",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    utilityType: text("utility_type").notNull(),
+    period: text("period").notNull(),
+    startHour: integer("start_hour").notNull(),
+    endHour: integer("end_hour").notNull(),
+    rateMinorPerUnit: integer("rate_minor_per_unit").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    effectiveFrom: date("effective_from").notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_energy_tariff_tenant_property"
+    })
+  ]
+);
+
+export const energyLoadShiftPlans = pgTable(
+  "energy_load_shift_plans",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    meterId: uuid("meter_id").notNull(),
+    equipmentName: text("equipment_name").notNull(),
+    fromPeriod: text("from_period").notNull(),
+    toPeriod: text("to_period").notNull(),
+    shiftableUnitsPerDay: integer("shiftable_units_per_day").notNull(),
+    daysPerMonth: integer("days_per_month").notNull(),
+    estimatedMonthlySavingsMinor: integer("estimated_monthly_savings_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    status: text("status").notNull().default("PROPOSED"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_energy_load_shift_tenant_property"
+    })
+  ]
+);
+
+export const energyFloorClosureRecommendations = pgTable(
+  "energy_floor_closure_recommendations",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    floorNumber: integer("floor_number").notNull(),
+    businessDateStart: date("business_date_start").notNull(),
+    businessDateEnd: date("business_date_end").notNull(),
+    occupancyRateBps: integer("occupancy_rate_bps").notNull(),
+    existingReservationsOnFloor: integer("existing_reservations_on_floor").notNull(),
+    canCloseSafely: boolean("can_close_safely").notNull(),
+    estimatedDailySavingsMinor: integer("estimated_daily_savings_minor").notNull(),
+    estimatedTotalSavingsMinor: integer("estimated_total_savings_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    status: text("status").notNull().default("PROPOSED"),
+    approvedByUserId: uuid("approved_by_user_id"),
+    rejectionReason: text("rejection_reason"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_energy_floor_closure_tenant_property"
+    })
+  ]
+);
+
+export const energyVerifiedSavings = pgTable(
+  "energy_verified_savings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id").notNull(),
+    description: text("description").notNull(),
+    savedUnits: integer("saved_units").notNull(),
+    unit: text("unit").notNull(),
+    savedAmountMinor: integer("saved_amount_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    verifiedDate: date("verified_date").notNull(),
+    verifiedByUserId: uuid("verified_by_user_id").notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_energy_savings_tenant_property"
     })
   ]
 );

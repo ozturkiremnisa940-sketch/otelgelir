@@ -35,7 +35,11 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       path.resolve(process.cwd(), "service/db/migrations/0007_phase9_finance_usali_compliance.sql"),
       "utf8"
     );
-    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}\n${migration07}`;
+    const migration08 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0008_phase10_energy_and_leak_detection.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}\n${migration07}\n${migration08}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
@@ -176,7 +180,16 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       fin_einvoice_documents: [{ tenantId: tenantA }, { tenantId: tenantB }],
       fin_kvkk_consents: [{ tenantId: tenantA }, { tenantId: tenantB }],
       fin_retention_policies: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      fin_kvkk_requests: [{ tenantId: tenantA }, { tenantId: tenantB }]
+      fin_kvkk_requests: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      energy_meters: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      energy_meter_readings: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      energy_daily_metrics: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      energy_baseline_models: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      energy_anomaly_tasks: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      energy_tariff_schedules: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      energy_load_shift_plans: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      energy_floor_closure_recommendations: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      energy_verified_savings: [{ tenantId: tenantA }, { tenantId: tenantB }]
     };
 
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>

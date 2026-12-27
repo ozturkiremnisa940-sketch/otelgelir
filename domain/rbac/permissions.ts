@@ -74,7 +74,14 @@ export const PERMISSIONS = {
   FINANCE_USALI_MANAGE: "finance.usali.manage",
   FINANCE_TAX_MANAGE: "finance.tax.manage",
   FINANCE_EINVOICE_SEND: "finance.einvoice.send",
-  FINANCE_KVKK_MANAGE: "finance.kvkk.manage"
+  FINANCE_KVKK_MANAGE: "finance.kvkk.manage",
+
+  // Faz 10: Enerji ve Kayıp/Kaçak
+  ENERGY_METER_READ: "energy.meter.read",
+  ENERGY_METER_MANAGE: "energy.meter.manage",
+  ENERGY_READING_WRITE: "energy.reading.write",
+  ENERGY_ANOMALY_VERIFY: "energy.anomaly.verify",
+  ENERGY_PLAN_APPROVE: "energy.plan.approve"
 } as const satisfies Record<string, PermissionCode>;
 
 export type KnownPermission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -183,7 +190,12 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.FINANCE_USALI_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_TAX_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_EINVOICE_SEND, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.FINANCE_KVKK_MANAGE, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.FINANCE_KVKK_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ENERGY_METER_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ENERGY_METER_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ENERGY_READING_WRITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ENERGY_ANOMALY_VERIFY, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ENERGY_PLAN_APPROVE, conditions: { requireSameProperty: true } }
     ]
   },
   FRONT_DESK: {
@@ -338,7 +350,8 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.FINANCE_USALI_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_TAX_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_EINVOICE_SEND, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.FINANCE_KVKK_MANAGE, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.FINANCE_KVKK_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ENERGY_METER_READ, conditions: { requireSameProperty: true } }
     ]
   }
 };

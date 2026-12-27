@@ -284,6 +284,34 @@ export const MESSAGES = {
         drillDown: "Kaynak İşleme İn"
       },
       empty: "Bu görünümde finans kaydı bulunamadı."
+    },
+    energy: {
+      title: "Enerji & Kayıp/Kaçak",
+      subtitle: "Sayaç ağacı, açıklanabilir baz çizgi, anomali doğrulama ve tasarruf optimizasyonu",
+      tabs: {
+        overview: "Isı Haritası & Baz Çizgi",
+        meters: "Sayaç Ağacı & Veri Girişi",
+        anomalies: "Anomali & Doğrulama",
+        savings: "Tasarruf & Kat Kapatma"
+      },
+      kpis: {
+        monthlyCost: "Tahmini Enerji Maliyeti",
+        openAnomalies: "Açık Anomali Görevi",
+        submeterVariance: "Ana-Alt Sayaç Farkı",
+        verifiedSavings: "Doğrulanan Tasarruf"
+      },
+      actions: {
+        simulateLeak: "Su Kaçağı Simüle Et",
+        simulateHighOcc: "Yüksek Doluluk Simüle Et",
+        addReading: "Okuma Ekle",
+        importCsv: "CSV İçe Aktar",
+        verifyTask: "Görevi Doğrula",
+        markLeak: "Gerçek Kaçak",
+        markFalseAlarm: "Yanlış Alarm",
+        approveClosure: "Kat Kapatmayı Onayla",
+        rejectClosure: "Reddet"
+      },
+      empty: "Bu görünümde enerji kaydı bulunamadı."
     }
   },
   en: {
@@ -569,6 +597,34 @@ export const MESSAGES = {
         drillDown: "Drill Down"
       },
       empty: "No finance records in this view."
+    },
+    energy: {
+      title: "Energy & Leak Detection",
+      subtitle: "Meter tree, explainable baseline, anomaly verification and savings optimization",
+      tabs: {
+        overview: "Heatmap & Baseline",
+        meters: "Meter Tree & Data Entry",
+        anomalies: "Anomalies & Verification",
+        savings: "Savings & Floor Closure"
+      },
+      kpis: {
+        monthlyCost: "Estimated Energy Cost",
+        openAnomalies: "Open Anomaly Tasks",
+        submeterVariance: "Main-Submeter Variance",
+        verifiedSavings: "Verified Savings"
+      },
+      actions: {
+        simulateLeak: "Simulate Water Leak",
+        simulateHighOcc: "Simulate High Occupancy",
+        addReading: "Add Reading",
+        importCsv: "Import CSV",
+        verifyTask: "Verify Task",
+        markLeak: "Verified Leak",
+        markFalseAlarm: "False Alarm",
+        approveClosure: "Approve Floor Closure",
+        rejectClosure: "Reject"
+      },
+      empty: "No energy records in this view."
     }
   }
 } as const;

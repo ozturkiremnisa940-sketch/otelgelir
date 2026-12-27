@@ -9,6 +9,16 @@ import type {
   UserMembershipSummary
 } from "@/domain/admin/types";
 import type {
+  AnomalyVerificationTask,
+  DailyPropertyEnergyMetrics,
+  EnergyMeter,
+  FloorClosureRecommendation,
+  LoadShiftPlan,
+  MeterReading,
+  TariffSchedule,
+  VerifiedSavingsRecord
+} from "@/domain/energy/types";
+import type {
   GroupBlock,
   GuestProfile,
   PmsPhysicalRoom,
@@ -1832,6 +1842,316 @@ export const PHASE9_DEMO_DATA = {
       effectiveFrom: "2023-01-01" as const,
       effectiveTo: null,
       isActive: true
+    }
+  ]
+};
+
+const PROP_A1 = "11000000-0000-4000-8000-000000000001";
+const TENANT_A = "10000000-0000-4000-8000-000000000001";
+const USER_MGR = "14000000-0000-4000-8000-000000000001";
+
+const METER_ELK_ANA = "a1000000-0000-4000-8000-000000000001";
+const METER_ELK_KAT1 = "a1000000-0000-4000-8000-000000000002";
+const METER_ELK_KAT2 = "a1000000-0000-4000-8000-000000000003";
+const METER_ELK_MUTFAK = "a1000000-0000-4000-8000-000000000004";
+const METER_SU_ANA = "a1000000-0000-4000-8000-000000000011";
+const METER_SU_KAT1 = "a1000000-0000-4000-8000-000000000012";
+const METER_SU_KAT2 = "a1000000-0000-4000-8000-000000000013";
+const METER_SU_SPA = "a1000000-0000-4000-8000-000000000014";
+const METER_GAZ_ANA = "a1000000-0000-4000-8000-000000000021";
+
+export const PHASE10_DEMO_DATA: {
+  readonly meters: readonly EnergyMeter[];
+  readonly dailyMetrics: readonly DailyPropertyEnergyMetrics[];
+  readonly readings: readonly MeterReading[];
+  readonly tariffSchedules: readonly TariffSchedule[];
+  readonly anomalyTasks: readonly AnomalyVerificationTask[];
+  readonly loadShiftPlans: readonly LoadShiftPlan[];
+  readonly floorClosures: readonly FloorClosureRecommendation[];
+  readonly verifiedSavings: readonly VerifiedSavingsRecord[];
+} = {
+  meters: [
+    {
+      id: METER_ELK_ANA,
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "ELK-ANA",
+      name: "Ana Elektrik Sayacı (OG)",
+      utilityType: "ELECTRICITY",
+      level: "MAIN",
+      parentMeterId: null,
+      zoneName: "Tesis Geneli",
+      floorNumber: null,
+      unit: "kWh",
+      multiplier: 10,
+      rolloverMaxValue: 999999,
+      isActive: true
+    },
+    {
+      id: METER_ELK_KAT1,
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "ELK-KAT1",
+      name: "1. Kat Odalar Elektrik",
+      utilityType: "ELECTRICITY",
+      level: "SUB",
+      parentMeterId: METER_ELK_ANA,
+      zoneName: "1. Kat",
+      floorNumber: 1,
+      unit: "kWh",
+      multiplier: 1,
+      rolloverMaxValue: null,
+      isActive: true
+    },
+    {
+      id: METER_ELK_KAT2,
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "ELK-KAT2",
+      name: "2. Kat Odalar Elektrik",
+      utilityType: "ELECTRICITY",
+      level: "SUB",
+      parentMeterId: METER_ELK_ANA,
+      zoneName: "2. Kat",
+      floorNumber: 2,
+      unit: "kWh",
+      multiplier: 1,
+      rolloverMaxValue: null,
+      isActive: true
+    },
+    {
+      id: METER_ELK_MUTFAK,
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "ELK-MUTFAK",
+      name: "Ana Mutfak & Restoran Elektrik",
+      utilityType: "ELECTRICITY",
+      level: "SUB",
+      parentMeterId: METER_ELK_ANA,
+      zoneName: "Mutfak",
+      floorNumber: 0,
+      unit: "kWh",
+      multiplier: 1,
+      rolloverMaxValue: null,
+      isActive: true
+    },
+    {
+      id: METER_SU_ANA,
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "SU-ANA",
+      name: "Ana Su Sayacı",
+      utilityType: "WATER",
+      level: "MAIN",
+      parentMeterId: null,
+      zoneName: "Tesis Geneli",
+      floorNumber: null,
+      unit: "m3",
+      multiplier: 1,
+      rolloverMaxValue: 99999,
+      isActive: true
+    },
+    {
+      id: METER_SU_KAT1,
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "SU-KAT1",
+      name: "1. Kat Su Alt Sayacı",
+      utilityType: "WATER",
+      level: "SUB",
+      parentMeterId: METER_SU_ANA,
+      zoneName: "1. Kat",
+      floorNumber: 1,
+      unit: "m3",
+      multiplier: 1,
+      rolloverMaxValue: null,
+      isActive: true
+    },
+    {
+      id: METER_SU_KAT2,
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "SU-KAT2",
+      name: "2. Kat Su Alt Sayacı",
+      utilityType: "WATER",
+      level: "SUB",
+      parentMeterId: METER_SU_ANA,
+      zoneName: "2. Kat",
+      floorNumber: 2,
+      unit: "m3",
+      multiplier: 1,
+      rolloverMaxValue: null,
+      isActive: true
+    },
+    {
+      id: METER_SU_SPA,
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "SU-SPA",
+      name: "Spa & Havuz Su Alt Sayacı",
+      utilityType: "WATER",
+      level: "SUB",
+      parentMeterId: METER_SU_ANA,
+      zoneName: "Spa",
+      floorNumber: -1,
+      unit: "m3",
+      multiplier: 1,
+      rolloverMaxValue: null,
+      isActive: true
+    },
+    {
+      id: METER_GAZ_ANA,
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "GAZ-ANA",
+      name: "Ana Doğalgaz Sayacı (Kazan)",
+      utilityType: "GAS",
+      level: "MAIN",
+      parentMeterId: null,
+      zoneName: "Kazan Dairesi",
+      floorNumber: -1,
+      unit: "m3",
+      multiplier: 1,
+      rolloverMaxValue: null,
+      isActive: true
+    }
+  ],
+  dailyMetrics: [
+    { id: "a2000000-0000-4000-8000-000000000001", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-18", occupiedRooms: 20, totalRooms: 60, occupancyRateBps: 3333, avgTempCelsius: 8, heatingDegreeDays: 10, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
+    { id: "a2000000-0000-4000-8000-000000000002", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-19", occupiedRooms: 26, totalRooms: 60, occupancyRateBps: 4333, avgTempCelsius: 9, heatingDegreeDays: 9, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
+    { id: "a2000000-0000-4000-8000-000000000003", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-20", occupiedRooms: 34, totalRooms: 60, occupancyRateBps: 5667, avgTempCelsius: 7, heatingDegreeDays: 11, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
+    { id: "a2000000-0000-4000-8000-000000000004", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-21", occupiedRooms: 42, totalRooms: 60, occupancyRateBps: 7000, avgTempCelsius: 6, heatingDegreeDays: 12, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
+    { id: "a2000000-0000-4000-8000-000000000005", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-22", occupiedRooms: 48, totalRooms: 60, occupancyRateBps: 8000, avgTempCelsius: 7, heatingDegreeDays: 11, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
+    { id: "a2000000-0000-4000-8000-000000000006", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-23", occupiedRooms: 54, totalRooms: 60, occupancyRateBps: 9000, avgTempCelsius: 8, heatingDegreeDays: 10, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
+    { id: "a2000000-0000-4000-8000-000000000007", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-24", occupiedRooms: 30, totalRooms: 60, occupancyRateBps: 5000, avgTempCelsius: 9, heatingDegreeDays: 9, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
+    { id: "a2000000-0000-4000-8000-000000000008", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-25", occupiedRooms: 56, totalRooms: 60, occupancyRateBps: 9333, avgTempCelsius: 8, heatingDegreeDays: 10, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
+    { id: "a2000000-0000-4000-8000-000000000009", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-26", occupiedRooms: 28, totalRooms: 60, occupancyRateBps: 4667, avgTempCelsius: 7, heatingDegreeDays: 11, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
+    { id: "a2000000-0000-4000-8000-000000000010", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-27", occupiedRooms: 24, totalRooms: 60, occupancyRateBps: 4000, avgTempCelsius: 8, heatingDegreeDays: 10, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" }
+  ],
+  readings: [
+    // Ana Su Sayacı (dolulukla orantılı + 2026-12-27'de simüle su kaçağı)
+    { id: "a3000000-0000-4000-8000-000000000001", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-18", readingTimestampUtc: new Date("2026-12-18T23:55:00Z"), rawIndex: 1017, previousIndex: 1000, consumptionUnits: 17, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000002", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-19", readingTimestampUtc: new Date("2026-12-19T23:55:00Z"), rawIndex: 1037, previousIndex: 1017, consumptionUnits: 20, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000003", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-20", readingTimestampUtc: new Date("2026-12-20T23:55:00Z"), rawIndex: 1059, previousIndex: 1037, consumptionUnits: 22, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000004", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-21", readingTimestampUtc: new Date("2026-12-21T23:55:00Z"), rawIndex: 1084, previousIndex: 1059, consumptionUnits: 25, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000005", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-22", readingTimestampUtc: new Date("2026-12-22T23:55:00Z"), rawIndex: 1111, previousIndex: 1084, consumptionUnits: 27, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000006", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-23", readingTimestampUtc: new Date("2026-12-23T23:55:00Z"), rawIndex: 1140, previousIndex: 1111, consumptionUnits: 29, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000007", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-24", readingTimestampUtc: new Date("2026-12-24T23:55:00Z"), rawIndex: 1161, previousIndex: 1140, consumptionUnits: 21, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000008", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-25", readingTimestampUtc: new Date("2026-12-25T23:55:00Z"), rawIndex: 1191, previousIndex: 1161, consumptionUnits: 30, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: "Yüksek doluluk (%93), normal tüketim", createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000009", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-26", readingTimestampUtc: new Date("2026-12-26T23:55:00Z"), rawIndex: 1211, previousIndex: 1191, consumptionUnits: 20, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000010", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 1269, previousIndex: 1211, consumptionUnits: 58, source: "SIMULATOR", qualityFlag: "OK", isInterpolated: false, note: "Simüle su kaçağı artışı", createdByUserId: USER_MGR },
+    // Su alt sayaçları (2026-12-27 toplamı = 10 + 12 + 16 = 38 m3; ana sayaç 58 m3 → 20 m3 fark!)
+    { id: "a3000000-0000-4000-8000-000000000011", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_KAT1, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 410, previousIndex: 400, consumptionUnits: 10, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000012", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_KAT2, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 512, previousIndex: 500, consumptionUnits: 12, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000013", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_SPA, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 816, previousIndex: 800, consumptionUnits: 16, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    // Elektrik ana + alt sayaçlar (2026-12-27)
+    { id: "a3000000-0000-4000-8000-000000000021", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_ELK_ANA, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 5052, previousIndex: 5000, consumptionUnits: 520, source: "IOT_API", qualityFlag: "MULTIPLIER_APPLIED", isInterpolated: false, note: "x10 akım trafosu çarpanı", createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000022", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_ELK_KAT1, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 1140, previousIndex: 1000, consumptionUnits: 140, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000023", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_ELK_KAT2, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 1160, previousIndex: 1000, consumptionUnits: 160, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    { id: "a3000000-0000-4000-8000-000000000024", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_ELK_MUTFAK, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 1205, previousIndex: 1000, consumptionUnits: 205, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR }
+  ],
+  tariffSchedules: [
+    { id: "a4000000-0000-4000-8000-000000000001", tenantId: TENANT_A, propertyId: PROP_A1, utilityType: "ELECTRICITY", period: "DAY", startHour: 6, endHour: 17, rateMinorPerUnit: 450, currency: "TRY", effectiveFrom: "2026-01-01" },
+    { id: "a4000000-0000-4000-8000-000000000002", tenantId: TENANT_A, propertyId: PROP_A1, utilityType: "ELECTRICITY", period: "PEAK", startHour: 17, endHour: 22, rateMinorPerUnit: 680, currency: "TRY", effectiveFrom: "2026-01-01" },
+    { id: "a4000000-0000-4000-8000-000000000003", tenantId: TENANT_A, propertyId: PROP_A1, utilityType: "ELECTRICITY", period: "NIGHT", startHour: 22, endHour: 6, rateMinorPerUnit: 240, currency: "TRY", effectiveFrom: "2026-01-01" },
+    { id: "a4000000-0000-4000-8000-000000000004", tenantId: TENANT_A, propertyId: PROP_A1, utilityType: "WATER", period: "DAY", startHour: 0, endHour: 24, rateMinorPerUnit: 4500, currency: "TRY", effectiveFrom: "2026-01-01" }
+  ],
+  anomalyTasks: [
+    {
+      id: "a5000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-27",
+      utilityType: "WATER",
+      actualUnits: 58,
+      expectedUnits: 19,
+      upperBoundUnits: 23,
+      excessUnits: 39,
+      estimatedLossMinor: 175_500,
+      currency: "TRY",
+      status: "OPEN",
+      assignedToUserId: USER_MGR,
+      fieldNote: null,
+      photoUrl: null,
+      verifiedByUserId: null,
+      verifiedAt: null,
+      createdAt: new Date("2026-12-27T08:00:00Z"),
+      version: 1
+    }
+  ],
+  loadShiftPlans: [
+    {
+      id: "a6000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_ELK_ANA,
+      equipmentName: "Çamaşırhane Kurutucu & Havuz Isı Pompası",
+      fromPeriod: "PEAK",
+      toPeriod: "NIGHT",
+      shiftableUnitsPerDay: 90,
+      daysPerMonth: 30,
+      estimatedMonthlySavingsMinor: 1_188_000,
+      currency: "TRY",
+      status: "PROPOSED",
+      createdAt: new Date("2026-12-27T08:00:00Z"),
+      version: 1
+    }
+  ],
+  floorClosures: [
+    {
+      id: "a7000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      floorNumber: 4,
+      businessDateStart: "2026-12-28",
+      businessDateEnd: "2026-12-30",
+      occupancyRateBps: 2800,
+      existingReservationsOnFloor: 0,
+      canCloseSafely: true,
+      estimatedDailySavingsMinor: 85_000,
+      estimatedTotalSavingsMinor: 255_000,
+      currency: "TRY",
+      status: "PROPOSED",
+      approvedByUserId: null,
+      rejectionReason: null,
+      createdAt: new Date("2026-12-27T08:00:00Z"),
+      version: 1
+    },
+    {
+      id: "a7000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      floorNumber: 2,
+      businessDateStart: "2026-12-28",
+      businessDateEnd: "2026-12-30",
+      occupancyRateBps: 2800,
+      existingReservationsOnFloor: 4,
+      canCloseSafely: false,
+      estimatedDailySavingsMinor: 85_000,
+      estimatedTotalSavingsMinor: 0,
+      currency: "TRY",
+      status: "PROPOSED",
+      approvedByUserId: null,
+      rejectionReason: null,
+      createdAt: new Date("2026-12-27T08:00:00Z"),
+      version: 1
+    }
+  ],
+  verifiedSavings: [
+    {
+      id: "a8000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      sourceType: "LEAK_FIXED",
+      sourceId: "a5000000-0000-4000-8000-000000000099",
+      description: "Spa soğutma hattı vana kaçağı giderildi",
+      savedUnits: 14,
+      unit: "m3",
+      savedAmountMinor: 63_000,
+      currency: "TRY",
+      verifiedDate: "2026-12-22",
+      verifiedByUserId: USER_MGR
     }
   ]
 };
