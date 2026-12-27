@@ -4,26 +4,26 @@
 
 **Bağımlılık:** Faz 6
 
-- [ ] Satış noktaları: restoran, bar, minibar, transfer, spa, ekstra hizmet
-- [ ] Menü, kategori, seçenek, vergi grubu, fiyat
-- [ ] Dokunmatik satış ekranı, masa, adisyon bölme/birleştirme, mutfak ekranı
-- [ ] Odaya yazma (aktif konaklama ve limit doğrulaması)
-- [ ] Folio: birden çok pencere (misafir/firma), aktarma, bölme
-- [ ] Tahsilat: nakit, kart, havale, cari; kısmi ödeme; döviz ve kur kaydı
-- [ ] Ödeme sağlayıcı adaptörü (kart verisi saklanmaz)
-- [ ] İndirim/override: zorunlu gerekçe, limit üstünde onay
-- [ ] İptal ve iade yalnızca ters kayıtla; orijinal kayıt değişmez
-- [ ] Vardiya açma/kapama, kasa sayımı ve fark raporu
-- [ ] `sale.posted` ve `sale.reversed` olayları (F&B ve finans dinler)
-- [ ] Bağlantı koparsa bekleyen satış kuyruğu; idempotency ile çift kayıt engeli
+- [x] Satış noktaları: restoran, bar, minibar, transfer, spa, ekstra hizmet
+- [x] Menü, kategori, seçenek, vergi grubu, fiyat
+- [x] Dokunmatik satış ekranı, masa, adisyon bölme/birleştirme, mutfak ekranı
+- [x] Odaya yazma (aktif konaklama ve limit doğrulaması)
+- [x] Folio: birden çok pencere (misafir/firma), aktarma, bölme
+- [x] Tahsilat: nakit, kart, havale, cari; kısmi ödeme; döviz ve kur kaydı
+- [x] Ödeme sağlayıcı adaptörü (kart verisi saklanmaz)
+- [x] İndirim/override: zorunlu gerekçe, limit üstünde onay
+- [x] İptal ve iade yalnızca ters kayıtla; orijinal kayıt değişmez
+- [x] Vardiya açma/kapama, kasa sayımı ve fark raporu
+- [x] `sale.posted` ve `sale.reversed` olayları (F&B ve finans dinler)
+- [x] Bağlantı koparsa bekleyen satış kuyruğu; idempotency ile çift kayıt engeli
 
 **Kabul:** Folio toplamı her zaman hareketlerin toplamına eşit; kayıt silme yolu yok.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

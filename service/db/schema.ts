@@ -702,7 +702,20 @@ export const TENANT_SCOPED_TABLES = [
   "rate_plans",
   "reservations",
   "reservation_nightly_rates",
-  "reservation_change_history"
+  "night_audit_runs",
+  "night_audit_postings",
+  "pos_outlets",
+  "pos_categories",
+  "pos_menu_items",
+  "pos_tables",
+  "pos_shifts",
+  "pos_orders",
+  "kitchen_tickets",
+  "folios",
+  "folio_windows",
+  "folio_entries",
+  "folio_payments",
+  "offline_pos_queue"
 ] as const;
 
 /**
@@ -1137,5 +1150,327 @@ export const nightAuditPostings = pgTable(
       t.businessDate,
       t.idempotencyKey
     )
+  ]
+);
+
+/**
+ * Faz 7: POS satış noktaları (restoran, bar, minibar, transfer, spa, ekstra hizmet).
+ */
+export const posOutlets = pgTable(
+  "pos_outlets",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    outletType: text("outlet_type").notNull(),
+    defaultTaxGroupCode: text("default_tax_group_code").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_pos_outlets_tenant_property"
+    }),
+    uniqueIndex("uq_pos_outlets_tenant_prop_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const posCategories = pgTable(
+  "pos_categories",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    outletId: uuid("outlet_id").notNull(),
+    name: text("name").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_pos_categories_tenant_property"
+    }),
+    index("idx_pos_categories_outlet").on(t.tenantId, t.propertyId, t.outletId)
+  ]
+);
+
+export const posMenuItems = pgTable(
+  "pos_menu_items",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    outletId: uuid("outlet_id").notNull(),
+    categoryId: uuid("category_id").notNull(),
+    sku: text("sku").notNull(),
+    name: text("name").notNull(),
+    priceMinor: integer("price_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    taxGroupCode: text("tax_group_code").notNull(),
+    optionsJson: jsonb("options_json").notNull().default([]),
+    sendToKitchen: boolean("send_to_kitchen").notNull().default(true),
+    isActive: boolean("is_active").notNull().default(true),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_pos_menu_items_tenant_property"
+    }),
+    uniqueIndex("uq_pos_menu_items_sku").on(t.tenantId, t.propertyId, t.sku)
+  ]
+);
+
+export const posTables = pgTable(
+  "pos_tables",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    outletId: uuid("outlet_id").notNull(),
+    tableNumber: text("table_number").notNull(),
+    capacity: integer("capacity").notNull().default(4),
+    status: text("status").notNull().default("AVAILABLE"),
+    currentOrderId: uuid("current_order_id"),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_pos_tables_tenant_property"
+    }),
+    uniqueIndex("uq_pos_tables_num").on(t.tenantId, t.propertyId, t.outletId, t.tableNumber)
+  ]
+);
+
+export const posShifts = pgTable(
+  "pos_shifts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    outletId: uuid("outlet_id").notNull(),
+    cashierUserId: uuid("cashier_user_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    openingFloatMinor: integer("opening_float_minor").notNull().default(0),
+    expectedCashMinor: integer("expected_cash_minor").notNull().default(0),
+    countedCashMinor: integer("counted_cash_minor"),
+    varianceMinor: integer("variance_minor"),
+    currency: text("currency").notNull().default("TRY"),
+    status: text("status").notNull().default("OPEN"),
+    openedAt: timestamp("opened_at", { withTimezone: true }).notNull().defaultNow(),
+    closedAt: timestamp("closed_at", { withTimezone: true }),
+    closingNotes: text("closing_notes"),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_pos_shifts_tenant_property"
+    }),
+    index("idx_pos_shifts_status").on(t.tenantId, t.propertyId, t.status)
+  ]
+);
+
+export const posOrders = pgTable(
+  "pos_orders",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    outletId: uuid("outlet_id").notNull(),
+    tableId: uuid("table_id"),
+    tableNumber: text("table_number"),
+    shiftId: uuid("shift_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    status: text("status").notNull().default("OPEN"),
+    itemsJson: jsonb("items_json").notNull().default([]),
+    subtotalMinor: integer("subtotal_minor").notNull().default(0),
+    discountMinor: integer("discount_minor").notNull().default(0),
+    taxMinor: integer("tax_minor").notNull().default(0),
+    totalMinor: integer("total_minor").notNull().default(0),
+    currency: text("currency").notNull().default("TRY"),
+    discountReason: text("discount_reason"),
+    discountApprovedBy: uuid("discount_approved_by"),
+    roomChargeReservationId: uuid("room_charge_reservation_id"),
+    folioId: uuid("folio_id"),
+    createdBy: uuid("created_by").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    postedAt: timestamp("posted_at", { withTimezone: true }),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_pos_orders_tenant_property"
+    }),
+    index("idx_pos_orders_status").on(t.tenantId, t.propertyId, t.status)
+  ]
+);
+
+export const kitchenTickets = pgTable(
+  "kitchen_tickets",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    outletId: uuid("outlet_id").notNull(),
+    orderId: uuid("order_id").notNull(),
+    tableNumber: text("table_number").notNull(),
+    itemsJson: jsonb("items_json").notNull().default([]),
+    status: text("status").notNull().default("NEW"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_kitchen_tickets_tenant_property"
+    }),
+    index("idx_kitchen_tickets_status").on(t.tenantId, t.propertyId, t.status)
+  ]
+);
+
+export const folios = pgTable(
+  "folios",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    reservationId: uuid("reservation_id"),
+    guestId: uuid("guest_id"),
+    currency: text("currency").notNull().default("TRY"),
+    status: text("status").notNull().default("OPEN"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_folios_tenant_property"
+    }),
+    index("idx_folios_reservation").on(t.tenantId, t.propertyId, t.reservationId)
+  ]
+);
+
+export const folioWindows = pgTable(
+  "folio_windows",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    folioId: uuid("folio_id").notNull(),
+    windowNumber: integer("window_number").notNull(),
+    windowType: text("window_type").notNull().default("GUEST"),
+    label: text("label").notNull(),
+    companyName: text("company_name"),
+    taxId: text("tax_id")
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_folio_windows_tenant_property"
+    }),
+    index("idx_folio_windows_folio").on(t.tenantId, t.propertyId, t.folioId)
+  ]
+);
+
+/**
+ * Append-only folio hareketleri: silme ve güncelleme DB trigger'ı ile engellenir.
+ */
+export const folioEntries = pgTable(
+  "folio_entries",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    folioId: uuid("folio_id").notNull(),
+    windowId: uuid("window_id").notNull(),
+    entryType: text("entry_type").notNull(),
+    sourceModule: text("source_module").notNull(),
+    sourceRefId: text("source_ref_id").notNull(),
+    reversedEntryId: uuid("reversed_entry_id"),
+    description: text("description").notNull(),
+    signedAmountMinor: integer("signed_amount_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    businessDate: date("business_date").notNull(),
+    reason: text("reason"),
+    createdBy: uuid("created_by").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_folio_entries_tenant_property"
+    }),
+    index("idx_folio_entries_folio").on(t.tenantId, t.propertyId, t.folioId)
+  ]
+);
+
+export const folioPayments = pgTable(
+  "folio_payments",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    folioId: uuid("folio_id").notNull(),
+    windowId: uuid("window_id").notNull(),
+    method: text("method").notNull(),
+    originalAmountMinor: integer("original_amount_minor").notNull(),
+    originalCurrency: text("original_currency").notNull().default("TRY"),
+    exchangeRateScaled: integer("exchange_rate_scaled").notNull().default(10000),
+    baseAmountMinor: integer("base_amount_minor").notNull(),
+    baseCurrency: text("base_currency").notNull().default("TRY"),
+    providerTokenJson: jsonb("provider_token_json"),
+    receivedBy: uuid("received_by").notNull(),
+    businessDate: date("business_date").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_folio_payments_tenant_property"
+    }),
+    index("idx_folio_payments_folio").on(t.tenantId, t.propertyId, t.folioId)
+  ]
+);
+
+export const offlinePosQueue = pgTable(
+  "offline_pos_queue",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    idempotencyKey: text("idempotency_key").notNull(),
+    outletId: uuid("outlet_id").notNull(),
+    shiftId: uuid("shift_id").notNull(),
+    payloadJson: jsonb("payload_json").notNull(),
+    status: text("status").notNull().default("PENDING"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    syncedAt: timestamp("synced_at", { withTimezone: true }),
+    errorMessage: text("error_message")
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_offline_pos_queue_tenant_property"
+    }),
+    uniqueIndex("uq_offline_pos_queue_idem").on(t.tenantId, t.propertyId, t.idempotencyKey)
   ]
 );

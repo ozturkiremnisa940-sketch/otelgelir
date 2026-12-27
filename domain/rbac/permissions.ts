@@ -40,6 +40,10 @@ export const PERMISSIONS = {
 
   POS_ORDER_CREATE: "pos.order.create",
   POS_DISCOUNT_APPLY: "pos.discount.apply",
+  POS_SHIFT_MANAGE: "pos.shift.manage",
+  POS_KITCHEN_UPDATE: "pos.kitchen.update",
+  FOLIO_PAYMENT_CREATE: "folio.payment.create",
+  FOLIO_WINDOW_MANAGE: "folio.window.manage",
 
   FINANCE_REPORT_READ: "finance.report.read",
   FINANCE_CLOSE_DAY: "finance.day.close",
@@ -122,6 +126,12 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.PMS_KBS_SUBMIT, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_NIGHT_AUDIT_RUN, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FOLIO_CHARGE_CREATE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FOLIO_PAYMENT_CREATE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FOLIO_WINDOW_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.POS_ORDER_CREATE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.POS_DISCOUNT_APPLY, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.POS_SHIFT_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.POS_KITCHEN_UPDATE, conditions: { requireSameProperty: true } },
       {
         permission: PERMISSIONS.FOLIO_CHARGE_OVERRIDE,
         conditions: { requireSameProperty: true, maxAmountMinor: 500_000 }
@@ -174,6 +184,14 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       },
       {
         permission: PERMISSIONS.FOLIO_CHARGE_CREATE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.FOLIO_PAYMENT_CREATE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.FOLIO_WINDOW_MANAGE,
         conditions: { requireSameProperty: true, requireActiveShift: true }
       },
       {
@@ -237,6 +255,18 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
           requireActiveShift: true,
           maxAmountMinor: 25_000
         }
+      },
+      {
+        permission: PERMISSIONS.POS_SHIFT_MANAGE,
+        conditions: { requireSameProperty: true }
+      },
+      {
+        permission: PERMISSIONS.POS_KITCHEN_UPDATE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.FOLIO_PAYMENT_CREATE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
       }
     ]
   },

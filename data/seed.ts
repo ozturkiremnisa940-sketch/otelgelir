@@ -1187,3 +1187,192 @@ export const PHASE6_DEMO_DATA = {
     }
   ]
 };
+
+export const PHASE7_DEMO_DATA = {
+  outlets: [
+    {
+      id: "81000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "REST",
+      name: "Ana Restoran",
+      outletType: "RESTAURANT" as const,
+      defaultTaxGroupCode: "KDV_10",
+      isActive: true
+    },
+    {
+      id: "81000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "LOBBY_BAR",
+      name: "Lobi Bar",
+      outletType: "BAR" as const,
+      defaultTaxGroupCode: "KDV_20",
+      isActive: true
+    },
+    {
+      id: "81000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "MINIBAR",
+      name: "Oda Minibar",
+      outletType: "MINIBAR" as const,
+      defaultTaxGroupCode: "KDV_10",
+      isActive: true
+    },
+    {
+      id: "81000000-0000-4000-8000-000000000004",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "SPA",
+      name: "Spa & Wellness",
+      outletType: "SPA" as const,
+      defaultTaxGroupCode: "KDV_20",
+      isActive: true
+    },
+    {
+      id: "81000000-0000-4000-8000-000000000005",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "TRANSFER",
+      name: "Havalimanı Transfer",
+      outletType: "TRANSFER" as const,
+      defaultTaxGroupCode: "KDV_20",
+      isActive: true
+    },
+    {
+      id: "81000000-0000-4000-8000-000000000006",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "EXTRA",
+      name: "Ekstra Hizmet",
+      outletType: "EXTRA_SERVICE" as const,
+      defaultTaxGroupCode: "KDV_20",
+      isActive: true
+    }
+  ],
+  categories: [
+    {
+      id: "82000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000001",
+      name: "Ana Yemekler",
+      sortOrder: 1
+    },
+    {
+      id: "82000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000002",
+      name: "Sıcak & Soğuk İçecekler",
+      sortOrder: 2
+    },
+    {
+      id: "82000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000004",
+      name: "Masaj & Bakım",
+      sortOrder: 3
+    }
+  ],
+  menuItems: [
+    {
+      id: "83000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000001",
+      categoryId: "82000000-0000-4000-8000-000000000001",
+      sku: "RST-001",
+      name: "Izgara Levrek",
+      priceMinor: 65_000,
+      currency: "TRY" as const,
+      taxGroupCode: "KDV_10",
+      options: [
+        { id: "opt-side-salad", name: "Ekstra Roka Salatası", priceDeltaMinor: 8_500, currency: "TRY" as const }
+      ],
+      sendToKitchen: true,
+      isActive: true
+    },
+    {
+      id: "83000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000001",
+      categoryId: "82000000-0000-4000-8000-000000000001",
+      sku: "RST-002",
+      name: "Dana Bonfile",
+      priceMinor: 92_000,
+      currency: "TRY" as const,
+      taxGroupCode: "KDV_10",
+      options: [
+        { id: "opt-pepper-sauce", name: "Tane Karabiber Sos", priceDeltaMinor: 5_000, currency: "TRY" as const }
+      ],
+      sendToKitchen: true,
+      isActive: true
+    },
+    {
+      id: "83000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000002",
+      categoryId: "82000000-0000-4000-8000-000000000002",
+      sku: "BAR-001",
+      name: "Türk Kahvesi",
+      priceMinor: 12_000,
+      currency: "TRY" as const,
+      taxGroupCode: "KDV_20",
+      options: [],
+      sendToKitchen: false,
+      isActive: true
+    },
+    {
+      id: "83000000-0000-4000-8000-000000000004",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000004",
+      categoryId: "82000000-0000-4000-8000-000000000003",
+      sku: "SPA-001",
+      name: "Aromaterapi Masajı (60 dk)",
+      priceMinor: 210_000,
+      currency: "TRY" as const,
+      taxGroupCode: "KDV_20",
+      options: [],
+      sendToKitchen: false,
+      isActive: true
+    }
+  ],
+  tables: [
+    {
+      id: "84000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000001",
+      tableNumber: "M-01",
+      capacity: 4,
+      status: "AVAILABLE" as const,
+      currentOrderId: null
+    },
+    {
+      id: "84000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000001",
+      tableNumber: "M-02",
+      capacity: 2,
+      status: "AVAILABLE" as const,
+      currentOrderId: null
+    },
+    {
+      id: "84000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      outletId: "81000000-0000-4000-8000-000000000002",
+      tableNumber: "B-01",
+      capacity: 4,
+      status: "AVAILABLE" as const,
+      currentOrderId: null
+    }
+  ]
+};

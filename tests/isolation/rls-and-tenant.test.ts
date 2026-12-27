@@ -23,7 +23,11 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       path.resolve(process.cwd(), "service/db/migrations/0004_phase6_frontdesk_hk_night_audit.sql"),
       "utf8"
     );
-    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}`;
+    const migration05 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0005_phase7_pos_and_digital_folio.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
@@ -118,7 +122,21 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       rate_plans: [{ tenantId: tenantA }, { tenantId: tenantB }],
       reservations: [{ tenantId: tenantA }, { tenantId: tenantB }],
       reservation_nightly_rates: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      reservation_change_history: [{ tenantId: tenantA }, { tenantId: tenantB }]
+      reservation_change_history: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      night_audit_runs: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      night_audit_postings: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      pos_outlets: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      pos_categories: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      pos_menu_items: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      pos_tables: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      pos_shifts: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      pos_orders: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      kitchen_tickets: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      folios: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      folio_windows: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      folio_entries: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      folio_payments: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      offline_pos_queue: [{ tenantId: tenantA }, { tenantId: tenantB }]
     };
 
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>

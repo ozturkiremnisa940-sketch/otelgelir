@@ -208,6 +208,36 @@ export const MESSAGES = {
         OOS: "Arızalı (OOS)"
       },
       empty: "Bu görünümde kayıt bulunamadı."
+    },
+    pos: {
+      title: "POS & Dijital Folio",
+      subtitle: "Dokunmatik satış ızgarası, canlı adisyon, mutfak ekranı ve çok pencereli folio",
+      tabs: {
+        terminal: "Dokunmatik Satış",
+        kitchen: "Mutfak Ekranı (KDS)",
+        folio: "Dijital Folio",
+        shift: "Vardiya & Kasa"
+      },
+      kpis: {
+        dailyRevenue: "Günlük POS Cirosu",
+        openChecks: "Açık Adisyon",
+        kitchenPending: "Mutfak Bekleyen",
+        shiftCash: "Kasa Beklenen Nakit"
+      },
+      actions: {
+        addToCheck: "Adisyona Ekle",
+        sendToKitchen: "Mutfağa Gönder",
+        postRoomCharge: "Odaya Yaz",
+        payCash: "Nakit Tahsilat",
+        payCard: "Kart (Token) Tahsilat",
+        applyDiscount: "İndirim Uygula",
+        reverseEntry: "Ters Kayıt (İade/İptal)",
+        transferWindow: "Pencereye Aktar",
+        openShift: "Vardiya Aç",
+        closeShift: "Vardiya Kapat & Sayım",
+        syncOffline: "Çevrimdışı Kuyruğu Eşitle"
+      },
+      empty: "Bu görünümde POS veya folio kaydı bulunamadı."
     }
   },
   en: {
@@ -417,6 +447,36 @@ export const MESSAGES = {
         OOS: "Out of Service"
       },
       empty: "No records in this view."
+    },
+    pos: {
+      title: "POS & Digital Folio",
+      subtitle: "Touch sales grid, live check, kitchen display, and multi-window folio",
+      tabs: {
+        terminal: "Touch POS",
+        kitchen: "Kitchen Display (KDS)",
+        folio: "Digital Folio",
+        shift: "Shift & Cash"
+      },
+      kpis: {
+        dailyRevenue: "Daily POS Revenue",
+        openChecks: "Open Checks",
+        kitchenPending: "Kitchen Pending",
+        shiftCash: "Expected Drawer Cash"
+      },
+      actions: {
+        addToCheck: "Add to Check",
+        sendToKitchen: "Send to Kitchen",
+        postRoomCharge: "Charge to Room",
+        payCash: "Cash Payment",
+        payCard: "Card (Token) Payment",
+        applyDiscount: "Apply Discount",
+        reverseEntry: "Reverse Entry",
+        transferWindow: "Transfer to Window",
+        openShift: "Open Shift",
+        closeShift: "Close Shift & Count",
+        syncOffline: "Sync Offline Queue"
+      },
+      empty: "No POS or folio records in this view."
     }
   }
 } as const;

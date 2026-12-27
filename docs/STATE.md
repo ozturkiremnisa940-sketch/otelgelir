@@ -47,3 +47,11 @@
 - `data/seed.ts` (`PHASE6_DEMO_DATA`), `tests/pms/pms-front-desk-e2e.test.ts`, `tests/pms/pms-housekeeping-and-night-audit.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
 - Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
 
+
+## Faz 7 — Modül 4: POS ve Dijital Folio (2026-12-27)
+- `domain/pos/` (`types.ts`, `pos-rules.ts`) ve `domain/rbac/permissions.ts`: 6 satış noktası, menü/seçenek/tarih bazlı vergi grubu, kuruş tamsayı hesaplama, indirim gerekçesi + limit üstü yönetici onayı, aktif konaklama + limitli odaya yazma, ters kayıtla iade/iptal, dövizli tahsilat ve vardiya kasa farkı kuralları eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0005_phase7_pos_and_digital_folio.sql`: 12 yeni POS/Folio tablosu `FORCE ROW LEVEL SECURITY` ile eklendi; `folio_entries` üzerinde silme/güncellemeyi engelleyen `prevent_folio_entries_mutation` trigger'ı kuruldu.
+- `service/pos/` (`payment-adapter.ts`, `folio-service.ts`, `pos-service.ts`): Kart numarası kabul etmeyen `SimulatedPaymentAdapter`, `FolioGateway` uyumlu çok pencereli `InMemoryFolioService`, adisyon bölme/birleştirme, KDS, `sale.posted`/`sale.reversed` outbox olayları ve idempotent çevrimdışı kuyruk yazıldı.
+- `ui/app/pos/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: Dokunmatik satış ızgarası, canlı adisyon, mutfak ekranı, çok pencereli dijital folio ve vardiya/kasa sayım ekranları TR/EN desteğiyle eklendi.
+- `data/seed.ts` (`PHASE7_DEMO_DATA`), `tests/pos/pos-and-folio.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel ortamda Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
