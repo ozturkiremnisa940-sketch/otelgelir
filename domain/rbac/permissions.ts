@@ -81,7 +81,21 @@ export const PERMISSIONS = {
   ENERGY_METER_MANAGE: "energy.meter.manage",
   ENERGY_READING_WRITE: "energy.reading.write",
   ENERGY_ANOMALY_VERIFY: "energy.anomaly.verify",
-  ENERGY_PLAN_APPROVE: "energy.plan.approve"
+  ENERGY_PLAN_APPROVE: "energy.plan.approve",
+
+  // Faz 11: RMS (Gelir Yönetimi)
+  RMS_DATA_READ: "rms.data.read",
+  RMS_RULE_MANAGE: "rms.rule.manage",
+  RMS_COMPETITOR_WRITE: "rms.competitor.write",
+  RMS_PRICE_APPROVE: "rms.price.approve",
+  RMS_EXPERIMENT_MANAGE: "rms.experiment.manage",
+
+  // Faz 12: Kanal Entegrasyonları ve Web Rezervasyon Motoru
+  CHANNELS_READ: "channels.connection.read",
+  CHANNELS_MANAGE: "channels.connection.manage",
+  CHANNELS_SYNC_TRIGGER: "channels.sync.trigger",
+  CHANNELS_WEBHOOK_MANAGE: "channels.webhook.manage",
+  BOOKING_ENGINE_MANAGE: "channels.booking_engine.manage"
 } as const satisfies Record<string, PermissionCode>;
 
 export type KnownPermission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -195,7 +209,17 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.ENERGY_METER_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.ENERGY_READING_WRITE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.ENERGY_ANOMALY_VERIFY, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.ENERGY_PLAN_APPROVE, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.ENERGY_PLAN_APPROVE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.RMS_DATA_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.RMS_RULE_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.RMS_COMPETITOR_WRITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.RMS_PRICE_APPROVE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.RMS_EXPERIMENT_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.CHANNELS_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.CHANNELS_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.CHANNELS_SYNC_TRIGGER, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.CHANNELS_WEBHOOK_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.BOOKING_ENGINE_MANAGE, conditions: { requireSameProperty: true } }
     ]
   },
   FRONT_DESK: {
@@ -210,6 +234,7 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.PMS_RESERVATION_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_RESERVATION_WRITE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_GUEST_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.CHANNELS_READ, conditions: { requireSameProperty: true } },
       {
         permission: PERMISSIONS.PMS_FRONT_DESK_CHECKIN,
         conditions: { requireSameProperty: true, requireActiveShift: true }
@@ -351,7 +376,9 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.FINANCE_TAX_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_EINVOICE_SEND, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_KVKK_MANAGE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.ENERGY_METER_READ, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.ENERGY_METER_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.RMS_DATA_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.CHANNELS_READ, conditions: { requireSameProperty: true } }
     ]
   }
 };

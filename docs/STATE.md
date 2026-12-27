@@ -80,3 +80,20 @@
 - `ui/app/energy/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 4 sekmeli Enerji & Kayıp/Kaçak ekranı (Kat/Bölge Isı Haritası & Baz Çizgi, Sayaç Ağacı & CSV/Elle Giriş, Anomali Doğrulama Yan Paneli, Tasarruf & Kat Kapatma) TR/EN desteğiyle eklendi.
 - `data/seed.ts` (`PHASE10_DEMO_DATA`), `tests/energy/energy-and-leak.test.ts` (kabul testi dahil) ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
 - Not: Yerel ortamda Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+
+## Faz 11 — Modül 2: RMS (Gelir Yönetimi) (2026-12-27)
+- `domain/rms/` (`types.ts`, `rms-rules.ts`) ve `domain/rbac/permissions.ts`: günlük envanter anlık görüntüleri, OCC/ADR/RevPAR/LOS/iptal/no-show ve kanal/segment kırılımı, 3s/24s net pickup/pace/booking velocity, izinli/elle rakip fiyatı, net taban fiyat (maliyet+komisyon+vergi), geçmiş+pickup talep tahmini (MAPE), öncelikli tek kural motoru, manuel blackout → kural → günlük limit kırpma açıklaması → min/max → yuvarlama, kişisel veri yasağı ve A/B deney kapısı eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0009_phase11_rms_revenue_management.sql`: 7 yeni RMS tablosu `FORCE ROW LEVEL SECURITY` ile eklendi.
+- `service/rms/rms-service.ts` (`InMemoryRmsService`): yetkili onayı olmadan yayınlamama, onay anında veri değişiminde yeniden hesaplatma, geri alma, idempotency, optimistic locking ve audit log yazıldı.
+- `ui/app/rms/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 4 sekmeli RMS ekranı (90 günlük ısı takvimi & pickup eğrisi & rakip karşılaştırması, "Neden bu fiyat?" yan paneli & toplu onay & geri alma, fiyat simülatörü, kurallar & A/B deneyleri) TR/EN desteğiyle eklendi.
+- `data/seed.ts` (`PHASE11_DEMO_DATA`), `tests/rms/rms-revenue.test.ts` (kabul, eşik sınır değerleri, kural önceliği, yeniden hesaplama, izolasyon testleri) ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel ortamda Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+
+
+## Faz 12 — Modül 3: Kanal Entegrasyonları ve Web Rezervasyon Motoru (2026-12-27)
+- `domain/channels/` (`types.ts`, `channel-rules.ts`) ve `domain/rbac/permissions.ts`: HMAC-SHA256 imza doğrulama, artan beklemeli tekrar (`calculateExponentialBackoffMs`), mükerrer ve sıra dışı (`STALE_IGNORED`/`DUPLICATE_IGNORED`) mesaj değerlendirmesi, eşleme bütünlüğü, mutabakat fark tespiti, komisyon sonrası net gelir (kuruş tamsayı) ve TR/EN KVKK'lı web rezervasyon fiyat dökümü eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0010_phase12_channel_integrations.sql`: 6 yeni kanal tablosu (`channel_connections`, `channel_room_rate_mappings`, `channel_outbound_sync_jobs`, `channel_inbound_messages`, `channel_reservations`, `channel_reconciliation_items`) `FORCE ROW LEVEL SECURITY` ile eklendi.
+- `service/channels/` (`channel-adapter.ts`, `channel-service.ts`): `ChannelAdapter` + `SimulatedChannelAdapter` (tek Channel Manager `ANATOLIA_CM`, doğrudan OTA sertifikasyonu ertelendi, kesinti/hata enjeksiyonu), dışa envanter/fiyat/kısıt kuyruğu + DLQ + elle yeniden gönderme, içe webhook tekilleştirme, periyodik mutabakat (auto-heal) ve token'lı web rezervasyon motoru (`SimulatedPaymentAdapter`) yazıldı.
+- `ui/app/channels/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 4 sekmeli Kanal & Web Rezervasyon ekranı (Sağlık & Net Gelir, Oda/Fiyat Eşleme, Kuyruk/Mutabakat/İçe Akış, Mobil TR/EN Web Rezervasyon Motoru) eklendi.
+- `data/seed.ts` (`PHASE12_DEMO_DATA`), `tests/channels/channel-integrations.test.ts` (5x mükerrer, kesinti sonrası toparlanma, DLQ, out-of-order, mutabakat, web rezervasyonu, izolasyon/RBAC) ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.

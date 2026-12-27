@@ -53,6 +53,8 @@ export function AppShell({
     { href: "/pos", icon: "🍽", label: t.pos.title },
     { href: "/fb-cost", icon: "📦", label: t.shell.nav.fb },
     { href: "/finance", icon: "₺", label: t.shell.nav.finance },
+    { href: "/rms", icon: "📈", label: t.shell.nav.rms },
+    { href: "/channels", icon: "⇄", label: t.shell.nav.channels },
     { href: "/energy", icon: "⚡", label: t.shell.nav.energy },
     { href: "/admin", icon: "⚙", label: t.shell.nav.admin },
     { href: "/ui-kit", icon: "◈", label: t.shell.nav.uiKit },

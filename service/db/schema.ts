@@ -756,7 +756,20 @@ export const TENANT_SCOPED_TABLES = [
   "energy_tariff_schedules",
   "energy_load_shift_plans",
   "energy_floor_closure_recommendations",
-  "energy_verified_savings"
+  "energy_verified_savings",
+  "rms_daily_snapshots",
+  "rms_competitor_rates",
+  "rms_event_calendar",
+  "rms_pricing_rules",
+  "rms_property_guardrails",
+  "rms_price_recommendations",
+  "rms_experiments",
+  "channel_connections",
+  "channel_room_rate_mappings",
+  "channel_outbound_sync_jobs",
+  "channel_inbound_messages",
+  "channel_reservations",
+  "channel_reconciliation_items"
 ] as const;
 
 /**
@@ -2572,5 +2585,402 @@ export const energyVerifiedSavings = pgTable(
       foreignColumns: [properties.tenantId, properties.id],
       name: "fk_energy_savings_tenant_property"
     })
+  ]
+);
+
+// ============================================================================
+// FAZ 11: MODÜL 2 - RMS (GELİR YÖNETİMİ)
+// ============================================================================
+
+export const rmsDailySnapshots = pgTable(
+  "rms_daily_snapshots",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    roomTypeCode: text("room_type_code").notNull(),
+    totalPhysicalRooms: integer("total_physical_rooms").notNull(),
+    oooRooms: integer("ooo_rooms").notNull().default(0),
+    sellableRooms: integer("sellable_rooms").notNull(),
+    soldRooms: integer("sold_rooms").notNull(),
+    cancelledRooms: integer("cancelled_rooms").notNull().default(0),
+    noShowRooms: integer("no_show_rooms").notNull().default(0),
+    totalNightsSold: integer("total_nights_sold").notNull().default(0),
+    roomRevenueMinor: integer("room_revenue_minor").notNull().default(0),
+    currentRateMinor: integer("current_rate_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    netPickup3h: integer("net_pickup_3h").notNull().default(0),
+    netPickup24h: integer("net_pickup_24h").notNull().default(0),
+    paceVsLastYearBps: integer("pace_vs_last_year_bps").notNull().default(0),
+    bookingVelocityPerHourX100: integer("booking_velocity_per_hour_x100").notNull().default(0),
+    channelBreakdownJson: jsonb("channel_breakdown_json").notNull(),
+    segmentBreakdownJson: jsonb("segment_breakdown_json").notNull(),
+    capturedAtUtc: timestamp("captured_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_rms_snapshots_tenant_property"
+    }),
+    uniqueIndex("uq_rms_snapshots_date_room").on(
+      t.tenantId,
+      t.propertyId,
+      t.businessDate,
+      t.roomTypeCode
+    )
+  ]
+);
+
+export const rmsCompetitorRates = pgTable(
+  "rms_competitor_rates",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    competitorName: text("competitor_name").notNull(),
+    businessDate: date("business_date").notNull(),
+    roomTypeCode: text("room_type_code").notNull(),
+    rateMinor: integer("rate_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    source: text("source").notNull(),
+    isPermittedSource: boolean("is_permitted_source").notNull().default(true),
+    enteredByUserId: uuid("entered_by_user_id"),
+    capturedAtUtc: timestamp("captured_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_rms_competitor_tenant_property"
+    }),
+    index("idx_rms_competitor_date").on(t.tenantId, t.propertyId, t.businessDate)
+  ]
+);
+
+export const rmsEventCalendar = pgTable(
+  "rms_event_calendar",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    title: text("title").notNull(),
+    startDate: date("start_date").notNull(),
+    endDate: date("end_date").notNull(),
+    impactLevel: text("impact_level").notNull(),
+    isHoliday: boolean("is_holiday").notNull().default(false),
+    expectedDemandLiftBps: integer("expected_demand_lift_bps").notNull().default(0)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_rms_event_tenant_property"
+    })
+  ]
+);
+
+export const rmsPricingRules = pgTable(
+  "rms_pricing_rules",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    priority: integer("priority").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    minDaysToArrival: integer("min_days_to_arrival"),
+    maxDaysToArrival: integer("max_days_to_arrival"),
+    minOccupancyBps: integer("min_occupancy_bps"),
+    maxOccupancyBps: integer("max_occupancy_bps"),
+    minNetPickup3h: integer("min_net_pickup_3h"),
+    actionType: text("action_type").notNull(),
+    changeBps: integer("change_bps").notNull(),
+    packageSuggestionCode: text("package_suggestion_code"),
+    triggerAlert: boolean("trigger_alert").notNull().default(false)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_rms_rules_tenant_property"
+    }),
+    uniqueIndex("uq_rms_rules_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const rmsPropertyGuardrails = pgTable(
+  "rms_property_guardrails",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    minRateMinor: integer("min_rate_minor").notNull(),
+    maxRateMinor: integer("max_rate_minor").notNull(),
+    stepIncrementMinor: integer("step_increment_minor").notNull(),
+    maxDailyChangeBps: integer("max_daily_change_bps").notNull(),
+    roundingUnitMinor: integer("rounding_unit_minor").notNull(),
+    autoPublishAllowed: boolean("auto_publish_allowed").notNull().default(false),
+    variableCostPerRoomMinor: integer("variable_cost_per_room_minor").notNull(),
+    commissionBps: integer("commission_bps").notNull(),
+    taxBps: integer("tax_bps").notNull(),
+    minContributionMinor: integer("min_contribution_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_rms_guardrails_tenant_property"
+    }),
+    uniqueIndex("uq_rms_guardrails_property").on(t.tenantId, t.propertyId)
+  ]
+);
+
+export const rmsPriceRecommendations = pgTable(
+  "rms_price_recommendations",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    roomTypeCode: text("room_type_code").notNull(),
+    currentRateMinor: integer("current_rate_minor").notNull(),
+    recommendedRateMinor: integer("recommended_rate_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    snapshotHash: text("snapshot_hash").notNull(),
+    status: text("status").notNull().default("PROPOSED"),
+    explanationJson: jsonb("explanation_json").notNull(),
+    approvedByUserId: uuid("approved_by_user_id"),
+    approvedAt: timestamp("approved_at", { withTimezone: true }),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    revertedByUserId: uuid("reverted_by_user_id"),
+    revertedAt: timestamp("reverted_at", { withTimezone: true }),
+    revertReason: text("revert_reason"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_rms_rec_tenant_property"
+    }),
+    index("idx_rms_rec_date_status").on(t.tenantId, t.propertyId, t.businessDate, t.status)
+  ]
+);
+
+export const rmsExperiments = pgTable(
+  "rms_experiments",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    name: text("name").notNull(),
+    startDate: date("start_date").notNull(),
+    endDate: date("end_date").notNull(),
+    status: text("status").notNull().default("DRAFT"),
+    controlRevparMinor: integer("control_revpar_minor").notNull().default(0),
+    treatmentRevparMinor: integer("treatment_revpar_minor").notNull().default(0),
+    measuredUpliftBps: integer("measured_uplift_bps").notNull().default(0),
+    sampleNights: integer("sample_nights").notNull().default(0),
+    currency: text("currency").notNull().default("TRY"),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_rms_exp_tenant_property"
+    })
+  ]
+);
+
+/**
+ * Faz 12: Modül 3 - Kanal Entegrasyonları ve Web Rezervasyon Motoru.
+ */
+export const channelConnections = pgTable(
+  "channel_connections",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    channelCode: text("channel_code").notNull(),
+    channelName: text("channel_name").notNull(),
+    providerType: text("provider_type").notNull(),
+    parentConnectionId: uuid("parent_connection_id"),
+    directCertificationDeferred: boolean("direct_certification_deferred").notNull().default(true),
+    status: text("status").notNull().default("HEALTHY"),
+    commissionBps: integer("commission_bps").notNull().default(0),
+    webhookSecret: text("webhook_secret").notNull(),
+    lastSyncAtUtc: timestamp("last_sync_at_utc", { withTimezone: true }),
+    consecutiveFailures: integer("consecutive_failures").notNull().default(0),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_channel_conn_tenant_property"
+    }),
+    uniqueIndex("uq_channel_conn_code").on(t.tenantId, t.propertyId, t.channelCode)
+  ]
+);
+
+export const channelRoomRateMappings = pgTable(
+  "channel_room_rate_mappings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    connectionId: uuid("connection_id").notNull(),
+    pmsRoomTypeCode: text("pms_room_type_code").notNull(),
+    pmsRatePlanCode: text("pms_rate_plan_code").notNull(),
+    externalRoomTypeId: text("external_room_type_id").notNull(),
+    externalRatePlanId: text("external_rate_plan_id").notNull(),
+    externalLabel: text("external_label").notNull(),
+    commissionBps: integer("commission_bps").notNull().default(0),
+    isActive: boolean("is_active").notNull().default(true),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_channel_mapping_tenant_property"
+    }),
+    uniqueIndex("uq_channel_mapping_pair").on(
+      t.tenantId,
+      t.propertyId,
+      t.connectionId,
+      t.pmsRoomTypeCode,
+      t.pmsRatePlanCode
+    )
+  ]
+);
+
+export const channelOutboundSyncJobs = pgTable(
+  "channel_outbound_sync_jobs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    connectionId: uuid("connection_id").notNull(),
+    syncType: text("sync_type").notNull(),
+    businessDate: date("business_date").notNull(),
+    roomTypeCode: text("room_type_code").notNull(),
+    ratePlanCode: text("rate_plan_code").notNull(),
+    payloadJson: jsonb("payload_json").notNull(),
+    status: text("status").notNull().default("PENDING"),
+    attemptCount: integer("attempt_count").notNull().default(0),
+    maxAttempts: integer("max_attempts").notNull().default(3),
+    nextRetryAtUtc: timestamp("next_retry_at_utc", { withTimezone: true }).notNull().defaultNow(),
+    lastError: text("last_error"),
+    createdAtUtc: timestamp("created_at_utc", { withTimezone: true }).notNull().defaultNow(),
+    updatedAtUtc: timestamp("updated_at_utc", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_channel_sync_job_tenant_property"
+    }),
+    index("idx_channel_sync_status_retry").on(t.tenantId, t.propertyId, t.status, t.nextRetryAtUtc)
+  ]
+);
+
+export const channelInboundMessages = pgTable(
+  "channel_inbound_messages",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    connectionId: uuid("connection_id").notNull(),
+    messageId: text("message_id").notNull(),
+    channelCode: text("channel_code").notNull(),
+    externalReservationId: text("external_reservation_id").notNull(),
+    sequenceNumber: integer("sequence_number").notNull(),
+    action: text("action").notNull(),
+    payloadHash: text("payload_hash").notNull(),
+    status: text("status").notNull(),
+    pmsReservationId: uuid("pms_reservation_id"),
+    reason: text("reason").notNull(),
+    receivedAtUtc: timestamp("received_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_channel_inbound_tenant_property"
+    }),
+    uniqueIndex("uq_channel_inbound_msg").on(t.tenantId, t.propertyId, t.channelCode, t.messageId)
+  ]
+);
+
+export const channelReservations = pgTable(
+  "channel_reservations",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    channelCode: text("channel_code").notNull(),
+    externalReservationId: text("external_reservation_id").notNull(),
+    lastSequenceNumber: integer("last_sequence_number").notNull(),
+    lastEventTimestampUtc: timestamp("last_event_timestamp_utc", { withTimezone: true }).notNull(),
+    status: text("status").notNull(),
+    guestFullName: text("guest_full_name").notNull(),
+    roomTypeCode: text("room_type_code").notNull(),
+    ratePlanCode: text("rate_plan_code").notNull(),
+    checkInDate: date("check_in_date").notNull(),
+    checkOutDate: date("check_out_date").notNull(),
+    totalAmountMinor: integer("total_amount_minor").notNull(),
+    commissionMinor: integer("commission_minor").notNull().default(0),
+    currency: text("currency").notNull().default("TRY"),
+    version: integer("version").notNull().default(1),
+    updatedAtUtc: timestamp("updated_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_channel_res_tenant_property"
+    }),
+    uniqueIndex("uq_channel_res_ext").on(
+      t.tenantId,
+      t.propertyId,
+      t.channelCode,
+      t.externalReservationId
+    )
+  ]
+);
+
+export const channelReconciliationItems = pgTable(
+  "channel_reconciliation_items",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    connectionId: uuid("connection_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    roomTypeCode: text("room_type_code").notNull(),
+    ratePlanCode: text("rate_plan_code").notNull(),
+    discrepancyType: text("discrepancy_type").notNull(),
+    pmsValue: text("pms_value").notNull(),
+    channelValue: text("channel_value").notNull(),
+    status: text("status").notNull().default("OPEN"),
+    detectedAtUtc: timestamp("detected_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_channel_recon_tenant_property"
+    }),
+    index("idx_channel_recon_status").on(t.tenantId, t.propertyId, t.status, t.businessDate)
   ]
 );

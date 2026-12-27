@@ -39,7 +39,15 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       path.resolve(process.cwd(), "service/db/migrations/0008_phase10_energy_and_leak_detection.sql"),
       "utf8"
     );
-    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}\n${migration07}\n${migration08}`;
+    const migration09 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0009_phase11_rms_revenue_management.sql"),
+      "utf8"
+    );
+    const migration10 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0010_phase12_channel_integrations.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}\n${migration07}\n${migration08}\n${migration09}\n${migration10}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
@@ -189,7 +197,20 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       energy_tariff_schedules: [{ tenantId: tenantA }, { tenantId: tenantB }],
       energy_load_shift_plans: [{ tenantId: tenantA }, { tenantId: tenantB }],
       energy_floor_closure_recommendations: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      energy_verified_savings: [{ tenantId: tenantA }, { tenantId: tenantB }]
+      energy_verified_savings: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      rms_daily_snapshots: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      rms_competitor_rates: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      rms_event_calendar: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      rms_pricing_rules: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      rms_property_guardrails: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      rms_price_recommendations: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      rms_experiments: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      channel_connections: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      channel_room_rate_mappings: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      channel_outbound_sync_jobs: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      channel_inbound_messages: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      channel_reservations: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      channel_reconciliation_items: [{ tenantId: tenantA }, { tenantId: tenantB }]
     };
 
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>

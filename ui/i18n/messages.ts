@@ -312,6 +312,54 @@ export const MESSAGES = {
         rejectClosure: "Reddet"
       },
       empty: "Bu görünümde enerji kaydı bulunamadı."
+    },
+    rms: {
+      title: "RMS Gelir Yönetimi",
+      subtitle: "90 günlük ısı takvimi, pickup eğrisi, rakip analizi, kural motoru ve onaylı fiyatlama",
+      tabs: {
+        calendar: "90 Günlük Takvim & Rakip",
+        recommendations: "Fiyat Önerileri & Onay",
+        simulator: "Fiyat Simülatörü",
+        experiments: "Kurallar & A/B Deneyleri"
+      },
+      kpis: {
+        occupancy: "Ortalama Doluluk",
+        adr: "ADR (Ortalama Fiyat)",
+        revpar: "RevPAR",
+        forecastMape: "Tahmin Hatası (MAPE)"
+      },
+      actions: {
+        approve: "Onayla ve Yayınla",
+        bulkApprove: "Seçilileri Toplu Onayla",
+        revert: "Geri Al",
+        whyPrice: "Neden bu fiyat?",
+        simulate: "Simüle Et"
+      },
+      empty: "Bu görünümde RMS kaydı bulunamadı."
+    },
+    channels: {
+      title: "Kanal Entegrasyonları & Web Rezervasyon",
+      subtitle: "Tek channel manager bağlantısı, oda/fiyat eşleme, senkron kuyruğu, mutabakat ve doğrudan web rezervasyon motoru",
+      tabs: {
+        health: "Sağlık & Net Gelir",
+        mappings: "Oda & Fiyat Eşleme",
+        sync: "Kuyruk, İçe Akış & Mutabakat",
+        webBooking: "Web Rezervasyon Motoru"
+      },
+      kpis: {
+        activeChannels: "Aktif Kanal",
+        queueAndDlq: "Kuyruk / Hata (DLQ)",
+        discrepancies: "Mutabakat Farkı",
+        netRevenue: "Komisyon Sonrası Net Gelir"
+      },
+      actions: {
+        runReconciliation: "Mutabakat Çalıştır",
+        retryJob: "Elle Yeniden Gönder",
+        autoHeal: "Farkları Otomatik Düzelt",
+        pushSync: "Dışa Senkron Gönder",
+        completeBooking: "Rezervasyonu Tamamla"
+      },
+      empty: "Bu görünümde kanal kaydı bulunamadı."
     }
   },
   en: {
@@ -625,6 +673,54 @@ export const MESSAGES = {
         rejectClosure: "Reject"
       },
       empty: "No energy records in this view."
+    },
+    rms: {
+      title: "RMS Revenue Management",
+      subtitle: "90-day heatmap, pickup curve, competitor rates, rule engine and approved pricing",
+      tabs: {
+        calendar: "90-Day Calendar & Compset",
+        recommendations: "Recommendations & Approval",
+        simulator: "Price Simulator",
+        experiments: "Rules & A/B Experiments"
+      },
+      kpis: {
+        occupancy: "Average Occupancy",
+        adr: "ADR",
+        revpar: "RevPAR",
+        forecastMape: "Forecast Error (MAPE)"
+      },
+      actions: {
+        approve: "Approve & Publish",
+        bulkApprove: "Bulk Approve Selected",
+        revert: "Revert",
+        whyPrice: "Why this price?",
+        simulate: "Simulate"
+      },
+      empty: "No RMS records in this view."
+    },
+    channels: {
+      title: "Channel Integrations & Web Booking",
+      subtitle: "Single channel manager hub, room/rate mapping, sync queue, reconciliation and direct web booking engine",
+      tabs: {
+        health: "Health & Net Revenue",
+        mappings: "Room & Rate Mapping",
+        sync: "Queue, Inbound & Reconciliation",
+        webBooking: "Web Booking Engine"
+      },
+      kpis: {
+        activeChannels: "Active Channels",
+        queueAndDlq: "Queue / Dead-Letter",
+        discrepancies: "Open Discrepancies",
+        netRevenue: "Net Revenue (Post-Comm.)"
+      },
+      actions: {
+        runReconciliation: "Run Reconciliation",
+        retryJob: "Retry Manually",
+        autoHeal: "Auto-Heal Discrepancies",
+        pushSync: "Push Outbound Sync",
+        completeBooking: "Complete Booking"
+      },
+      empty: "No channel records in this view."
     }
   }
 } as const;

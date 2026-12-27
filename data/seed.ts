@@ -19,6 +19,14 @@ import type {
   VerifiedSavingsRecord
 } from "@/domain/energy/types";
 import type {
+  ChannelConnection,
+  ChannelReservationRecord,
+  ChannelRoomRateMapping,
+  InboundMessageLog,
+  OutboundSyncJob,
+  ReconciliationItem
+} from "@/domain/channels/types";
+import type {
   GroupBlock,
   GuestProfile,
   PmsPhysicalRoom,
@@ -2152,6 +2160,445 @@ export const PHASE10_DEMO_DATA: {
       currency: "TRY",
       verifiedDate: "2026-12-22",
       verifiedByUserId: USER_MGR
+    }
+  ]
+};
+
+export const PHASE11_DEMO_DATA = {
+  guardrails: {
+    minRateMinor: 250_000,
+    maxRateMinor: 1_200_000,
+    stepIncrementMinor: 5_000,
+    maxDailyChangeBps: 2000,
+    roundingUnitMinor: 5_000,
+    autoPublishAllowed: false,
+    currency: "TRY" as const
+  },
+  costFloor: {
+    variableCostPerRoomMinor: 65_000,
+    commissionBps: 1500,
+    taxBps: 1000,
+    minContributionMinor: 45_000,
+    currency: "TRY" as const
+  },
+  snapshots: [
+    {
+      id: "b1000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-29" as const,
+      roomTypeCode: "STD",
+      totalPhysicalRooms: 30,
+      oooRooms: 0,
+      sellableRooms: 30,
+      soldRooms: 27,
+      cancelledRooms: 1,
+      noShowRooms: 0,
+      totalNightsSold: 54,
+      roomRevenueMinor: 12_150_000,
+      currentRateMinor: 450_000,
+      currency: "TRY" as const,
+      netPickup3h: 2,
+      netPickup24h: 6,
+      paceVsLastYearBps: 1200,
+      bookingVelocityPerHourX100: 67,
+      channelBreakdown: [
+        { key: "DIRECT", soldRooms: 12, roomRevenueMinor: 5_400_000, adrMinor: 450_000, cancelledRooms: 0, noShowRooms: 0, losX100: 210 },
+        { key: "OTA", soldRooms: 15, roomRevenueMinor: 6_750_000, adrMinor: 450_000, cancelledRooms: 1, noShowRooms: 0, losX100: 190 }
+      ],
+      segmentBreakdown: [
+        { key: "LEISURE", soldRooms: 20, roomRevenueMinor: 9_000_000, adrMinor: 450_000, cancelledRooms: 1, noShowRooms: 0, losX100: 200 },
+        { key: "CORPORATE", soldRooms: 7, roomRevenueMinor: 3_150_000, adrMinor: 450_000, cancelledRooms: 0, noShowRooms: 0, losX100: 200 }
+      ],
+      capturedAtUtc: new Date("2026-12-27T12:00:00Z")
+    },
+    {
+      id: "b1000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-30" as const,
+      roomTypeCode: "STD",
+      totalPhysicalRooms: 30,
+      oooRooms: 1,
+      sellableRooms: 29,
+      soldRooms: 22,
+      cancelledRooms: 0,
+      noShowRooms: 0,
+      totalNightsSold: 44,
+      roomRevenueMinor: 10_560_000,
+      currentRateMinor: 480_000,
+      currency: "TRY" as const,
+      netPickup3h: 6,
+      netPickup24h: 11,
+      paceVsLastYearBps: 1850,
+      bookingVelocityPerHourX100: 200,
+      channelBreakdown: [],
+      segmentBreakdown: [],
+      capturedAtUtc: new Date("2026-12-27T12:00:00Z")
+    },
+    {
+      id: "b1000000-0000-4000-8000-000000000003",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2027-01-10" as const,
+      roomTypeCode: "STD",
+      totalPhysicalRooms: 30,
+      oooRooms: 0,
+      sellableRooms: 30,
+      soldRooms: 20,
+      cancelledRooms: 1,
+      noShowRooms: 0,
+      totalNightsSold: 40,
+      roomRevenueMinor: 8_400_000,
+      currentRateMinor: 420_000,
+      currency: "TRY" as const,
+      netPickup3h: 1,
+      netPickup24h: 4,
+      paceVsLastYearBps: 500,
+      bookingVelocityPerHourX100: 33,
+      channelBreakdown: [],
+      segmentBreakdown: [],
+      capturedAtUtc: new Date("2026-12-27T12:00:00Z")
+    }
+  ],
+  competitorRates: [
+    {
+      id: "b2000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      competitorName: "Grand Marina Hotel",
+      businessDate: "2026-12-29" as const,
+      roomTypeCode: "STD",
+      rateMinor: 510_000,
+      currency: "TRY" as const,
+      source: "PERMITTED_FEED" as const,
+      isPermittedSource: true,
+      enteredByUserId: null,
+      capturedAtUtc: new Date("2026-12-27T10:00:00Z")
+    },
+    {
+      id: "b2000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      competitorName: "Palace Suites",
+      businessDate: "2026-12-29" as const,
+      roomTypeCode: "STD",
+      rateMinor: 495_000,
+      currency: "TRY" as const,
+      source: "MANUAL" as const,
+      isPermittedSource: true,
+      enteredByUserId: USER_MGR,
+      capturedAtUtc: new Date("2026-12-27T11:00:00Z")
+    }
+  ],
+  historicalPickupPoints: [
+    { businessDate: "2026-12-20" as const, actualFinalSoldRooms: 26, otbAtSameLeadTime: 22, historicalPickupToArrival: 4 },
+    { businessDate: "2026-12-21" as const, actualFinalSoldRooms: 28, otbAtSameLeadTime: 23, historicalPickupToArrival: 5 },
+    { businessDate: "2026-12-22" as const, actualFinalSoldRooms: 24, otbAtSameLeadTime: 21, historicalPickupToArrival: 3 }
+  ],
+  heatmap90Days: [
+    { weekLabel: "H1", dayLabel: "Pzt", occupancyPct: 62 },
+    { weekLabel: "H1", dayLabel: "Sal", occupancyPct: 68 },
+    { weekLabel: "H1", dayLabel: "Çar", occupancyPct: 74 },
+    { weekLabel: "H1", dayLabel: "Per", occupancyPct: 81 },
+    { weekLabel: "H1", dayLabel: "Cum", occupancyPct: 92 },
+    { weekLabel: "H1", dayLabel: "Cmt", occupancyPct: 95 },
+    { weekLabel: "H1", dayLabel: "Paz", occupancyPct: 70 },
+    { weekLabel: "H2", dayLabel: "Pzt", occupancyPct: 45 },
+    { weekLabel: "H2", dayLabel: "Sal", occupancyPct: 48 },
+    { weekLabel: "H2", dayLabel: "Çar", occupancyPct: 55 },
+    { weekLabel: "H2", dayLabel: "Per", occupancyPct: 60 },
+    { weekLabel: "H2", dayLabel: "Cum", occupancyPct: 78 },
+    { weekLabel: "H2", dayLabel: "Cmt", occupancyPct: 84 },
+    { weekLabel: "H2", dayLabel: "Paz", occupancyPct: 52 }
+  ],
+  recommendations: [
+    {
+      id: "b3000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-29" as const,
+      roomTypeCode: "STD",
+      currentRateMinor: 450_000,
+      recommendedRateMinor: 540_000,
+      currency: "TRY" as const,
+      snapshotHash: "2026-12-29:STD:30:27:450000:2",
+      status: "PROPOSED" as const,
+      explanation: {
+        isManualBlackout: false,
+        triggeredRuleCode: "LAST_MINUTE_HIGH_OCC",
+        triggeredRuleName: "Son <=3 gün ve doluluk > %85",
+        actionType: "PERCENT_CHANGE" as const,
+        packageSuggestionCode: null,
+        triggerAlert: false,
+        rawRuleChangeBps: 5000,
+        appliedChangeBps: 2000,
+        wasClippedByDailyLimit: true,
+        limitClippedReason: "öneri %50, limit nedeniyle %20",
+        wasClampedToFloorOrCeiling: false,
+        netFloorMinor: 142_353,
+        effectiveMinRateMinor: 250_000,
+        effectiveMaxRateMinor: 1_200_000,
+        estimatedDailyRevenueImpactMinor: 270_000,
+        daysToArrival: 2,
+        occupancyBps: 9000,
+        netPickup3h: 2
+      },
+      approvedByUserId: null,
+      approvedAt: null,
+      publishedAt: null,
+      revertedByUserId: null,
+      revertedAt: null,
+      revertReason: null,
+      createdAt: new Date("2026-12-27T12:05:00Z"),
+      version: 1
+    },
+    {
+      id: "b3000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-30" as const,
+      roomTypeCode: "STD",
+      currentRateMinor: 480_000,
+      recommendedRateMinor: 575_000,
+      currency: "TRY" as const,
+      snapshotHash: "2026-12-30:STD:29:22:480000:6",
+      status: "PROPOSED" as const,
+      explanation: {
+        isManualBlackout: false,
+        triggeredRuleCode: "PICKUP_SURGE_3H",
+        triggeredRuleName: "Son 3 saatte hızlı pickup (>= 5 oda)",
+        actionType: "PERCENT_CHANGE" as const,
+        packageSuggestionCode: null,
+        triggerAlert: true,
+        rawRuleChangeBps: 2000,
+        appliedChangeBps: 2000,
+        wasClippedByDailyLimit: false,
+        limitClippedReason: null,
+        wasClampedToFloorOrCeiling: false,
+        netFloorMinor: 142_353,
+        effectiveMinRateMinor: 250_000,
+        effectiveMaxRateMinor: 1_200_000,
+        estimatedDailyRevenueImpactMinor: 665_000,
+        daysToArrival: 3,
+        occupancyBps: 7586,
+        netPickup3h: 6
+      },
+      approvedByUserId: null,
+      approvedAt: null,
+      publishedAt: null,
+      revertedByUserId: null,
+      revertedAt: null,
+      revertReason: null,
+      createdAt: new Date("2026-12-27T12:06:00Z"),
+      version: 1
+    }
+  ],
+  experiments: [
+    {
+      id: "b4000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      name: "Aralık Hafta Sonu Dinamik Fiyat Deneyi",
+      startDate: "2026-12-01" as const,
+      endDate: "2026-12-20" as const,
+      status: "RUNNING" as const,
+      controlRevparMinor: 310_000,
+      treatmentRevparMinor: 345_000,
+      measuredUpliftBps: 1129,
+      sampleNights: 10,
+      currency: "TRY" as const,
+      version: 1
+    }
+  ]
+};
+
+export const PHASE12_DEMO_DATA: {
+  readonly connections: readonly ChannelConnection[];
+  readonly mappings: readonly ChannelRoomRateMapping[];
+  readonly outboundJobs: readonly OutboundSyncJob[];
+  readonly inboundLogs: readonly InboundMessageLog[];
+  readonly reservations: readonly ChannelReservationRecord[];
+  readonly reconciliationItems: readonly ReconciliationItem[];
+} = {
+  connections: [
+    {
+      id: "c1000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      channelCode: "ANATOLIA_CM",
+      channelName: "Anatolia Channel Manager",
+      providerType: "CHANNEL_MANAGER",
+      parentConnectionId: null,
+      directCertificationDeferred: true,
+      status: "HEALTHY",
+      commissionBps: 1500,
+      webhookSecret: "demo-secret-anatolia-cm",
+      lastSyncAtUtc: new Date("2026-12-27T11:30:00Z"),
+      consecutiveFailures: 0,
+      version: 1
+    },
+    {
+      id: "c1000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      channelCode: "DIRECT_WEB",
+      channelName: "Web Rezervasyon Motoru",
+      providerType: "DIRECT_WEB",
+      parentConnectionId: null,
+      directCertificationDeferred: false,
+      status: "HEALTHY",
+      commissionBps: 0,
+      webhookSecret: "demo-secret-direct-web",
+      lastSyncAtUtc: new Date("2026-12-27T11:45:00Z"),
+      consecutiveFailures: 0,
+      version: 1
+    }
+  ],
+  mappings: [
+    {
+      id: "c2000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      connectionId: "c1000000-0000-4000-8000-000000000001",
+      pmsRoomTypeCode: "STD",
+      pmsRatePlanCode: "BAR",
+      externalRoomTypeId: "CM-RM-STD",
+      externalRatePlanId: "CM-RP-BAR",
+      externalLabel: "Standard Oda / Esnek Fiyat",
+      commissionBps: 1500,
+      isActive: true,
+      version: 1
+    },
+    {
+      id: "c2000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      connectionId: "c1000000-0000-4000-8000-000000000001",
+      pmsRoomTypeCode: "DLX",
+      pmsRatePlanCode: "BAR",
+      externalRoomTypeId: "CM-RM-DLX",
+      externalRatePlanId: "CM-RP-BAR",
+      externalLabel: "Deluxe Oda / Esnek Fiyat",
+      commissionBps: 1500,
+      isActive: true,
+      version: 1
+    }
+  ],
+  outboundJobs: [
+    {
+      id: "c3000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      connectionId: "c1000000-0000-4000-8000-000000000001",
+      syncType: "INVENTORY",
+      businessDate: "2026-12-28",
+      roomTypeCode: "STD",
+      ratePlanCode: "BAR",
+      payload: { availableRooms: 12 },
+      status: "SUCCEEDED",
+      attemptCount: 1,
+      maxAttempts: 3,
+      nextRetryAtUtc: new Date("2026-12-27T11:30:00Z"),
+      lastError: null,
+      createdAtUtc: new Date("2026-12-27T11:29:00Z"),
+      updatedAtUtc: new Date("2026-12-27T11:30:00Z"),
+      version: 1
+    },
+    {
+      id: "c3000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      connectionId: "c1000000-0000-4000-8000-000000000001",
+      syncType: "RATE",
+      businessDate: "2026-12-29",
+      roomTypeCode: "DLX",
+      ratePlanCode: "BAR",
+      payload: { rateMinor: 560_000, currency: "TRY" },
+      status: "DEAD_LETTER",
+      attemptCount: 3,
+      maxAttempts: 3,
+      nextRetryAtUtc: new Date("2026-12-27T11:35:00Z"),
+      lastError: "HTTP 503: Kanal yöneticisi zaman aşımı",
+      createdAtUtc: new Date("2026-12-27T11:31:00Z"),
+      updatedAtUtc: new Date("2026-12-27T11:35:00Z"),
+      version: 3
+    }
+  ],
+  inboundLogs: [
+    {
+      id: "c4000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      connectionId: "c1000000-0000-4000-8000-000000000001",
+      messageId: "msg-cm-1001",
+      channelCode: "ANATOLIA_CM",
+      externalReservationId: "CM-RES-8801",
+      sequenceNumber: 1,
+      action: "NEW",
+      payloadHash: "hash-cm-1001",
+      status: "PROCESSED",
+      pmsReservationId: "c5000000-0000-4000-8000-000000000001",
+      reason: "Rezervasyon işlendi (CONFIRMED)",
+      receivedAtUtc: new Date("2026-12-27T10:15:00Z")
+    }
+  ],
+  reservations: [
+    {
+      id: "c5000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      channelCode: "ANATOLIA_CM",
+      externalReservationId: "CM-RES-8801",
+      lastSequenceNumber: 1,
+      lastEventTimestampUtc: "2026-12-27T10:15:00Z",
+      status: "CONFIRMED",
+      guestFullName: "Mert Kaya",
+      roomTypeCode: "STD",
+      ratePlanCode: "BAR",
+      checkInDate: "2026-12-28",
+      checkOutDate: "2026-12-30",
+      totalAmountMinor: 840_000,
+      commissionMinor: 126_000,
+      currency: "TRY",
+      version: 1,
+      updatedAtUtc: new Date("2026-12-27T10:15:00Z")
+    },
+    {
+      id: "c5000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      channelCode: "DIRECT_WEB",
+      externalReservationId: "WEB-772100",
+      lastSequenceNumber: 1,
+      lastEventTimestampUtc: "2026-12-27T11:00:00Z",
+      status: "CONFIRMED",
+      guestFullName: "Selin Yıldız",
+      roomTypeCode: "DLX",
+      ratePlanCode: "BAR",
+      checkInDate: "2026-12-29",
+      checkOutDate: "2026-12-31",
+      totalAmountMinor: 1_232_000,
+      commissionMinor: 0,
+      currency: "TRY",
+      version: 1,
+      updatedAtUtc: new Date("2026-12-27T11:00:00Z")
+    }
+  ],
+  reconciliationItems: [
+    {
+      id: "c6000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      connectionId: "c1000000-0000-4000-8000-000000000001",
+      businessDate: "2026-12-29",
+      roomTypeCode: "STD",
+      ratePlanCode: "BAR",
+      discrepancyType: "INVENTORY_MISMATCH",
+      pmsValue: "10",
+      channelValue: "12",
+      status: "OPEN",
+      detectedAtUtc: new Date("2026-12-27T11:40:00Z")
     }
   ]
 };
