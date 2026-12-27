@@ -1,0 +1,552 @@
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+  foreignKey
+} from "drizzle-orm/pg-core";
+
+/**
+ * Platform (SaaS sağlayıcı) yöneticileri - kiracı dışı ayrı yetki alanı.
+ */
+export const platformAdmins = pgTable(
+  "platform_admins",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    email: text("email").notNull(),
+    fullName: text("full_name").notNull(),
+    passwordHash: text("password_hash").notNull(),
+    totpSecretEnc: text("totp_secret_enc").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [uniqueIndex("uq_platform_admins_email").on(t.email)]
+);
+
+/**
+ * Kiracı (işletme grubu / zincir).
+ */
+export const tenants = pgTable(
+  "tenants",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: text("slug").notNull(),
+    name: text("name").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [uniqueIndex("uq_tenants_slug").on(t.slug)]
+);
+
+/**
+ * Tesis (otel).
+ */
+export const properties = pgTable(
+  "properties",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "restrict" }),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    uniqueIndex("uq_properties_tenant_id_id").on(t.tenantId, t.id),
+    uniqueIndex("uq_properties_tenant_code").on(t.tenantId, t.code),
+    index("idx_properties_tenant_id").on(t.tenantId)
+  ]
+);
+
+/**
+ * Tesis ayarları (geçerlilik tarihi taşır).
+ */
+export const propertySettings = pgTable(
+  "property_settings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    timeZone: text("time_zone").notNull().default("Europe/Istanbul"),
+    currency: text("currency").notNull().default("TRY"),
+    defaultLocale: text("default_locale").notNull().default("tr"),
+    taxRateBps: integer("tax_rate_bps").notNull().default(1000),
+    roundingMode: text("rounding_mode").notNull().default("HALF_UP"),
+    checkInTime: text("check_in_time").notNull().default("14:00"),
+    checkOutTime: text("check_out_time").notNull().default("12:00"),
+    businessDayCutoffHour: integer("business_day_cutoff_hour").notNull().default(4),
+    effectiveFrom: timestamp("effective_from", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_property_settings_tenant_property"
+    }),
+    index("idx_property_settings_tenant_property").on(t.tenantId, t.propertyId, t.effectiveFrom)
+  ]
+);
+
+/**
+ * Departmanlar (Ön Büro, Kat Hizmetleri, F&B, Muhasebe vb.).
+ */
+export const departments = pgTable(
+  "departments",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_departments_tenant_property"
+    }),
+    uniqueIndex("uq_departments_tenant_id_id").on(t.tenantId, t.id),
+    uniqueIndex("uq_departments_tenant_prop_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+/**
+ * Kullanıcılar (kiracı kapsamında kimlik).
+ */
+export const users = pgTable(
+  "users",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "restrict" }),
+    email: text("email").notNull(),
+    fullName: text("full_name").notNull(),
+    passwordHash: text("password_hash").notNull(),
+    pinHash: text("pin_hash"),
+    isActive: boolean("is_active").notNull().default(true),
+    mfaEnabled: boolean("mfa_enabled").notNull().default(false),
+    failedLoginAttempts: integer("failed_login_attempts").notNull().default(0),
+    lockedUntil: timestamp("locked_until", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    uniqueIndex("uq_users_tenant_id_id").on(t.tenantId, t.id),
+    uniqueIndex("uq_users_tenant_email").on(t.tenantId, t.email),
+    index("idx_users_tenant_id").on(t.tenantId)
+  ]
+);
+
+/**
+ * Roller (hazır şablonlar veya tesise özel roller).
+ */
+export const roles = pgTable(
+  "roles",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "restrict" }),
+    propertyId: uuid("property_id"),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    isSystemTemplate: boolean("is_system_template").notNull().default(false),
+    mfaRequired: boolean("mfa_required").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    uniqueIndex("uq_roles_tenant_id_id").on(t.tenantId, t.id),
+    uniqueIndex("uq_roles_tenant_prop_code").on(t.tenantId, t.propertyId, t.code),
+    index("idx_roles_tenant_id").on(t.tenantId)
+  ]
+);
+
+/**
+ * Rol izinleri + ABAC koşulları.
+ */
+export const rolePermissions = pgTable(
+  "role_permissions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    roleId: uuid("role_id").notNull(),
+    permission: text("permission").notNull(),
+    conditions: jsonb("conditions"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.roleId],
+      foreignColumns: [roles.tenantId, roles.id],
+      name: "fk_role_permissions_tenant_role"
+    }),
+    uniqueIndex("uq_role_permissions_tenant_role_perm").on(t.tenantId, t.roleId, t.permission)
+  ]
+);
+
+/**
+ * Üyelik: bir kullanıcı farklı otellerde farklı rol ve departman alabilir.
+ */
+export const memberships = pgTable(
+  "memberships",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    roleId: uuid("role_id").notNull(),
+    departmentId: uuid("department_id"),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.userId],
+      foreignColumns: [users.tenantId, users.id],
+      name: "fk_memberships_tenant_user"
+    }),
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_memberships_tenant_property"
+    }),
+    foreignKey({
+      columns: [t.tenantId, t.roleId],
+      foreignColumns: [roles.tenantId, roles.id],
+      name: "fk_memberships_tenant_role"
+    }),
+    uniqueIndex("uq_memberships_tenant_user_property").on(t.tenantId, t.userId, t.propertyId),
+    index("idx_memberships_tenant_user").on(t.tenantId, t.userId)
+  ]
+);
+
+/**
+ * Oturumlar (uzaktan çıkış ve aktif tesis bağlamı).
+ */
+export const sessions = pgTable(
+  "sessions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    activePropertyId: uuid("active_property_id").notNull(),
+    tokenHash: text("token_hash").notNull(),
+    ipAddress: text("ip_address").notNull(),
+    userAgent: text("user_agent").notNull(),
+    mfaVerified: boolean("mfa_verified").notNull().default(false),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.userId],
+      foreignColumns: [users.tenantId, users.id],
+      name: "fk_sessions_tenant_user"
+    }),
+    uniqueIndex("uq_sessions_token_hash").on(t.tokenHash),
+    index("idx_sessions_tenant_user").on(t.tenantId, t.userId)
+  ]
+);
+
+/**
+ * TOTP MFA gizli anahtarları.
+ */
+export const totpSecrets = pgTable(
+  "totp_secrets",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    secretEnc: text("secret_enc").notNull(),
+    verifiedAt: timestamp("verified_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.userId],
+      foreignColumns: [users.tenantId, users.id],
+      name: "fk_totp_secrets_tenant_user"
+    }),
+    uniqueIndex("uq_totp_secrets_tenant_user").on(t.tenantId, t.userId)
+  ]
+);
+
+/**
+ * MFA kurtarma kodları (tek kullanımlık hash).
+ */
+export const recoveryCodes = pgTable(
+  "recovery_codes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    codeHash: text("code_hash").notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.userId],
+      foreignColumns: [users.tenantId, users.id],
+      name: "fk_recovery_codes_tenant_user"
+    }),
+    index("idx_recovery_codes_tenant_user").on(t.tenantId, t.userId)
+  ]
+);
+
+/**
+ * Kullanıcı davetleri.
+ */
+export const invitations = pgTable(
+  "invitations",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    roleId: uuid("role_id").notNull(),
+    email: text("email").notNull(),
+    tokenHash: text("token_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    acceptedAt: timestamp("accepted_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_invitations_tenant_property"
+    }),
+    uniqueIndex("uq_invitations_token_hash").on(t.tokenHash),
+    index("idx_invitations_tenant_email").on(t.tenantId, t.email)
+  ]
+);
+
+/**
+ * Parola sıfırlama talepleri.
+ */
+export const passwordResets = pgTable(
+  "password_resets",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    tokenHash: text("token_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.userId],
+      foreignColumns: [users.tenantId, users.id],
+      name: "fk_password_resets_tenant_user"
+    }),
+    uniqueIndex("uq_password_resets_token_hash").on(t.tokenHash)
+  ]
+);
+
+/**
+ * Vardiyada ortak cihaz için kayıtlı cihazlar (PIN ile hızlı kullanıcı değişimi).
+ */
+export const shiftDevices = pgTable(
+  "shift_devices",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    deviceName: text("device_name").notNull(),
+    deviceTokenHash: text("device_token_hash").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_shift_devices_tenant_property"
+    }),
+    uniqueIndex("uq_shift_devices_token_hash").on(t.deviceTokenHash),
+    index("idx_shift_devices_tenant_property").on(t.tenantId, t.propertyId)
+  ]
+);
+
+/**
+ * Platform yöneticisinin kiracı/otel verisine gerekçeli, süreli ve loglu erişim izni.
+ */
+export const platformAccessGrants = pgTable(
+  "platform_access_grants",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    platformAdminId: uuid("platform_admin_id")
+      .notNull()
+      .references(() => platformAdmins.id, { onDelete: "restrict" }),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    reason: text("reason").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: uuid("created_by"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_platform_grants_tenant_property"
+    }),
+    index("idx_platform_grants_tenant_expires").on(t.tenantId, t.expiresAt)
+  ]
+);
+
+/**
+ * Yalnızca ekleme (append-only) yapılan denetim izi tablosu.
+ * Zincirleme SHA-256 hash ile kurcalamaya karşı izlenebilir.
+ */
+export const auditLogs = pgTable(
+  "audit_logs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id"),
+    actorUserId: uuid("actor_user_id"),
+    actorType: text("actor_type").notNull(), // USER | PLATFORM_ADMIN | SYSTEM
+    action: text("action").notNull(),
+    resourceType: text("resource_type").notNull(),
+    resourceId: text("resource_id").notNull(),
+    reason: text("reason"),
+    ipAddress: text("ip_address").notNull(),
+    userAgent: text("user_agent").notNull(),
+    beforeState: jsonb("before_state"),
+    afterState: jsonb("after_state"),
+    prevHash: text("prev_hash").notNull(),
+    entryHash: text("entry_hash").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    index("idx_audit_logs_tenant_created").on(t.tenantId, t.createdAt),
+    uniqueIndex("uq_audit_logs_tenant_entry_hash").on(t.tenantId, t.entryHash)
+  ]
+);
+
+/**
+ * Kritik yazmalarda idempotency anahtarı tablosu.
+ */
+export const idempotencyKeys = pgTable(
+  "idempotency_keys",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id"),
+    idempotencyKey: text("idempotency_key").notNull(),
+    requestHash: text("request_hash").notNull(),
+    responseStatus: integer("response_status").notNull(),
+    responseBody: jsonb("response_body").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    uniqueIndex("uq_idempotency_tenant_key").on(t.tenantId, t.idempotencyKey),
+    index("idx_idempotency_expires").on(t.expiresAt)
+  ]
+);
+
+/**
+ * Modüller arası olaylar için transactional outbox tablosu.
+ */
+export const outboxEvents = pgTable(
+  "outbox_events",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id"),
+    eventType: text("event_type").notNull(),
+    aggregateType: text("aggregate_type").notNull(),
+    aggregateId: uuid("aggregate_id").notNull(),
+    payload: jsonb("payload").notNull(),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    attempts: integer("attempts").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    index("idx_outbox_tenant_unpublished").on(t.tenantId, t.publishedAt, t.createdAt)
+  ]
+);
+
+/**
+ * CI ve testlerin her kiracı tablosunda RLS politikası olduğunu doğrulaması için liste.
+ */
+export const TENANT_SCOPED_TABLES = [
+  "properties",
+  "property_settings",
+  "departments",
+  "users",
+  "roles",
+  "role_permissions",
+  "memberships",
+  "sessions",
+  "totp_secrets",
+  "recovery_codes",
+  "invitations",
+  "password_resets",
+  "shift_devices",
+  "platform_access_grants",
+  "audit_logs",
+  "idempotency_keys",
+  "outbox_events"
+] as const;

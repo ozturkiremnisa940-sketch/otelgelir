@@ -1,0 +1,202 @@
+/**
+ * İzin adlandırma kuralı: `modül.kaynak.eylem`
+ */
+export type PermissionCode = `${string}.${string}.${string}`;
+
+export const PERMISSIONS = {
+  // Platform & Tenant & Property yönetimi
+  TENANT_PROPERTY_READ: "tenant.property.read",
+  TENANT_PROPERTY_MANAGE: "tenant.property.manage",
+  TENANT_SETTINGS_UPDATE: "tenant.settings.update",
+  TENANT_USER_INVITE: "tenant.user.invite",
+  TENANT_USER_DEACTIVATE: "tenant.user.deactivate",
+  TENANT_ROLE_MANAGE: "tenant.role.manage",
+
+  // Auth & Session
+  AUTH_SESSION_READ: "auth.session.read",
+  AUTH_SESSION_REVOKE: "auth.session.revoke",
+  AUTH_SHIFT_SWITCH: "auth.shift.switch",
+
+  // Audit
+  AUDIT_LOG_READ: "audit.log.read",
+  AUDIT_LOG_VERIFY: "audit.log.verify",
+
+  // Folio & Finans & POS & PMS (Faz 2 ABAC testleri ve rol şablonları için temel izinler)
+  PMS_RESERVATION_READ: "pms.reservation.read",
+  PMS_RESERVATION_WRITE: "pms.reservation.write",
+  PMS_FRONT_DESK_CHECKIN: "pms.frontdesk.checkin",
+  PMS_FRONT_DESK_CHECKOUT: "pms.frontdesk.checkout",
+  PMS_HOUSEKEEPING_UPDATE: "pms.housekeeping.update",
+
+  FOLIO_CHARGE_CREATE: "folio.charge.create",
+  FOLIO_CHARGE_OVERRIDE: "folio.charge.override",
+  FOLIO_REFUND_APPROVE: "folio.refund.approve",
+
+  POS_ORDER_CREATE: "pos.order.create",
+  POS_DISCOUNT_APPLY: "pos.discount.apply",
+
+  FINANCE_REPORT_READ: "finance.report.read",
+  FINANCE_CLOSE_DAY: "finance.day.close"
+} as const satisfies Record<string, PermissionCode>;
+
+export type KnownPermission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+
+export type RoleTemplateCode =
+  | "TENANT_ADMIN"
+  | "PROPERTY_MANAGER"
+  | "FRONT_DESK"
+  | "HOUSEKEEPING"
+  | "POS_CASHIER"
+  | "ACCOUNTANT";
+
+export interface AbacCondition {
+  /** Minor unit (kuruş) cinsinden maksimum işlem tutarı limiti */
+  readonly maxAmountMinor?: number;
+  /** İzin yalnızca kullanıcının kendi departmanındaki kaynaklar için geçerlidir */
+  readonly requireSameDepartment?: boolean;
+  /** İzin yalnızca aktif bir vardiya içinde geçerlidir */
+  readonly requireActiveShift?: boolean;
+  /** İzin yalnızca kullanıcının aktif tesisindeki kaynaklar için geçerlidir */
+  readonly requireSameProperty?: boolean;
+}
+
+export interface RolePermissionGrant {
+  readonly permission: PermissionCode;
+  readonly conditions?: AbacCondition;
+}
+
+export interface RoleTemplate {
+  readonly code: RoleTemplateCode;
+  readonly nameTr: string;
+  readonly nameEn: string;
+  readonly mfaRequired: boolean;
+  readonly grants: readonly RolePermissionGrant[];
+}
+
+export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
+  TENANT_ADMIN: {
+    code: "TENANT_ADMIN",
+    nameTr: "İşletme Grubu Yöneticisi",
+    nameEn: "Tenant Admin",
+    mfaRequired: true,
+    grants: Object.values(PERMISSIONS).map((permission) => ({ permission }))
+  },
+  PROPERTY_MANAGER: {
+    code: "PROPERTY_MANAGER",
+    nameTr: "Otel Müdürü",
+    nameEn: "Property Manager",
+    mfaRequired: true,
+    grants: [
+      { permission: PERMISSIONS.TENANT_PROPERTY_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.TENANT_SETTINGS_UPDATE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.TENANT_USER_INVITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.TENANT_USER_DEACTIVATE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.TENANT_ROLE_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.AUTH_SESSION_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.AUTH_SESSION_REVOKE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.AUDIT_LOG_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.AUDIT_LOG_VERIFY, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_RESERVATION_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_RESERVATION_WRITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_FRONT_DESK_CHECKIN, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_FRONT_DESK_CHECKOUT, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FOLIO_CHARGE_CREATE, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.FOLIO_CHARGE_OVERRIDE,
+        conditions: { requireSameProperty: true, maxAmountMinor: 500_000 }
+      },
+      {
+        permission: PERMISSIONS.FOLIO_REFUND_APPROVE,
+        conditions: { requireSameProperty: true, maxAmountMinor: 500_000 }
+      },
+      { permission: PERMISSIONS.FINANCE_REPORT_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_CLOSE_DAY, conditions: { requireSameProperty: true } }
+    ]
+  },
+  FRONT_DESK: {
+    code: "FRONT_DESK",
+    nameTr: "Ön Büro Görevlisi",
+    nameEn: "Front Desk Agent",
+    mfaRequired: false,
+    grants: [
+      { permission: PERMISSIONS.AUTH_SHIFT_SWITCH, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_RESERVATION_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_RESERVATION_WRITE, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.PMS_FRONT_DESK_CHECKIN,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.PMS_FRONT_DESK_CHECKOUT,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.FOLIO_CHARGE_CREATE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.FOLIO_CHARGE_OVERRIDE,
+        conditions: {
+          requireSameProperty: true,
+          requireSameDepartment: true,
+          requireActiveShift: true,
+          maxAmountMinor: 50_000
+        }
+      }
+    ]
+  },
+  HOUSEKEEPING: {
+    code: "HOUSEKEEPING",
+    nameTr: "Kat Hizmetleri",
+    nameEn: "Housekeeping",
+    mfaRequired: false,
+    grants: [
+      { permission: PERMISSIONS.AUTH_SHIFT_SWITCH, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.PMS_HOUSEKEEPING_UPDATE,
+        conditions: {
+          requireSameProperty: true,
+          requireSameDepartment: true,
+          requireActiveShift: true
+        }
+      }
+    ]
+  },
+  POS_CASHIER: {
+    code: "POS_CASHIER",
+    nameTr: "POS Kasiyeri",
+    nameEn: "POS Cashier",
+    mfaRequired: false,
+    grants: [
+      { permission: PERMISSIONS.AUTH_SHIFT_SWITCH, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.POS_ORDER_CREATE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.POS_DISCOUNT_APPLY,
+        conditions: {
+          requireSameProperty: true,
+          requireSameDepartment: true,
+          requireActiveShift: true,
+          maxAmountMinor: 25_000
+        }
+      }
+    ]
+  },
+  ACCOUNTANT: {
+    code: "ACCOUNTANT",
+    nameTr: "Muhasebe Uzmanı",
+    nameEn: "Accountant",
+    mfaRequired: true,
+    grants: [
+      { permission: PERMISSIONS.AUDIT_LOG_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_REPORT_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_CLOSE_DAY, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.FOLIO_REFUND_APPROVE,
+        conditions: { requireSameProperty: true, maxAmountMinor: 1_000_000 }
+      }
+    ]
+  }
+};

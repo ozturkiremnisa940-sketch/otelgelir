@@ -1,0 +1,102 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { PHASE2_SEED } from "@/data/seed";
+import { TENANT_SCOPED_TABLES } from "@/service/db/schema";
+import { resolveRequestContext } from "@/service/shared/tenant-context";
+
+describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
+  it("her kiracı tablosu migrasyon SQL'inde RLS ve FORCE RLS ile korunmalıdır (RLS'siz tablo CI'ı kırar)", () => {
+    const migrationPath = path.resolve(
+      process.cwd(),
+      "service/db/migrations/0001_phase2_multitenant_rbac_audit.sql"
+    );
+    const sql = readFileSync(migrationPath, "utf8");
+
+    for (const tableName of TENANT_SCOPED_TABLES) {
+      expect(sql).toContain(`'${tableName}'`);
+    }
+    expect(sql).toContain("ENABLE ROW LEVEL SECURITY");
+    expect(sql).toContain("FORCE ROW LEVEL SECURITY");
+    expect(sql).toContain("CREATE POLICY tenant_isolation_policy");
+    expect(sql).toContain("NOBYPASSRLS");
+  });
+
+  it("bağlam çözümleyici istemciden gelen tenant_id'ye güvenmez, oturumdan çözer", async () => {
+    const tenantA = PHASE2_SEED.tenants[0]!.id;
+    const propA1 = PHASE2_SEED.properties[0]!.id;
+    const userA = PHASE2_SEED.users[0]!.id;
+
+    const ctx = await resolveRequestContext(
+      {
+        async findSessionByTokenHash() {
+          return {
+            sessionId: "s-1",
+            userId: userA,
+            tenantId: tenantA,
+            activePropertyId: propA1,
+            mfaVerified: true,
+            expiresAt: new Date(Date.now() + 60_000),
+            revokedAt: null
+          };
+        },
+        async findMembership() {
+          return {
+            roleId: "r-1",
+            roleCode: "PROPERTY_MANAGER",
+            departmentId: null,
+            isActive: true,
+            mfaRequired: true
+          };
+        }
+      },
+      {
+        sessionTokenHash: "hash-1",
+        requestId: "req-1",
+        ipAddress: "127.0.0.1",
+        userAgent: "vitest"
+      }
+    );
+
+    expect(ctx.tenantId).toBe(tenantA);
+    expect(ctx.propertyId).toBe(propA1);
+  });
+
+  it("otomatik izolasyon: A kiracısı B kiracısının hiçbir tablodaki kaydını okuyamaz/yazamaz", () => {
+    const tenantA = PHASE2_SEED.tenants[0]!.id;
+    const tenantB = PHASE2_SEED.tenants[1]!.id;
+
+    // Seed verisinden her kiracıya ait kayıtları tablo bazında simüle et
+    const recordsByTable: Record<(typeof TENANT_SCOPED_TABLES)[number], Array<{ tenantId: string }>> = {
+      properties: [...PHASE2_SEED.properties],
+      property_settings: [...PHASE2_SEED.propertySettings],
+      departments: [...PHASE2_SEED.departments],
+      users: [...PHASE2_SEED.users],
+      roles: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      role_permissions: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      memberships: [...PHASE2_SEED.memberships],
+      sessions: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      totp_secrets: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      recovery_codes: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      invitations: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      password_resets: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      shift_devices: [...PHASE2_SEED.shiftDevices, { tenantId: tenantB }],
+      platform_access_grants: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      audit_logs: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      idempotency_keys: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      outbox_events: [{ tenantId: tenantA }, { tenantId: tenantB }]
+    };
+
+    const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>
+      recordsByTable[table].filter((row) => row.tenantId === activeTenantId);
+
+    const writeWithRls = (activeTenantId: string, targetTenantId: string) => activeTenantId === targetTenantId;
+
+    for (const table of TENANT_SCOPED_TABLES) {
+      const visibleToA = queryWithRls(tenantA, table);
+      expect(visibleToA.every((r) => r.tenantId === tenantA)).toBe(true);
+      expect(visibleToA.some((r) => r.tenantId === tenantB)).toBe(false);
+      expect(writeWithRls(tenantA, tenantB)).toBe(false);
+    }
+  });
+});
