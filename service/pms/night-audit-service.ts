@@ -256,7 +256,8 @@ export class InMemoryNightAuditService {
           nightlyRates: res.nightlyRates,
           totalAmountMinor: res.totalAmountMinor,
           currency: res.currency,
-          isNoShow: true
+          kind: "NO_SHOW",
+          hoursBeforeCheckIn: 0
         });
 
         const now = new Date();

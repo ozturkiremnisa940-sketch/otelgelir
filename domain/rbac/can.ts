@@ -1,15 +1,26 @@
 import type { UUID } from "@/domain/shared/types";
-import type { AbacCondition, PermissionCode, RolePermissionGrant } from "./permissions";
+import {
+  ROLE_TEMPLATES,
+  type AbacCondition,
+  type PermissionCode,
+  type RolePermissionGrant,
+  type RoleTemplateCode
+} from "./permissions";
 
 export interface AuthSubject {
   readonly userId: UUID;
   readonly tenantId: UUID;
-  readonly propertyId: UUID;
+  readonly propertyId?: UUID;
+  readonly activePropertyId?: UUID;
   readonly departmentId: UUID | null;
-  readonly activeShiftId: UUID | null;
-  readonly roleCode: string;
-  readonly grants: readonly RolePermissionGrant[];
-  readonly isActive: boolean;
+  readonly activeShiftId?: UUID | null;
+  readonly hasActiveShift?: boolean;
+  readonly roleCode?: string;
+  readonly role?: string;
+  readonly grants?: readonly RolePermissionGrant[];
+  readonly isActive?: boolean;
+  readonly mfaVerified?: boolean;
+  readonly mfaRequired?: boolean;
 }
 
 export interface AuthResource {
@@ -40,7 +51,8 @@ function evaluateAbacConditions(
   }
 
   if (conditions.requireSameProperty && resource.propertyId !== undefined) {
-    if (resource.propertyId !== subject.propertyId) {
+    const subjectPropertyId = subject.propertyId ?? subject.activePropertyId;
+    if (resource.propertyId !== subjectPropertyId) {
       return { allowed: false, reason: "ABAC_PROPERTY_MISMATCH" };
     }
   }
@@ -51,7 +63,7 @@ function evaluateAbacConditions(
     }
   }
 
-  if (conditions.requireActiveShift && !subject.activeShiftId) {
+  if (conditions.requireActiveShift && !subject.activeShiftId && !subject.hasActiveShift) {
     return { allowed: false, reason: "ABAC_ACTIVE_SHIFT_REQUIRED" };
   }
 
@@ -73,7 +85,7 @@ export function evaluateCan(
   action: PermissionCode,
   resource: AuthResource = {}
 ): AuthorizationDecision {
-  if (!subject.isActive) {
+  if (subject.isActive === false) {
     return { allowed: false, reason: "SUBJECT_INACTIVE" };
   }
 
@@ -85,7 +97,10 @@ export function evaluateCan(
     return { allowed: false, reason: "TENANT_ISOLATION_DENIED" };
   }
 
-  const matchingGrants = subject.grants.filter((g) => g.permission === action);
+  const effectiveRole = subject.roleCode ?? subject.role ?? "";
+  const effectiveGrants =
+    subject.grants ?? ROLE_TEMPLATES[effectiveRole as RoleTemplateCode]?.grants ?? [];
+  const matchingGrants = effectiveGrants.filter((g) => g.permission === action);
   if (matchingGrants.length === 0) {
     return { allowed: false, reason: "RBAC_PERMISSION_MISSING" };
   }

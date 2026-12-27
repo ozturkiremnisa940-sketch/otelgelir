@@ -8,11 +8,11 @@ import { InMemoryHousekeepingService } from "@/service/pms/housekeeping-service"
 import { InMemoryInventoryService } from "@/service/pms/inventory-service";
 import { InMemoryKbsService, SimulatedKbsAdapter } from "@/service/pms/kbs-service";
 import { InMemoryReservationService } from "@/service/pms/reservation-service";
-import { IdempotencyStore } from "@/service/shared/idempotency";
+import { InMemoryIdempotencyStore } from "@/service/shared/idempotency";
 
 function createTestContext() {
   const auditStore = new InMemoryAuditStore();
-  const idempotencyStore = new IdempotencyStore();
+  const idempotencyStore = new InMemoryIdempotencyStore();
   const inventoryService = new InMemoryInventoryService(auditStore);
   const guestService = new InMemoryGuestService(auditStore);
   const reservationService = new InMemoryReservationService(
@@ -85,7 +85,7 @@ describe("Faz 6 — Ön Büro Uçtan Uca (Rezervasyon -> Check-in -> Oda Değiş
     const room2 = cleanRooms[1]!;
 
     // 1. Rezervasyon oluştur
-    const created = await ctx.reservationService.createReservation(
+    const { reservation: created } = await ctx.reservationService.createReservation(
       ctx.frontDeskUser,
       {
         tenantId: ctx.tenantId,

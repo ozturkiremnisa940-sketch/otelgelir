@@ -8,7 +8,7 @@ import { InMemoryHousekeepingService } from "@/service/pms/housekeeping-service"
 import { InMemoryInventoryService } from "@/service/pms/inventory-service";
 import { InMemoryNightAuditService } from "@/service/pms/night-audit-service";
 import { InMemoryReservationService } from "@/service/pms/reservation-service";
-import { IdempotencyStore } from "@/service/shared/idempotency";
+import { InMemoryIdempotencyStore } from "@/service/shared/idempotency";
 
 describe("Faz 6 — Housekeeping, Teknik Servis, Kayıp Eşya ve Gece Denetimi", () => {
   const tenantId = PHASE2_SEED.tenants[0]!.id;
@@ -122,7 +122,7 @@ describe("Faz 6 — Housekeeping, Teknik Servis, Kayıp Eşya ve Gece Denetimi",
 
   it("gece denetimi yarıda kalırsa güvenle devam eder ve iki kez çalışsa da çift kayıt oluşturmaz", async () => {
     const auditStore = new InMemoryAuditStore();
-    const idempotencyStore = new IdempotencyStore();
+    const idempotencyStore = new InMemoryIdempotencyStore();
     const inventoryService = new InMemoryInventoryService(auditStore);
     const guestService = new InMemoryGuestService(auditStore);
     const reservationService = new InMemoryReservationService(
@@ -148,7 +148,7 @@ describe("Faz 6 — Housekeeping, Teknik Servis, Kayıp Eşya ve Gece Denetimi",
     const guest = PHASE5_DEMO_DATA.guests.find((g) => g.propertyId === propertyId)!;
 
     // 1 içeride (CHECKED_IN) rezervasyon (2026-12-27 -> 2026-12-29)
-    const stayRes = await reservationService.createReservation(
+    const { reservation: stayRes } = await reservationService.createReservation(
       managerUser,
       {
         tenantId,
@@ -173,7 +173,7 @@ describe("Faz 6 — Housekeeping, Teknik Servis, Kayıp Eşya ve Gece Denetimi",
     });
 
     // 1 gelmeyen (CONFIRMED, checkInDate === 2026-12-27 -> no-show olacak)
-    const noShowRes = await reservationService.createReservation(
+    const { reservation: noShowRes } = await reservationService.createReservation(
       managerUser,
       {
         tenantId,

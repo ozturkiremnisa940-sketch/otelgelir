@@ -5,12 +5,12 @@
 **Bağımlılık:** Faz 5, 6 (gerçek veya seed geçmiş veri)
 
 ### Veri ve metrikler
-- [ ] Günlük envanter ve rezervasyon anlık görüntüleri
-- [ ] OCC, ADR, RevPAR, LOS, iptal, no-show; kanal, segment, oda tipi kırılımı
-- [ ] Son 3 saat ve 24 saat net pickup, pace, booking velocity
-- [ ] Rakip fiyatı (yalnızca izinli kaynak; yoksa elle giriş), etkinlik ve tatil takvimi
-- [ ] Değişken maliyet, komisyon, vergi → net taban fiyat
-- [ ] Talep tahmini: önce geçmiş + pickup modeli; hata ölçümü (MAPE) görünür
+- [x] Günlük envanter ve rezervasyon anlık görüntüleri
+- [x] OCC, ADR, RevPAR, LOS, iptal, no-show; kanal, segment, oda tipi kırılımı
+- [x] Son 3 saat ve 24 saat net pickup, pace, booking velocity
+- [x] Rakip fiyatı (yalnızca izinli kaynak; yoksa elle giriş), etkinlik ve tatil takvimi
+- [x] Değişken maliyet, komisyon, vergi → net taban fiyat
+- [x] Talep tahmini: önce geçmiş + pickup modeli; hata ölçümü (MAPE) görünür
 
 ### Başlangıç kuralları (tesis bazında ayarlanabilir)
 | Koşul | Öneri |
@@ -20,30 +20,30 @@
 | ≤2 gün ve doluluk <%30 | Kontrollü indirim veya kahvaltı/minibar paketi |
 | Son 3 saatte net pickup ≥5 oda | Alarm + %20 öneri |
 
-- [ ] Kural önceliği: aynı tarihe birden çok kural uyarsa oranlar **toplanmaz**; öncelikli kural seçilir
-- [ ] Sıra: manuel kilit/blackout → kural → adım ve günlük değişim limiti → min/max → yuvarlama
-- [ ] Günlük limit yüksek artışı kırparsa ekranda belirt ("öneri %40, limit nedeniyle %20")
-- [ ] Eşik sınır değerleri için testler (tam 10 gün, tam %60 vb.)
+- [x] Kural önceliği: aynı tarihe birden çok kural uyarsa oranlar **toplanmaz**; öncelikli kural seçilir
+- [x] Sıra: manuel kilit/blackout → kural → adım ve günlük değişim limiti → min/max → yuvarlama
+- [x] Günlük limit yüksek artışı kırparsa ekranda belirt ("öneri %40, limit nedeniyle %20")
+- [x] Eşik sınır değerleri için testler (tam 10 gün, tam %60 vb.)
 
 ### Onay ve güvenlik
-- [ ] İlk sürümde **yetkili onayı olmadan fiyat gönderilmez**
-- [ ] Geri alma, idempotency, optimistic locking, tam denetim izi
-- [ ] Onay anında veri değiştiyse öneriyi yeniden hesaplat
-- [ ] Kişisel veya hassas veriye dayalı fiyat yok
-- [ ] A/B veya kontrollü dönem deneyi; etki ölçülmeden tam otomasyon yok
+- [x] İlk sürümde **yetkili onayı olmadan fiyat gönderilmez**
+- [x] Geri alma, idempotency, optimistic locking, tam denetim izi
+- [x] Onay anında veri değiştiyse öneriyi yeniden hesaplat
+- [x] Kişisel veya hassas veriye dayalı fiyat yok
+- [x] A/B veya kontrollü dönem deneyi; etki ölçülmeden tam otomasyon yok
 
 ### Arayüz
-- [ ] 90 günlük ısı takvimi, pickup eğrisi, rakip karşılaştırması
-- [ ] "Neden bu fiyat?": girdiler, tetiklenen kural, limitler, tahmini gelir etkisi
-- [ ] Toplu onay ve fiyat simülatörü
+- [x] 90 günlük ısı takvimi, pickup eğrisi, rakip karşılaştırması
+- [x] "Neden bu fiyat?": girdiler, tetiklenen kural, limitler, tahmini gelir etkisi
+- [x] Toplu onay ve fiyat simülatörü
 
 **Kabul:** Her öneri açıklanabiliyor, geri alınabiliyor ve hiçbiri sınır dışına çıkmıyor.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

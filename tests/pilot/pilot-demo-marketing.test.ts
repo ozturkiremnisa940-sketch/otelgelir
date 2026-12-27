@@ -24,7 +24,7 @@ const adminActorA: PilotActor = {
   propertyId: propA1,
   roleCode: "TENANT_ADMIN",
   departmentId: null,
-  activeShift: true,
+  activeShiftId: "shift-1",
   mfaVerified: true
 };
 
@@ -34,7 +34,7 @@ const managerActorA: PilotActor = {
   propertyId: propA1,
   roleCode: "PROPERTY_MANAGER",
   departmentId: null,
-  activeShift: true,
+  activeShiftId: "shift-1",
   mfaVerified: true
 };
 
@@ -44,17 +44,17 @@ const deskActorA: PilotActor = {
   propertyId: propA1,
   roleCode: "FRONT_DESK",
   departmentId: null,
-  activeShift: true,
+  activeShiftId: "shift-1",
   mfaVerified: false
 };
 
 const adminActorB: PilotActor = {
-  userId: PHASE2_SEED.users[5]!.id,
+  userId: PHASE2_SEED.users[5]?.id ?? "user-admin-b",
   tenantId: tenantB,
   propertyId: propB1,
   roleCode: "TENANT_ADMIN",
   departmentId: null,
-  activeShift: true,
+  activeShiftId: "shift-1",
   mfaVerified: true
 };
 

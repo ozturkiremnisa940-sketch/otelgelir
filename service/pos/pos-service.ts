@@ -411,7 +411,7 @@ export class InMemoryPosService {
             ...table,
             status: "OCCUPIED",
             currentOrderId: order.id,
-            version: table.version + 1
+            version: (table.version ?? 1) + 1
           });
         }
 
@@ -623,6 +623,7 @@ export class InMemoryPosService {
         }
 
         const reservation = this.reservationService?.getReservation(
+          params.subject,
           params.tenantId,
           params.propertyId,
           params.reservationId
@@ -682,7 +683,7 @@ export class InMemoryPosService {
               ...table,
               status: "AVAILABLE",
               currentOrderId: null,
-              version: table.version + 1
+              version: (table.version ?? 1) + 1
             });
           }
         }
@@ -804,7 +805,7 @@ export class InMemoryPosService {
               ...table,
               status: "AVAILABLE",
               currentOrderId: null,
-              version: table.version + 1
+              version: (table.version ?? 1) + 1
             });
           }
         }

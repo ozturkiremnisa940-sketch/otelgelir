@@ -37,6 +37,7 @@ import {
   useToast
 } from "@/ui/components/kit";
 import { AppShell } from "@/ui/components/shell/AppShell";
+import type { BusinessDate } from "@/domain/shared/business-date";
 import { formatBusinessDate, formatMoneyMinor } from "@/ui/i18n/format";
 import { getMessages } from "@/ui/i18n/messages";
 
@@ -60,13 +61,13 @@ export default function FrontDeskPage() {
   const [activePropertyId, setActivePropertyId] = useState<string>(
     PHASE2_SEED.properties[0]!.id
   );
-  const [businessDate, setBusinessDate] = useState(PHASE5_DEMO_DATA.businessDate);
+  const [businessDate, setBusinessDate] = useState<BusinessDate>(PHASE5_DEMO_DATA.businessDate);
 
   const [rooms, setRooms] = useState<readonly PmsPhysicalRoom[]>(PHASE5_DEMO_DATA.rooms);
   const [reservations, setReservations] = useState<readonly Reservation[]>(
     PHASE5_DEMO_DATA.reservations
   );
-  const [foliosByRes, setFoliosByRes] = useState<Record<string, FolioBalanceSummary>>({});
+  const [foliosByRes, _setFoliosByRes] = useState<Record<string, FolioBalanceSummary>>({});
   const [hkTasks, setHkTasks] = useState<readonly HousekeepingTask[]>(() =>
     PHASE5_DEMO_DATA.rooms
       .filter((r) => r.status === "DIRTY")

@@ -3,15 +3,14 @@ import { PHASE2_SEED } from "@/data/seed";
 import {
   computeMenuEngineeringMatrix,
   computeTheoreticalVsActualVariance,
-  convertToBaseUnit,
-  evaluateThreeWayMatch
+  convertToBaseUnit
 } from "@/domain/fb/fb-rules";
 import type { AuthSubject } from "@/domain/rbac/can";
 import { InMemoryAuditStore } from "@/service/audit/audit-log";
 import { InMemoryFbProcurementService } from "@/service/fb/fb-procurement-service";
 import { InMemoryFbRecipeService } from "@/service/fb/fb-recipe-service";
 import { InMemoryFbStockService } from "@/service/fb/fb-stock-service";
-import { IdempotencyStore } from "@/service/shared/idempotency";
+import { InMemoryIdempotencyStore } from "@/service/shared/idempotency";
 
 const TENANT_A = PHASE2_SEED.tenants[0]!.id;
 const TENANT_B = PHASE2_SEED.tenants[1]!.id;
@@ -50,7 +49,7 @@ const tenantBManager: AuthSubject = {
 
 function createFbContext() {
   const audit = new InMemoryAuditStore();
-  const idem = new IdempotencyStore();
+  const idem = new InMemoryIdempotencyStore();
   const stock = new InMemoryFbStockService(audit, idem);
   const recipe = new InMemoryFbRecipeService(stock, audit, idem);
   const procurement = new InMemoryFbProcurementService(stock, audit, idem);

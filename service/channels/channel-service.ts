@@ -482,7 +482,7 @@ export class InMemoryChannelService {
           ...job,
           status: "PENDING",
           attemptCount: 0,
-          nextRetryAtUtc: now,
+          nextRetryAtUtc: new Date(0),
           lastError: null,
           updatedAtUtc: now,
           version: job.version + 1

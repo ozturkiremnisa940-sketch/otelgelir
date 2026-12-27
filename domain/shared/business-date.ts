@@ -43,6 +43,14 @@ export function compareBusinessDate(a: BusinessDate, b: BusinessDate): -1 | 0 | 
   return 0;
 }
 
+export function diffBusinessDays(from: BusinessDate, to: BusinessDate): number {
+  const [fy, fm, fd] = from.split("-").map(Number);
+  const [ty, tm, td] = to.split("-").map(Number);
+  const fromUtc = Date.UTC(fy!, fm! - 1, fd!);
+  const toUtc = Date.UTC(ty!, tm! - 1, td!);
+  return Math.round((toUtc - fromUtc) / 86_400_000);
+}
+
 /**
  * Verilen UTC anını tesisin saat dilimine ve iş günü kapanış saatine göre iş gününe çevirir.
  * Örn: kapanış saati 04:00 ise 02:30'daki işlem bir önceki günün iş gününe yazılır.

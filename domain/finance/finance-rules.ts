@@ -6,7 +6,6 @@ import type {
   ChartOfAccount,
   FinanceInvoice,
   JournalEntry,
-  JournalLine,
   RetentionPolicy,
   TaxRule,
   TaxRuleType,

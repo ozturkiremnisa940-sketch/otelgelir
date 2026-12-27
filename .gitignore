@@ -1,5 +1,8 @@
 node_modules/
 .next/
+ui/.next/
+ui/out/
+out/
 dist/
 coverage/
 .env
@@ -7,3 +10,5 @@ coverage/
 !.env.example
 *.db*
 *.log
+*.tsbuildinfo
+ui/next-env.d.ts

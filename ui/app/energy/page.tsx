@@ -417,9 +417,9 @@ export default function EnergyPage() {
       </section>
 
       {!isAuthorized ? (
-        <EmptyState title={t.states.unauthorizedTitle} description={t.states.unauthorizedDescription} />
+        <EmptyState title={t.states.unauthorizedTitle} description={t.states.unauthorizedDesc} />
       ) : hasError ? (
-        <EmptyState title={t.states.errorTitle} description={t.states.errorDescription} />
+        <EmptyState title={t.states.errorTitle} description={t.states.errorTitle} />
       ) : isLoading ? (
         <Skeleton rows={4} />
       ) : (

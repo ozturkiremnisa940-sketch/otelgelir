@@ -72,6 +72,7 @@ export interface PosTable {
   readonly capacity: number;
   readonly status: PosTableStatus;
   readonly currentOrderId: UUID | null;
+  readonly version?: number;
 }
 
 export type KitchenTicketStatus = "NEW" | "PREPARING" | "READY" | "SERVED";

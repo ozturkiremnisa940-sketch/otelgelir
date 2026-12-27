@@ -17,7 +17,7 @@ import { InMemorySecurityOpsService, type SecurityActor } from "@/service/securi
 import { InMemoryIdempotencyStore } from "@/service/shared/idempotency";
 
 const TENANT_A = PHASE2_SEED.tenants[0]!.id;
-const TENANT_B = PHASE2_SEED.tenants[1]!.id;
+const _TENANT_B = PHASE2_SEED.tenants[1]!.id;
 const PROP_A1 = PHASE2_SEED.properties[0]!.id;
 const PROP_B1 = PHASE2_SEED.properties[2]!.id;
 

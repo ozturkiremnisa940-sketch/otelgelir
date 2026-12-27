@@ -250,6 +250,7 @@ export interface DemoReservationRow {
  */
 export const PHASE3_DEMO_DATA = {
   activeBusinessDate: "2026-12-27" as const,
+  businessDate: "2026-12-27" as const,
   searchRecords: [
     {
       id: "pg-home",
@@ -1856,8 +1857,16 @@ export const PHASE9_DEMO_DATA = {
 };
 
 const PROP_A1 = "11000000-0000-4000-8000-000000000001";
+const PROP_A2 = "11000000-0000-4000-8000-000000000002";
 const TENANT_A = "10000000-0000-4000-8000-000000000001";
+const TENANT_B = "20000000-0000-4000-8000-000000000002";
+const PROP_B1 = "21000000-0000-4000-8000-000000000001";
 const USER_MGR = "14000000-0000-4000-8000-000000000001";
+const USER_A_MANAGER = "14000000-0000-4000-8000-000000000001";
+const USER_A_ACCOUNTANT = "14000000-0000-4000-8000-000000000001";
+const USER_A_ADMIN = "14000000-0000-4000-8000-000000000001";
+const USER_A_DESK = "14000000-0000-4000-8000-000000000002";
+const USER_B_ADMIN = "24000000-0000-4000-8000-000000000001";
 
 const METER_ELK_ANA = "a1000000-0000-4000-8000-000000000001";
 const METER_ELK_KAT1 = "a1000000-0000-4000-8000-000000000002";
@@ -2627,7 +2636,7 @@ export const PHASE13_DEMO_DATA = {
       endDate: "2026-11-30" as const,
       status: "LOCKED" as const,
       lockedAt: new Date("2026-12-03T10:00:00Z"),
-      lockedByUserId: USER_A_MGR,
+      lockedByUserId: USER_MGR,
       version: 2
     },
     {

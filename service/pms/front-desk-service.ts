@@ -207,11 +207,13 @@ export class InMemoryFrontDeskService {
             );
             if (
               hasRoomAssignmentOverlap(
-                allReservations,
-                room.id,
-                current.checkInDate,
-                current.checkOutDate,
-                current.id
+                {
+                  reservationId: current.id,
+                  assignedRoomId: room.id,
+                  checkInDate: current.checkInDate,
+                  checkOutDate: current.checkOutDate
+                },
+                allReservations
               )
             ) {
               throw new Error(`Oda ${room.roomNumber} seçili tarihlerde başka bir rezervasyona atanmış.`);
@@ -584,12 +586,12 @@ export class InMemoryFrontDeskService {
         tenantId: params.tenantId,
         propertyId: params.propertyId,
         propertyCode: params.propertyCode,
-        reservationId: created.id,
+        reservationId: created.reservation.id,
         roomId: params.roomId,
         identity: params.identity,
         depositCollectedMinor: params.depositCollectedMinor,
         businessDate: params.checkInDate,
-        expectedVersion: created.version
+        expectedVersion: created.reservation.version
       },
       `${idempotencyKey}:checkin`,
       meta
@@ -646,11 +648,13 @@ export class InMemoryFrontDeskService {
     );
     if (
       hasRoomAssignmentOverlap(
-        allReservations,
-        targetRoom.id,
-        current.checkInDate,
-        current.checkOutDate,
-        current.id
+        {
+          reservationId: current.id,
+          assignedRoomId: targetRoom.id,
+          checkInDate: current.checkInDate,
+          checkOutDate: current.checkOutDate
+        },
+        allReservations
       )
     ) {
       throw new Error(`Hedef oda ${targetRoom.roomNumber} seçili tarihlerde dolu.`);

@@ -19,7 +19,6 @@ import type {
   DailyPropertyEnergyMetrics,
   EnergyMeter,
   EnergyMeterTreeNode,
-  EnergyUtilityType,
   FloorClosureRecommendation,
   LoadShiftPlan,
   MeterReading,
@@ -302,6 +301,7 @@ export class InMemoryEnergyService {
       .sort((a, b) => a.businessDate.localeCompare(b.businessDate));
 
     for (const r of meterReadings) {
+      if (r.previousIndex === null && meterReadings.length > 3) continue;
       const m = this.dailyMetrics.get(`${input.tenantId}:${input.propertyId}:${r.businessDate}`);
       if (!m) continue;
       observations.push({

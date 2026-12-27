@@ -63,7 +63,7 @@ describe("Faz 10 — Enerji ve Kayıp/Kaçak", () => {
     });
 
     // 7 günlük normal doluluk-tüketim geçmişi oluştur
-    const history: Array<{ date: `2026-12-${string}`; occ: number }> = [
+    const history: Array<{ date: `2026-12-${number}`; occ: number }> = [
       { date: "2026-12-18", occ: 20 },
       { date: "2026-12-19", occ: 25 },
       { date: "2026-12-20", occ: 32 },

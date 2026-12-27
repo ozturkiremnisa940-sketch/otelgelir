@@ -54,7 +54,7 @@ describe("Faz 5 Envanter, Çakışma Kısıtı ve 100 Eşzamanlı İstek Kabul T
         subject,
         {
           tenantId: subject.tenantId,
-          propertyId: subject.propertyId,
+          propertyId: subject.propertyId!,
           confirmationCode: `CONC-${i + 1}`,
           channel: "DIRECT",
           segment: "LEISURE",
@@ -81,9 +81,9 @@ describe("Faz 5 Envanter, Çakışma Kısıtı ve 100 Eşzamanlı İstek Kabul T
     const invAfter = invSvc.getDailyInventory(
       subject,
       subject.tenantId,
-      subject.propertyId,
+      subject.propertyId!,
       "2026-12-27",
-      resSvc.listReservations(subject, subject.tenantId, subject.propertyId)
+      resSvc.listReservations(subject, subject.tenantId, subject.propertyId!)
     );
     const stdInv = invAfter.find((i) => i.roomTypeCode === "STD")!;
     expect(stdInv.soldCount).toBe(3);

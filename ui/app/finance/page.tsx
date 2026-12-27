@@ -54,10 +54,24 @@ export default function FinancePage() {
   const [usaliMappings, setUsaliMappings] = useState<UsaliMapping[]>(() => [
     ...PHASE9_DEMO_DATA.usaliMappings
   ]);
-  const [statementLines, setStatementLines] = useState(() => [
-    ...PHASE9_DEMO_DATA.bankStatementLines
-  ]);
-  const [eInvoices, setEInvoices] = useState(() => [...PHASE9_DEMO_DATA.eInvoices]);
+  const [statementLines, setStatementLines] = useState<
+    Array<
+      Omit<(typeof PHASE9_DEMO_DATA.bankStatementLines)[number], "status" | "matchedJournalEntryId" | "matchedAt"> & {
+        status: "UNMATCHED" | "MATCHED";
+        matchedJournalEntryId: string | null;
+        matchedAt: Date | null;
+      }
+    >
+  >(() => [...PHASE9_DEMO_DATA.bankStatementLines]);
+  const [eInvoices, setEInvoices] = useState<
+    Array<
+      Omit<(typeof PHASE9_DEMO_DATA.eInvoices)[number], "status" | "lastError" | "sentAt"> & {
+        status: "FAILED" | "SENT" | "ACCEPTED" | "QUEUED";
+        lastError: string | null;
+        sentAt: Date | null;
+      }
+    >
+  >(() => [...PHASE9_DEMO_DATA.eInvoices]);
 
   const scopedAccounts = useMemo(
     () => PHASE9_DEMO_DATA.accounts.filter((a) => a.propertyId === activePropertyId),

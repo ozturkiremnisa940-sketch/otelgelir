@@ -35,16 +35,16 @@ export function issuePlatformSupportGrant(
   const grant: PlatformGrantRecord = {
     id: grantId,
     platformAdminId: req.platformAdminId,
-    tenantId: req.tenantId,
-    propertyId: req.propertyId,
+    tenantId: req.targetTenantId,
+    propertyId: req.targetPropertyId,
     reason: req.reason.trim(),
     expiresAt,
     revokedAt: null
   };
 
   auditStore.append(crypto.randomUUID(), {
-    tenantId: req.tenantId,
-    propertyId: req.propertyId,
+    tenantId: req.targetTenantId,
+    propertyId: req.targetPropertyId,
     actorUserId: req.platformAdminId,
     actorType: "PLATFORM_ADMIN",
     action: "platform.support_access.granted",

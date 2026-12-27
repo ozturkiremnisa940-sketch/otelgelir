@@ -73,3 +73,15 @@ export function formatBpsPercent(bps: number, locale: Locale = "tr"): string {
     maximumFractionDigits: 1
   }).format(bps / 10_000);
 }
+
+export const formatBps = formatBpsPercent;
+
+export function formatMoneyMinor(
+  amountMinor: number,
+  currency: CurrencyCode = "TRY",
+  locale: Locale = "tr"
+): string {
+  return formatCurrencyForLocale({ amountMinor, currency }, locale);
+}
+
+export { formatMoney };

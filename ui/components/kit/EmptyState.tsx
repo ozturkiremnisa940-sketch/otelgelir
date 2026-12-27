@@ -6,9 +6,19 @@ interface EmptyStateProps {
   readonly title: string;
   readonly description?: string;
   readonly action?: ReactNode;
+  readonly actionLabel?: string;
+  readonly onAction?: () => void;
 }
 
-export function EmptyState({ title, description, action }: EmptyStateProps) {
+export function EmptyState({ title, description, action, actionLabel, onAction }: EmptyStateProps) {
+  const renderedAction =
+    action ??
+    (actionLabel && onAction ? (
+      <button type="button" className="ui-btn ui-btn-primary" onClick={onAction}>
+        {actionLabel}
+      </button>
+    ) : null);
+
   return (
     <section
       role="status"
@@ -29,7 +39,7 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
           {description}
         </p>
       )}
-      {action}
+      {renderedAction}
     </section>
   );
 }

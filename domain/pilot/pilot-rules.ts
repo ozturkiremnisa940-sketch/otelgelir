@@ -3,7 +3,6 @@ import {
   type ModuleShowcaseItem,
   type OnboardingRoleCode,
   type PackageTier,
-  type PackageTierCode,
   type PilotBaselineMeasurement,
   type PilotDeltaReport,
   type PresentationScenarioStep,

@@ -47,7 +47,7 @@ describe("Faz 4 Servisler: Yetki, Tenant İzolasyonu ve Audit Log", () => {
         userId: "14000000-0000-4000-8000-000000000099",
         email: "yeni@anadoluhotels.example",
         fullName: "Ece Aydın",
-        propertyId: admin.propertyId,
+        propertyId: admin.propertyId!,
         propertyName: "Anadolu İstanbul Bosphorus",
         roleCode: "FRONT_DESK",
         departmentCode: "FO"
@@ -136,7 +136,7 @@ describe("Faz 4 Servisler: Yetki, Tenant İzolasyonu ve Audit Log", () => {
     const cloned = setupSvc.cloneFromProperty(
       admin,
       admin.tenantId,
-      admin.propertyId,
+      admin.propertyId!,
       { propertyId: "11000000-0000-4000-8000-000000000055", propertyCode: "BOD-YAS", propertyName: "Anadolu Bodrum" },
       META
     );
@@ -145,7 +145,7 @@ describe("Faz 4 Servisler: Yetki, Tenant İzolasyonu ve Audit Log", () => {
     const csvResult = setupSvc.executeCsvImport(
       admin,
       admin.tenantId,
-      admin.propertyId,
+      admin.propertyId!,
       "ROOM",
       PHASE4_DEMO_DATA.sampleCsv.ROOM,
       META

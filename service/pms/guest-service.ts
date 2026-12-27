@@ -31,6 +31,18 @@ export class InMemoryGuestService {
     );
   }
 
+  getGuest(
+    subject: AuthSubject,
+    tenantId: UUID,
+    propertyId: UUID,
+    guestId: UUID
+  ): GuestProfile | null {
+    assertCan(subject, PERMISSIONS.PMS_RESERVATION_READ, { tenantId, propertyId });
+    const g = this.findGuestInternal(tenantId, guestId);
+    if (!g || g.propertyId !== propertyId) return null;
+    return g;
+  }
+
   findGuestInternal(tenantId: UUID, guestId: UUID): GuestProfile | null {
     const list = this.guestsByTenant.get(tenantId) ?? [];
     return list.find((g) => g.id === guestId) ?? null;

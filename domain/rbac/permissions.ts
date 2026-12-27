@@ -290,6 +290,10 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
         conditions: { requireSameProperty: true, requireActiveShift: true }
       },
       {
+        permission: PERMISSIONS.FOLIO_CHARGE_CREATE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
         permission: PERMISSIONS.FOLIO_PAYMENT_CREATE,
         conditions: { requireSameProperty: true, requireActiveShift: true }
       },
@@ -365,6 +369,10 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       },
       {
         permission: PERMISSIONS.POS_KITCHEN_UPDATE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.FOLIO_CHARGE_CREATE,
         conditions: { requireSameProperty: true, requireActiveShift: true }
       },
       {

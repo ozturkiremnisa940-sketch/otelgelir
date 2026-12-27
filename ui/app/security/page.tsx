@@ -28,7 +28,7 @@ export default function SecurityReliabilityPage() {
 
   const [keys, setKeys] = useState<SecretKeyVersion[]>(() => [...PHASE14_DEMO_DATA.keyVersions]);
   const [drills, setDrills] = useState<BackupRestoreDrill[]>(() => [...PHASE14_DEMO_DATA.restoreDrills]);
-  const [incidents, setIncidents] = useState<SecurityIncident[]>(() => [...PHASE14_DEMO_DATA.incidents]);
+  const [incidents, _setIncidents] = useState<SecurityIncident[]>(() => [...PHASE14_DEMO_DATA.incidents]);
 
   const posture = useMemo(
     () => evaluateSecurityPosture(PHASE14_DEMO_DATA.threats, PHASE14_DEMO_DATA.pentestFindings),

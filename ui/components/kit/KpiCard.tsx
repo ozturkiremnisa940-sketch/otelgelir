@@ -3,9 +3,12 @@
 import { getMessages, type Locale } from "@/ui/i18n/messages";
 
 interface KpiCardProps {
-  readonly title: string;
+  readonly title?: string;
+  readonly label?: string;
   readonly value: string;
   readonly delta?: string;
+  readonly trend?: string;
+  readonly tone?: string;
   readonly deltaDirection?: "up" | "down" | "flat";
   readonly sparkline?: readonly number[];
   readonly formula?: string;
@@ -15,14 +18,18 @@ interface KpiCardProps {
 
 export function KpiCard({
   title,
+  label,
   value,
   delta,
+  trend,
   deltaDirection = "flat",
   sparkline,
   formula,
   featured = false,
   locale = "tr"
 }: KpiCardProps) {
+  const resolvedTitle = title ?? label ?? "";
+  const resolvedDelta = delta ?? trend;
   const t = getMessages(locale).components;
 
   const sparkPoints = (() => {
@@ -70,12 +77,12 @@ export function KpiCard({
             color: featured ? "rgba(255,255,255,0.92)" : "var(--text-secondary)"
           }}
         >
-          {title}
+          {resolvedTitle}
         </span>
-        {delta && (
+        {resolvedDelta && (
           <span className="tabular-nums" style={{ fontSize: "0.78rem", fontWeight: 700, color: deltaColor }}>
             <span aria-hidden="true">{deltaArrow} </span>
-            {delta}
+            {resolvedDelta}
           </span>
         )}
       </div>

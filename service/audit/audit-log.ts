@@ -1,24 +1,35 @@
-import { createHash } from "node:crypto";
 import type { UUID } from "@/domain/shared/types";
+import { sha256Hex } from "@/service/shared/sha256";
 
 export interface AuditLogInput {
   readonly tenantId: UUID;
   readonly propertyId?: UUID | null;
   readonly actorUserId?: UUID | null;
-  readonly actorType: "USER" | "PLATFORM_ADMIN" | "SYSTEM";
+  readonly actorId?: UUID | null;
+  readonly actorType?: "USER" | "PLATFORM_ADMIN" | "SYSTEM";
   readonly action: string;
-  readonly resourceType: string;
-  readonly resourceId: string;
+  readonly resourceType?: string;
+  readonly resourceId?: string;
+  readonly entityType?: string;
+  readonly entityId?: string;
   readonly reason?: string | null;
-  readonly ipAddress: string;
-  readonly userAgent: string;
+  readonly ipAddress?: string;
+  readonly userAgent?: string;
   readonly beforeState?: unknown;
   readonly afterState?: unknown;
+  readonly before?: unknown;
+  readonly after?: unknown;
+  readonly beforeJson?: unknown;
+  readonly afterJson?: unknown;
+  readonly metadata?: unknown;
   readonly createdAt?: Date;
 }
 
 export interface AuditLogEntry extends AuditLogInput {
   readonly id: UUID;
+  readonly actorType: "USER" | "PLATFORM_ADMIN" | "SYSTEM";
+  readonly resourceType: string;
+  readonly resourceId: string;
   readonly prevHash: string;
   readonly entryHash: string;
   readonly createdAt: Date;
@@ -42,20 +53,20 @@ export function computeAuditEntryHash(prevHash: string, entry: Omit<AuditLogEntr
     id: entry.id,
     tenantId: entry.tenantId,
     propertyId: entry.propertyId ?? null,
-    actorUserId: entry.actorUserId ?? null,
-    actorType: entry.actorType,
+    actorUserId: entry.actorUserId ?? entry.actorId ?? null,
+    actorType: entry.actorType ?? "USER",
     action: entry.action,
-    resourceType: entry.resourceType,
-    resourceId: entry.resourceId,
+    resourceType: entry.resourceType ?? entry.entityType ?? "unknown",
+    resourceId: entry.resourceId ?? entry.entityId ?? "",
     reason: entry.reason ?? null,
-    ipAddress: entry.ipAddress,
-    userAgent: entry.userAgent,
+    ipAddress: entry.ipAddress ?? "127.0.0.1",
+    userAgent: entry.userAgent ?? "system",
     beforeState: entry.beforeState ?? null,
     afterState: entry.afterState ?? null,
     createdAt: entry.createdAt.toISOString(),
     prevHash
   });
-  return createHash("sha256").update(payload).digest("hex");
+  return sha256Hex(payload);
 }
 
 /**
@@ -82,12 +93,22 @@ export function verifyAuditChain(entries: readonly AuditLogEntry[]): { valid: bo
 export class InMemoryAuditStore {
   private readonly logsByTenant = new Map<UUID, AuditLogEntry[]>();
 
-  append(id: UUID, input: AuditLogInput): AuditLogEntry {
+  append(input: AuditLogInput): AuditLogEntry;
+  append(id: UUID, input: AuditLogInput): AuditLogEntry;
+  append(idOrInput: UUID | AuditLogInput, maybeInput?: AuditLogInput): AuditLogEntry {
+    const id = typeof idOrInput === "string" ? idOrInput : crypto.randomUUID();
+    const input = (typeof idOrInput === "string" ? maybeInput : idOrInput)!;
     const list = this.logsByTenant.get(input.tenantId) ?? [];
     const prevHash = list.length > 0 ? list[list.length - 1]!.entryHash : GENESIS_AUDIT_HASH;
     const createdAt = input.createdAt ?? new Date();
     const base = {
       ...input,
+      actorUserId: input.actorUserId ?? input.actorId ?? null,
+      actorType: input.actorType ?? ("USER" as const),
+      resourceType: input.resourceType ?? input.entityType ?? "unknown",
+      resourceId: input.resourceId ?? input.entityId ?? "",
+      ipAddress: input.ipAddress ?? "127.0.0.1",
+      userAgent: input.userAgent ?? "system",
       id,
       createdAt,
       prevHash
@@ -101,5 +122,24 @@ export class InMemoryAuditStore {
 
   listByTenant(tenantId: UUID): readonly AuditLogEntry[] {
     return [...(this.logsByTenant.get(tenantId) ?? [])];
+  }
+
+  listForTenant(tenantId: UUID): readonly AuditLogEntry[] {
+    return this.listByTenant(tenantId);
+  }
+
+  getAll(): readonly AuditLogEntry[] {
+    return Array.from(this.logsByTenant.values()).flat();
+  }
+
+  verifyChain(tenantId?: UUID): { valid: boolean; brokenAtId?: UUID } {
+    if (tenantId) {
+      return verifyAuditChain(this.listByTenant(tenantId));
+    }
+    for (const entries of this.logsByTenant.values()) {
+      const res = verifyAuditChain(entries);
+      if (!res.valid) return res;
+    }
+    return { valid: true };
   }
 }

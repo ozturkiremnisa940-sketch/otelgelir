@@ -175,6 +175,9 @@ export class InMemorySecurityOpsService {
   }
 
   listRestoreDrills(ctx: SecurityActor, propertyId: UUID): readonly BackupRestoreDrill[] {
+    if (ctx.propertyId !== propertyId) {
+      throw new Error("Farklı tesis için yedekleme tatbikatı listelenemez.");
+    }
     assertCan(ctx, PERMISSIONS.SECURITY_POSTURE_READ, { tenantId: ctx.tenantId, propertyId });
     return this.restoreDrills.filter((d) => d.tenantId === ctx.tenantId && d.propertyId === propertyId);
   }
@@ -345,7 +348,7 @@ export class InMemorySecurityOpsService {
       throw new Error("Güvenlik olayı bulunamadı.");
     }
     const existing = this.incidents[idx]!;
-    assertExpectedVersion("security_incidents", input.expectedVersion, existing.version);
+    assertExpectedVersion("security_incidents", existing, input.expectedVersion);
 
     const updated: SecurityIncident = {
       ...existing,

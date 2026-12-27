@@ -109,7 +109,7 @@ export function AuditLogTab({ entries, locale }: AuditLogTabProps) {
         locale={locale}
       />
 
-      <DataTable rows={filtered} columns={columns} getRowId={(r) => r.id} onRowClick={setSelectedEntry} locale={locale} />
+      <DataTable rows={filtered} columns={columns} getRowId={(r) => r.id} onRowClick={(row) => setSelectedEntry(row)} locale={locale} />
 
       <SidePanel
         open={selectedEntry !== null}

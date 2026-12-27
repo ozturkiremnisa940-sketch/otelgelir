@@ -85,11 +85,11 @@ export function LineChart({
 }
 
 export function BarChart({
-  title,
+  title = "",
   data,
   unit = ""
 }: {
-  readonly title: string;
+  readonly title?: string;
   readonly data: readonly ChartPoint[];
   readonly unit?: string;
 }) {

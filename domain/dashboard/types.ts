@@ -164,6 +164,7 @@ export interface LeakRadarSummary {
 export interface DashboardFxRate {
   readonly id: UUID;
   readonly tenantId: UUID;
+  readonly propertyId?: UUID;
   readonly fromCurrency: CurrencyCode;
   readonly toCurrency: CurrencyCode;
   /** 10_000 = 1.0000 (ör. 1 EUR = 36.50 TRY => 365_000) */

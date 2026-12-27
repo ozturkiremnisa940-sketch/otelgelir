@@ -5,7 +5,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    ignores: [".next/**", "node_modules/**", "dist/**", "coverage/**"]
+    ignores: [".next/**", "ui/.next/**", "node_modules/**", "dist/**", "coverage/**"]
   },
   {
     rules: {

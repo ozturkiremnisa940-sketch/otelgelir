@@ -94,7 +94,7 @@ export default function FbCostPage() {
       warehouseId: PHASE8_DEMO_DATA.warehouses[0]!.id,
       stockItemId: b.stockItemId,
       lotCode: b.lotCode,
-      expiryDate: b.expiryDate,
+      expiryDate: b.expiryDate as `${number}-${number}-${number}`,
       initialBaseQty: b.quantityBase,
       remainingBaseQty: b.quantityBase,
       unitCostTotalMinor: b.totalValueMinor,

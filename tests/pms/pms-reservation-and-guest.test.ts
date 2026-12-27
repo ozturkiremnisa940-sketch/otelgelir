@@ -66,7 +66,7 @@ describe("Faz 5 Rezervasyon, Misafir, Pickup, Yetki ve Audit Log", () => {
     expect(extended.totalAmountMinor).toBe(1848000);
 
     // Pickup hesabı: +3 (seed) + 1 (uzatma) = 4 gece
-    const pickup = resSvc.getPickupSummary(admin, admin.tenantId, admin.propertyId, "2026-12-27");
+    const pickup = resSvc.getPickupSummary(admin, admin.tenantId, admin.propertyId!, "2026-12-27");
     expect(pickup.netRoomNights).toBe(4);
 
     // Check-in ve Check-out
@@ -119,7 +119,7 @@ describe("Faz 5 Rezervasyon, Misafir, Pickup, Yetki ve Audit Log", () => {
     const merged = guestSvc.mergeGuests(
       admin,
       admin.tenantId,
-      admin.propertyId,
+      admin.propertyId!,
       PHASE5_DEMO_DATA.guests[0]!.id,
       PHASE5_DEMO_DATA.guests[2]!.id,
       META
@@ -129,10 +129,10 @@ describe("Faz 5 Rezervasyon, Misafir, Pickup, Yetki ve Audit Log", () => {
 
     // Farklı kiracı okuyamaz
     const otherTenant = makeSubject("TENANT_ADMIN", PHASE2_SEED.tenants[1]!.id);
-    expect(() => guestSvc.listGuests(otherTenant, admin.tenantId, admin.propertyId)).toThrow(/Yetkisiz/);
+    expect(() => guestSvc.listGuests(otherTenant, admin.tenantId, admin.propertyId!)).toThrow(/Yetkisiz/);
 
     // Housekeeping personeli rezervasyon oluşturamaz / okuyamaz
     const hk = makeSubject("HOUSEKEEPING");
-    expect(() => guestSvc.listGuests(hk, admin.tenantId, admin.propertyId)).toThrow(/Yetkisiz/);
+    expect(() => guestSvc.listGuests(hk, admin.tenantId, admin.propertyId!)).toThrow(/Yetkisiz/);
   });
 });

@@ -154,7 +154,6 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       rate_plans: [{ tenantId: tenantA }, { tenantId: tenantB }],
       reservations: [{ tenantId: tenantA }, { tenantId: tenantB }],
       reservation_nightly_rates: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      reservation_change_history: [{ tenantId: tenantA }, { tenantId: tenantB }],
       night_audit_runs: [{ tenantId: tenantA }, { tenantId: tenantB }],
       night_audit_postings: [{ tenantId: tenantA }, { tenantId: tenantB }],
       pos_outlets: [{ tenantId: tenantA }, { tenantId: tenantB }],

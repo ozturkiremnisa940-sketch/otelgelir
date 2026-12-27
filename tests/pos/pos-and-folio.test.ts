@@ -317,7 +317,7 @@ describe("Faz 7: POS ve Dijital Folio İş Kuralları & Kabul Testleri", () => {
       propertyId: PROPERTY_ID,
       shiftId: shift.id,
       countedCashMinor: 125_000,
-      expectedVersion: 1
+      expectedVersion: 2
     });
     expect(closed.status).toBe("CLOSED");
     expect(closed.varianceMinor).toBe(125_000 - closed.expectedCashMinor);

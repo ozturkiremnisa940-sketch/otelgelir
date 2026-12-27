@@ -3,9 +3,14 @@
 interface SkeletonProps {
   readonly variant?: "text" | "card" | "table";
   readonly rows?: number;
+  readonly lines?: number;
+  readonly height?: string | number;
 }
 
-export function Skeleton({ variant = "text", rows = 3 }: SkeletonProps) {
+export function Skeleton({ variant = "text", rows, lines, height }: SkeletonProps) {
+  const count = rows ?? lines ?? 3;
+  const resolvedHeight =
+    typeof height === "number" ? `${height}px` : height ?? (variant === "table" ? "40px" : "16px");
   if (variant === "card") {
     return (
       <div className="ui-card" aria-busy="true" aria-label="Yükleniyor">
@@ -18,11 +23,11 @@ export function Skeleton({ variant = "text", rows = 3 }: SkeletonProps) {
 
   return (
     <div aria-busy="true" aria-label="Yükleniyor" style={{ display: "grid", gap: "0.625rem" }}>
-      {Array.from({ length: rows }).map((_, i) => (
+      {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
           className="ui-skeleton"
-          style={{ height: variant === "table" ? "40px" : "16px", width: "100%" }}
+          style={{ height: resolvedHeight, width: "100%" }}
         />
       ))}
     </div>

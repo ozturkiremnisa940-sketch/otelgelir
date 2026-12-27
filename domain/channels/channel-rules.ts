@@ -1,4 +1,4 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { constantTimeEqual, hmacSha256Hex, sha256Hex } from "@/service/shared/sha256";
 import type {
   ChannelNetRevenueSummary,
   ChannelReservationRecord,
@@ -46,7 +46,7 @@ export function computeHmacSignature(
   secret: string
 ): string {
   const canonical = buildInboundCanonicalString(payload);
-  return createHmac("sha256", secret).update(canonical, "utf8").digest("hex");
+  return hmacSha256Hex(secret, canonical);
 }
 
 export function verifyHmacSignature(
@@ -58,20 +58,13 @@ export function verifyHmacSignature(
   }
   const { signature, ...rest } = payload;
   const expected = computeHmacSignature(rest, secret);
-  const actualBuf = Buffer.from(signature, "utf8");
-  const expectedBuf = Buffer.from(expected, "utf8");
-  if (actualBuf.length !== expectedBuf.length) {
-    return false;
-  }
-  return timingSafeEqual(actualBuf, expectedBuf);
+  return constantTimeEqual(signature, expected);
 }
 
 export function computePayloadHash(
   payload: Omit<InboundReservationPayload, "signature">
 ): string {
-  return createHash("sha256")
-    .update(buildInboundCanonicalString(payload), "utf8")
-    .digest("hex");
+  return sha256Hex(buildInboundCanonicalString(payload));
 }
 
 /**

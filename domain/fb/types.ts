@@ -1,6 +1,12 @@
 import type { BusinessDate } from "@/domain/shared/business-date";
 import type { CurrencyCode, Money } from "@/domain/shared/money";
-import type { PropertyScopedRecord, UUID } from "@/domain/shared/types";
+import type { PropertyScopedRecord as SharedPropertyScopedRecord, UUID } from "@/domain/shared/types";
+
+type PropertyScopedRecord = Omit<SharedPropertyScopedRecord, "createdAt" | "updatedAt" | "createdBy"> & {
+  readonly createdAt: string | Date;
+  readonly updatedAt: string | Date;
+  readonly createdBy?: UUID | null;
+};
 
 export type StockUnit = "KG" | "G" | "LT" | "ML" | "ADET" | "PORSIYON";
 
@@ -88,7 +94,6 @@ export interface StockMovement extends PropertyScopedRecord {
   readonly reason: string | null;
   readonly businessDate: BusinessDate;
   readonly createdByUserId: UUID;
-  readonly createdAt: string;
 }
 
 export interface RecipeAlternative {

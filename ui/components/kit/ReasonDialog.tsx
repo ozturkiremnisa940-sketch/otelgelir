@@ -7,8 +7,10 @@ interface ReasonDialogProps {
   readonly open: boolean;
   readonly title: string;
   readonly description?: string;
+  readonly confirmLabel?: string;
   readonly onCancel: () => void;
-  readonly onSubmit: (reason: string) => void;
+  readonly onSubmit?: (reason: string) => void;
+  readonly onConfirm?: (reason: string) => void;
   readonly locale?: Locale;
 }
 
@@ -19,8 +21,10 @@ export function ReasonDialog({
   open,
   title,
   description,
+  confirmLabel,
   onCancel,
   onSubmit,
+  onConfirm,
   locale = "tr"
 }: ReasonDialogProps) {
   const t = getMessages(locale).components;
@@ -46,7 +50,7 @@ export function ReasonDialog({
     }
     setError(null);
     setReason("");
-    onSubmit(trimmed);
+    (onSubmit ?? onConfirm)?.(trimmed);
   };
 
   return (
@@ -102,7 +106,7 @@ export function ReasonDialog({
             {t.confirmCancel}
           </button>
           <button type="button" className="ui-btn ui-btn-energy" onClick={handleConfirm}>
-            {t.confirmProceed}
+            {confirmLabel ?? t.confirmProceed}
           </button>
         </div>
       </div>

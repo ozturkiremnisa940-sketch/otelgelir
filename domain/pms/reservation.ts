@@ -242,6 +242,6 @@ export function filterInHouse(
     (r) =>
       r.status === "CHECKED_IN" &&
       compareBusinessDate(r.checkInDate, businessDate) <= 0 &&
-      compareBusinessDate(businessDate, r.checkOutDate) < 0
+      compareBusinessDate(businessDate, r.checkOutDate) <= 0
   );
 }

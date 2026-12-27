@@ -104,6 +104,33 @@ export class InMemoryReservationService {
     );
   }
 
+  getReservation(
+    subject: AuthSubject,
+    tenantId: UUID,
+    propertyId: UUID,
+    reservationId: UUID
+  ): Reservation | null {
+    assertCan(subject, PERMISSIONS.PMS_RESERVATION_READ, { tenantId, propertyId });
+    const found = (this.reservationsByTenant.get(tenantId) ?? []).find(
+      (r) => r.propertyId === propertyId && r.id === reservationId
+    );
+    return found ?? null;
+  }
+
+  async modifyReservation(
+    subject: AuthSubject,
+    tenantId: UUID,
+    reservationId: UUID,
+    params: {
+      readonly extendNights?: number;
+      readonly businessDate: BusinessDate;
+      readonly expectedVersion: number;
+    },
+    meta: { ipAddress: string; userAgent: string }
+  ): Promise<Reservation> {
+    return this.moveOrExtendReservation(subject, tenantId, reservationId, params, meta);
+  }
+
   listRatePlans(subject: AuthSubject, tenantId: UUID, propertyId: UUID): readonly RatePlan[] {
     assertCan(subject, PERMISSIONS.PMS_RESERVATION_READ, { tenantId, propertyId });
     return (this.ratePlansByTenant.get(tenantId) ?? []).filter(
