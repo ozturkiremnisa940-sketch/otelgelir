@@ -55,3 +55,11 @@
 - `ui/app/pos/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: Dokunmatik satış ızgarası, canlı adisyon, mutfak ekranı, çok pencereli dijital folio ve vardiya/kasa sayım ekranları TR/EN desteğiyle eklendi.
 - `data/seed.ts` (`PHASE7_DEMO_DATA`), `tests/pos/pos-and-folio.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
 - Not: Yerel ortamda Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+
+## Faz 8 — Modül 5: F&B Maliyet Kontrol (2026-12-27)
+- `domain/fb/` (`types.ts`, `fb-rules.ts`) ve `domain/rbac/permissions.ts`: birim dönüşümleri (kg/g/lt/ml/adet/porsiyon), özyinelemeli reçete/alt reçete/fire/alternatif malzeme açılımı, hareketli ağırlıklı ortalama maliyet, FEFO lot tahsisi ve yaklaşan SKT alarmı, negatif stok politikası (`BLOCK`/`WARN`/`APPROVE`), üçlü eşleşme, teorik-fiili sapma ve menü mühendisliği matrisi kuralları eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0006_phase8_fb_cost_control.sql`: 14 yeni F&B tablosu `FORCE ROW LEVEL SECURITY` ile eklendi; `fb_stock_movements` üzerinde UPDATE/DELETE engelleyen `prevent_fb_stock_movements_mutation` trigger'ı kuruldu.
+- `service/fb/` (`fb-stock-service.ts`, `fb-recipe-service.ts`, `fb-procurement-service.ts`): değişmez stok hareket defteri, çoklu depo transferi, satış anı versiyonuyla otomatik düşüm ve iptalde ters hareket (`SALE_REVERSAL`), iade/ikram/personel/zayi hareketleri, tedarikçi/talep/sipariş/kısmi mal kabul/3'lü eşleşme, kör sayım ve eşik aşımında otomatik sapma görevi oluşturma servisleri yazıldı.
+- `ui/app/fb-cost/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 5 sekmeli F&B Maliyet Kontrol ekranı (Reçete, Stok & FEFO, Satın Alma, Mobil Sayım & Sapma, Menü Mühendisliği) TR/EN desteğiyle eklendi.
+- `data/seed.ts` (`PHASE8_DEMO_DATA`), `tests/fb/fb-cost-control.test.ts` (kuruş-kuruşuna sapma kabul testi dahil) ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel ortamda Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.

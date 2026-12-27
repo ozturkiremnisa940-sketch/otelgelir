@@ -238,6 +238,26 @@ export const MESSAGES = {
         syncOffline: "Çevrimdışı Kuyruğu Eşitle"
       },
       empty: "Bu görünümde POS veya folio kaydı bulunamadı."
+    },
+    fbCost: {
+      title: "F&B Maliyet Kontrol",
+      subtitle: "Reçete maliyeti, değişmez stok defteri, FEFO lot takibi, satın alma, sayım ve sapma analizi",
+      tabs: {
+        recipes: "Reçete & Maliyet",
+        stock: "Stok & FEFO Lot",
+        procurement: "Satın Alma & 3'lü Eşleşme",
+        count: "Mobil Sayım & Sapma",
+        menuMatrix: "Menü Mühendisliği"
+      },
+      actions: {
+        transfer: "Depolar Arası Transfer",
+        waste: "Zayi / İkram / Personel",
+        receiveGoods: "Mal Kabul (Lot + SKT)",
+        blindCount: "Kör Sayım Başlat",
+        approveCount: "Sayım Farkını Onayla",
+        refresh: "Yenile"
+      },
+      empty: "Bu görünümde F&B maliyet kaydı bulunamadı."
     }
   },
   en: {
@@ -477,6 +497,26 @@ export const MESSAGES = {
         syncOffline: "Sync Offline Queue"
       },
       empty: "No POS or folio records in this view."
+    },
+    fbCost: {
+      title: "F&B Cost Control",
+      subtitle: "Recipe costing, immutable stock ledger, FEFO lot tracking, procurement, counts and variance",
+      tabs: {
+        recipes: "Recipes & Cost",
+        stock: "Stock & FEFO Lots",
+        procurement: "Procurement & 3-Way Match",
+        count: "Mobile Count & Variance",
+        menuMatrix: "Menu Engineering"
+      },
+      actions: {
+        transfer: "Warehouse Transfer",
+        waste: "Waste / Comp / Staff",
+        receiveGoods: "Goods Receipt (Lot + Exp)",
+        blindCount: "Start Blind Count",
+        approveCount: "Approve Count Variance",
+        refresh: "Refresh"
+      },
+      empty: "No F&B cost records in this view."
     }
   }
 } as const;

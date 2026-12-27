@@ -1376,3 +1376,130 @@ export const PHASE7_DEMO_DATA = {
     }
   ]
 };
+
+export const PHASE8_DEMO_DATA = {
+  warehouses: [
+    {
+      id: "91000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "ANA-DEPO",
+      name: "Ana Gıda Deposu",
+      isMain: true
+    },
+    {
+      id: "91000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "MUTFAK-DEPO",
+      name: "Mutfak Günlük Depo",
+      isMain: false
+    }
+  ],
+  stockItems: [
+    {
+      id: "92000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      sku: "ET-001",
+      name: "Dana Bonfile",
+      category: "Et & Şarküteri",
+      baseUnit: "G" as const,
+      displayUnit: "KG" as const,
+      portionBaseQty: 200,
+      minStockBaseQty: 5000,
+      initialQtyBase: 10_000,
+      initialValueMinor: 800_000,
+      lotCode: "LOT-ET-2612",
+      expiryDate: "2026-12-30"
+    },
+    {
+      id: "92000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      sku: "YAG-001",
+      name: "Sızma Zeytinyağı",
+      category: "Yağ & Sos",
+      baseUnit: "ML" as const,
+      displayUnit: "LT" as const,
+      portionBaseQty: 20,
+      minStockBaseQty: 2000,
+      initialQtyBase: 5_000,
+      initialValueMinor: 150_000,
+      lotCode: "LOT-YAG-2612",
+      expiryDate: "2027-06-30"
+    },
+    {
+      id: "92000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      sku: "SUT-001",
+      name: "Tereyağı (Alternatif)",
+      category: "Süt Ürünleri",
+      baseUnit: "G" as const,
+      displayUnit: "KG" as const,
+      portionBaseQty: 20,
+      minStockBaseQty: 1000,
+      initialQtyBase: 3_000,
+      initialValueMinor: 120_000,
+      lotCode: "LOT-TER-2612",
+      expiryDate: "2027-01-15"
+    },
+    {
+      id: "92000000-0000-4000-8000-000000000004",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      sku: "SEB-001",
+      name: "Taze Limon",
+      category: "Sebze & Meyve",
+      baseUnit: "ADET" as const,
+      displayUnit: "ADET" as const,
+      portionBaseQty: 1,
+      minStockBaseQty: 20,
+      initialQtyBase: 100,
+      initialValueMinor: 5_000,
+      lotCode: "LOT-LIM-2612",
+      expiryDate: "2026-12-29"
+    }
+  ],
+  suppliers: [
+    {
+      id: "93000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "TED-01",
+      name: "Anadolu Gıda Tedarik A.Ş.",
+      taxNumber: "1234567890"
+    }
+  ],
+  menuEngineeringSample: [
+    {
+      posMenuItemId: "83000000-0000-4000-8000-000000000001",
+      name: "Izgara Bonfile",
+      unitsSold: 120,
+      sellingPriceMinor: 68_000,
+      unitCostMinor: 22_000
+    },
+    {
+      posMenuItemId: "83000000-0000-4000-8000-000000000002",
+      name: "Signature Negroni",
+      unitsSold: 95,
+      sellingPriceMinor: 42_000,
+      unitCostMinor: 9_500
+    },
+    {
+      posMenuItemId: "83000000-0000-4000-8000-000000000003",
+      name: "Mevsim Salata",
+      unitsSold: 110,
+      sellingPriceMinor: 24_000,
+      unitCostMinor: 12_000
+    },
+    {
+      posMenuItemId: "83000000-0000-4000-8000-000000000004",
+      name: "Özel Deniz Mahsulü Tabağı",
+      unitsSold: 18,
+      sellingPriceMinor: 95_000,
+      unitCostMinor: 68_000
+    }
+  ]
+};

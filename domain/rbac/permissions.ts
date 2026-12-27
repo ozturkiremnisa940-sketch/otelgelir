@@ -54,7 +54,16 @@ export const PERMISSIONS = {
   ADMIN_APPROVAL_DECIDE: "admin.approval.decide",
   ADMIN_NOTIFICATION_READ: "admin.notification.read",
   ADMIN_NOTIFICATION_MANAGE: "admin.notification.manage",
-  ADMIN_IMPORT_EXECUTE: "admin.import.execute"
+  ADMIN_IMPORT_EXECUTE: "admin.import.execute",
+
+  // Faz 8: F&B Maliyet Kontrol
+  FB_STOCK_READ: "fb.stock.read",
+  FB_STOCK_WRITE: "fb.stock.write",
+  FB_RECIPE_MANAGE: "fb.recipe.manage",
+  FB_PURCHASE_CREATE: "fb.purchase.create",
+  FB_PURCHASE_APPROVE: "fb.purchase.approve",
+  FB_COUNT_MANAGE: "fb.count.manage",
+  FB_VARIANCE_APPROVE: "fb.variance.approve"
 } as const satisfies Record<string, PermissionCode>;
 
 export type KnownPermission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -147,7 +156,14 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.ADMIN_APPROVAL_DECIDE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.ADMIN_NOTIFICATION_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.ADMIN_NOTIFICATION_MANAGE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.ADMIN_IMPORT_EXECUTE, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.ADMIN_IMPORT_EXECUTE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_STOCK_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_STOCK_WRITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_RECIPE_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_PURCHASE_CREATE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_PURCHASE_APPROVE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_COUNT_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_VARIANCE_APPROVE, conditions: { requireSameProperty: true } }
     ]
   },
   FRONT_DESK: {
@@ -267,7 +283,9 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       {
         permission: PERMISSIONS.FOLIO_PAYMENT_CREATE,
         conditions: { requireSameProperty: true, requireActiveShift: true }
-      }
+      },
+      { permission: PERMISSIONS.FB_STOCK_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_COUNT_MANAGE, conditions: { requireSameProperty: true, requireActiveShift: true } }
     ]
   },
   ACCOUNTANT: {
@@ -285,7 +303,10 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       {
         permission: PERMISSIONS.FOLIO_REFUND_APPROVE,
         conditions: { requireSameProperty: true, maxAmountMinor: 1_000_000 }
-      }
+      },
+      { permission: PERMISSIONS.FB_STOCK_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_PURCHASE_APPROVE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FB_VARIANCE_APPROVE, conditions: { requireSameProperty: true } }
     ]
   }
 };

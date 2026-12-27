@@ -27,7 +27,11 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       path.resolve(process.cwd(), "service/db/migrations/0005_phase7_pos_and_digital_folio.sql"),
       "utf8"
     );
-    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}`;
+    const migration06 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0006_phase8_fb_cost_control.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
@@ -136,7 +140,21 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       folio_windows: [{ tenantId: tenantA }, { tenantId: tenantB }],
       folio_entries: [{ tenantId: tenantA }, { tenantId: tenantB }],
       folio_payments: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      offline_pos_queue: [{ tenantId: tenantA }, { tenantId: tenantB }]
+      offline_pos_queue: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_warehouses: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_stock_items: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_warehouse_balances: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_stock_lots: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_stock_movements: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_recipes: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_recipe_versions: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_suppliers: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_purchase_requisitions: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_purchase_orders: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_goods_receipts: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_supplier_invoices: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_stock_counts: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fb_variance_tasks: [{ tenantId: tenantA }, { tenantId: tenantB }]
     };
 
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>

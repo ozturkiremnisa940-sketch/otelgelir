@@ -6,34 +6,34 @@
 **Bağımlılık:** Faz 7
 
 ### Reçete
-- [ ] Stok kartı, birimler ve dönüşümler (kg, g, lt, ml, adet, porsiyon)
-- [ ] Reçete, alt reçete, porsiyon, gramaj, fire oranı
-- [ ] Alternatif malzeme ve öncelik
-- [ ] Reçete versiyonu: satış, satış anındaki versiyonla maliyetlenir
+- [x] Stok kartı, birimler ve dönüşümler (kg, g, lt, ml, adet, porsiyon)
+- [x] Reçete, alt reçete, porsiyon, gramaj, fire oranı
+- [x] Alternatif malzeme ve öncelik
+- [x] Reçete versiyonu: satış, satış anındaki versiyonla maliyetlenir
 
 ### Stok
-- [ ] Değişmez stok hareket defteri; çoklu depo ve transfer
-- [ ] Satışta reçeteye göre otomatik düşüm; iptalde ters hareket
-- [ ] İade, ikram, personel yemeği ve zayi ayrı hareket tipleri
-- [ ] Lot ve SKT takibi, FEFO, yaklaşan SKT alarmı
-- [ ] Negatif stok politikası: engelle, uyar veya onayla (tesis ayarı)
-- [ ] Ağırlıklı ortalama maliyet
+- [x] Değişmez stok hareket defteri; çoklu depo ve transfer
+- [x] Satışta reçeteye göre otomatik düşüm; iptalde ters hareket
+- [x] İade, ikram, personel yemeği ve zayi ayrı hareket tipleri
+- [x] Lot ve SKT takibi, FEFO, yaklaşan SKT alarmı
+- [x] Negatif stok politikası: engelle, uyar veya onayla (tesis ayarı)
+- [x] Ağırlıklı ortalama maliyet
 
 ### Satın alma ve sayım
-- [ ] Tedarikçi, talep, onay, satın alma siparişi
-- [ ] Mal kabul: kısmi teslim, fiyat/miktar farkı, lot
-- [ ] Sipariş–mal kabul–fatura üçlü eşleşme
-- [ ] Mobil sayım; kör sayım seçeneği; fark onayı
-- [ ] Teorik–fiili tüketim sapması, eşik alarmı, sorumlu görevi
-- [ ] Menü mühendisliği matrisi (kârlılık × popülerlik)
+- [x] Tedarikçi, talep, onay, satın alma siparişi
+- [x] Mal kabul: kısmi teslim, fiyat/miktar farkı, lot
+- [x] Sipariş–mal kabul–fatura üçlü eşleşme
+- [x] Mobil sayım; kör sayım seçeneği; fark onayı
+- [x] Teorik–fiili tüketim sapması, eşik alarmı, sorumlu görevi
+- [x] Menü mühendisliği matrisi (kârlılık × popülerlik)
 
 **Kabul:** Örnek senaryoda sapma elle hesapla kuruşu kuruşuna uyuyor.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

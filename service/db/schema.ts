@@ -715,7 +715,21 @@ export const TENANT_SCOPED_TABLES = [
   "folio_windows",
   "folio_entries",
   "folio_payments",
-  "offline_pos_queue"
+  "offline_pos_queue",
+  "fb_warehouses",
+  "fb_stock_items",
+  "fb_warehouse_balances",
+  "fb_stock_lots",
+  "fb_stock_movements",
+  "fb_recipes",
+  "fb_recipe_versions",
+  "fb_suppliers",
+  "fb_purchase_requisitions",
+  "fb_purchase_orders",
+  "fb_goods_receipts",
+  "fb_supplier_invoices",
+  "fb_stock_counts",
+  "fb_variance_tasks"
 ] as const;
 
 /**
@@ -1472,5 +1486,368 @@ export const offlinePosQueue = pgTable(
       name: "fk_offline_pos_queue_tenant_property"
     }),
     uniqueIndex("uq_offline_pos_queue_idem").on(t.tenantId, t.propertyId, t.idempotencyKey)
+  ]
+);
+
+/**
+ * Faz 8: F&B Maliyet Kontrol — Depolar, Stok Kartları, Lot/SKT, Değişmez Hareket Defteri, Reçeteler, Satın Alma ve Sayım.
+ */
+export const fbWarehouses = pgTable(
+  "fb_warehouses",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    isMain: boolean("is_main").notNull().default(false),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_warehouses_tenant_property"
+    }),
+    uniqueIndex("uq_fb_warehouses_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const fbStockItems = pgTable(
+  "fb_stock_items",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    sku: text("sku").notNull(),
+    name: text("name").notNull(),
+    category: text("category").notNull(),
+    baseUnit: text("base_unit").notNull(),
+    displayUnit: text("display_unit").notNull(),
+    portionBaseQty: integer("portion_base_qty").notNull().default(1),
+    minStockBaseQty: integer("min_stock_base_qty").notNull().default(0),
+    currency: text("currency").notNull().default("TRY"),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_stock_items_tenant_property"
+    }),
+    uniqueIndex("uq_fb_stock_items_sku").on(t.tenantId, t.propertyId, t.sku)
+  ]
+);
+
+export const fbWarehouseBalances = pgTable(
+  "fb_warehouse_balances",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    warehouseId: uuid("warehouse_id").notNull(),
+    stockItemId: uuid("stock_item_id").notNull(),
+    quantityBase: integer("quantity_base").notNull().default(0),
+    totalValueMinor: integer("total_value_minor").notNull().default(0),
+    currency: text("currency").notNull().default("TRY"),
+    version: integer("version").notNull().default(1),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_warehouse_balances_tenant_property"
+    }),
+    uniqueIndex("uq_fb_warehouse_balance").on(t.tenantId, t.propertyId, t.warehouseId, t.stockItemId)
+  ]
+);
+
+export const fbStockLots = pgTable(
+  "fb_stock_lots",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    warehouseId: uuid("warehouse_id").notNull(),
+    stockItemId: uuid("stock_item_id").notNull(),
+    lotCode: text("lot_code").notNull(),
+    expiryDate: date("expiry_date").notNull(),
+    initialBaseQty: integer("initial_base_qty").notNull(),
+    remainingBaseQty: integer("remaining_base_qty").notNull(),
+    unitCostTotalMinor: integer("unit_cost_total_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_stock_lots_tenant_property"
+    }),
+    index("idx_fb_stock_lots_fefo").on(t.tenantId, t.propertyId, t.warehouseId, t.stockItemId, t.expiryDate)
+  ]
+);
+
+/**
+ * Append-only stok hareket defteri: silme ve güncelleme DB trigger'ı ile engellenir.
+ */
+export const fbStockMovements = pgTable(
+  "fb_stock_movements",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    warehouseId: uuid("warehouse_id").notNull(),
+    stockItemId: uuid("stock_item_id").notNull(),
+    lotId: uuid("lot_id"),
+    movementType: text("movement_type").notNull(),
+    deltaBaseQty: integer("delta_base_qty").notNull(),
+    totalCostMinor: integer("total_cost_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    referenceType: text("reference_type").notNull(),
+    referenceId: uuid("reference_id").notNull(),
+    reversedMovementId: uuid("reversed_movement_id"),
+    reason: text("reason"),
+    businessDate: date("business_date").notNull(),
+    createdByUserId: uuid("created_by_user_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_stock_movements_tenant_property"
+    }),
+    index("idx_fb_stock_movements_item").on(t.tenantId, t.propertyId, t.stockItemId, t.businessDate)
+  ]
+);
+
+export const fbRecipes = pgTable(
+  "fb_recipes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    posMenuItemId: uuid("pos_menu_item_id"),
+    isSubRecipe: boolean("is_sub_recipe").notNull().default(false),
+    activeVersion: integer("active_version").notNull().default(1),
+    currency: text("currency").notNull().default("TRY"),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_recipes_tenant_property"
+    }),
+    uniqueIndex("uq_fb_recipes_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const fbRecipeVersions = pgTable(
+  "fb_recipe_versions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    recipeId: uuid("recipe_id").notNull(),
+    versionNumber: integer("version_number").notNull(),
+    yieldPortions: integer("yield_portions").notNull().default(1),
+    ingredientsJson: jsonb("ingredients_json").notNull().default([]),
+    effectiveFrom: timestamp("effective_from", { withTimezone: true }).notNull().defaultNow(),
+    createdByUserId: uuid("created_by_user_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_recipe_versions_tenant_property"
+    }),
+    uniqueIndex("uq_fb_recipe_versions").on(t.tenantId, t.propertyId, t.recipeId, t.versionNumber)
+  ]
+);
+
+export const fbSuppliers = pgTable(
+  "fb_suppliers",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    taxNumber: text("tax_number").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_suppliers_tenant_property"
+    }),
+    uniqueIndex("uq_fb_suppliers_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const fbPurchaseRequisitions = pgTable(
+  "fb_purchase_requisitions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    requisitionNo: text("requisition_no").notNull(),
+    warehouseId: uuid("warehouse_id").notNull(),
+    status: text("status").notNull().default("DRAFT"),
+    linesJson: jsonb("lines_json").notNull().default([]),
+    requestedByUserId: uuid("requested_by_user_id").notNull(),
+    approvedByUserId: uuid("approved_by_user_id"),
+    notes: text("notes"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_purchase_requisitions_tenant_property"
+    }),
+    uniqueIndex("uq_fb_purchase_req_no").on(t.tenantId, t.propertyId, t.requisitionNo)
+  ]
+);
+
+export const fbPurchaseOrders = pgTable(
+  "fb_purchase_orders",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    orderNo: text("order_no").notNull(),
+    supplierId: uuid("supplier_id").notNull(),
+    warehouseId: uuid("warehouse_id").notNull(),
+    requisitionId: uuid("requisition_id"),
+    status: text("status").notNull().default("OPEN"),
+    linesJson: jsonb("lines_json").notNull().default([]),
+    currency: text("currency").notNull().default("TRY"),
+    totalAmountMinor: integer("total_amount_minor").notNull(),
+    createdByUserId: uuid("created_by_user_id").notNull(),
+    approvedByUserId: uuid("approved_by_user_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_purchase_orders_tenant_property"
+    }),
+    uniqueIndex("uq_fb_purchase_order_no").on(t.tenantId, t.propertyId, t.orderNo)
+  ]
+);
+
+export const fbGoodsReceipts = pgTable(
+  "fb_goods_receipts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    receiptNo: text("receipt_no").notNull(),
+    purchaseOrderId: uuid("purchase_order_id").notNull(),
+    warehouseId: uuid("warehouse_id").notNull(),
+    linesJson: jsonb("lines_json").notNull().default([]),
+    currency: text("currency").notNull().default("TRY"),
+    receivedByUserId: uuid("received_by_user_id").notNull(),
+    receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_goods_receipts_tenant_property"
+    }),
+    uniqueIndex("uq_fb_goods_receipt_no").on(t.tenantId, t.propertyId, t.receiptNo)
+  ]
+);
+
+export const fbSupplierInvoices = pgTable(
+  "fb_supplier_invoices",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    invoiceNo: text("invoice_no").notNull(),
+    purchaseOrderId: uuid("purchase_order_id").notNull(),
+    goodsReceiptId: uuid("goods_receipt_id").notNull(),
+    totalAmountMinor: integer("total_amount_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    matchStatus: text("match_status").notNull(),
+    quantityVarianceBase: integer("quantity_variance_base").notNull().default(0),
+    priceVarianceMinor: integer("price_variance_minor").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_supplier_invoices_tenant_property"
+    }),
+    uniqueIndex("uq_fb_supplier_invoice_no").on(t.tenantId, t.propertyId, t.invoiceNo)
+  ]
+);
+
+export const fbStockCounts = pgTable(
+  "fb_stock_counts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    countNo: text("count_no").notNull(),
+    warehouseId: uuid("warehouse_id").notNull(),
+    isBlind: boolean("is_blind").notNull().default(false),
+    status: text("status").notNull().default("OPEN"),
+    linesJson: jsonb("lines_json").notNull().default([]),
+    currency: text("currency").notNull().default("TRY"),
+    countedByUserId: uuid("counted_by_user_id").notNull(),
+    approvedByUserId: uuid("approved_by_user_id"),
+    businessDate: date("business_date").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_stock_counts_tenant_property"
+    }),
+    uniqueIndex("uq_fb_stock_count_no").on(t.tenantId, t.propertyId, t.countNo)
+  ]
+);
+
+export const fbVarianceTasks = pgTable(
+  "fb_variance_tasks",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    stockItemId: uuid("stock_item_id").notNull(),
+    warehouseId: uuid("warehouse_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    varianceCostMinor: integer("variance_cost_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    assigneeUserId: uuid("assignee_user_id"),
+    status: text("status").notNull().default("OPEN"),
+    notes: text("notes"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fb_variance_tasks_tenant_property"
+    }),
+    index("idx_fb_variance_tasks_status").on(t.tenantId, t.propertyId, t.status)
   ]
 );
