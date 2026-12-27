@@ -258,6 +258,32 @@ export const MESSAGES = {
         refresh: "Yenile"
       },
       empty: "Bu görünümde F&B maliyet kaydı bulunamadı."
+    },
+    finance: {
+      title: "Finans, USALI & Mevzuat",
+      subtitle: "Çift taraflı yevmiye, USALI GOP ağacı, banka mutabakatı ve Türkiye mevzuat uyumu",
+      tabs: {
+        trialBalance: "Mizan & Yevmiye",
+        usali: "USALI & Eşleme",
+        reconciliation: "Mutabakat & Dönem",
+        invoices: "Fatura & Yaşlandırma",
+        compliance: "Vergi, e-Fatura & KVKK"
+      },
+      kpis: {
+        trialBalance: "Mizan Dengesi",
+        gop: "USALI GOP",
+        openReceivables: "Açık Cari Bakiye",
+        pendingTasks: "Bekleyen Mutabakat / e-Fatura"
+      },
+      actions: {
+        lockPeriod: "Dönemi Kilitle",
+        unlockPeriod: "Dönem Kilidini Aç",
+        reconcile: "Eşleştir",
+        retryEInvoice: "Tekrar Dene",
+        exportEDefter: "e-Defter Paketi İndir",
+        drillDown: "Kaynak İşleme İn"
+      },
+      empty: "Bu görünümde finans kaydı bulunamadı."
     }
   },
   en: {
@@ -517,6 +543,32 @@ export const MESSAGES = {
         refresh: "Refresh"
       },
       empty: "No F&B cost records in this view."
+    },
+    finance: {
+      title: "Finance, USALI & Compliance",
+      subtitle: "Double-entry ledger, USALI GOP tree, bank reconciliation and Turkey compliance",
+      tabs: {
+        trialBalance: "Trial Balance & Ledger",
+        usali: "USALI & Mapping",
+        reconciliation: "Reconciliation & Period",
+        invoices: "Invoices & Aging",
+        compliance: "Tax, e-Invoice & KVKK"
+      },
+      kpis: {
+        trialBalance: "Trial Balance",
+        gop: "USALI GOP",
+        openReceivables: "Open AR/AP",
+        pendingTasks: "Pending Recon / e-Invoice"
+      },
+      actions: {
+        lockPeriod: "Lock Period",
+        unlockPeriod: "Unlock Period",
+        reconcile: "Match",
+        retryEInvoice: "Retry",
+        exportEDefter: "Export e-Ledger",
+        drillDown: "Drill Down"
+      },
+      empty: "No finance records in this view."
     }
   }
 } as const;

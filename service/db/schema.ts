@@ -729,7 +729,25 @@ export const TENANT_SCOPED_TABLES = [
   "fb_goods_receipts",
   "fb_supplier_invoices",
   "fb_stock_counts",
-  "fb_variance_tasks"
+  "fb_variance_tasks",
+  "fin_chart_of_accounts",
+  "fin_cost_centers",
+  "fin_accounting_periods",
+  "fin_journal_entries",
+  "fin_journal_lines",
+  "fin_cash_bank_accounts",
+  "fin_counterparties",
+  "fin_invoices",
+  "fin_accrual_expenses",
+  "fin_payment_orders",
+  "fin_bank_statement_lines",
+  "fin_budget_lines",
+  "fin_usali_mappings",
+  "fin_tax_rules",
+  "fin_einvoice_documents",
+  "fin_kvkk_consents",
+  "fin_retention_policies",
+  "fin_kvkk_requests"
 ] as const;
 
 /**
@@ -1849,5 +1867,452 @@ export const fbVarianceTasks = pgTable(
       name: "fk_fb_variance_tasks_tenant_property"
     }),
     index("idx_fb_variance_tasks_status").on(t.tenantId, t.propertyId, t.status)
+  ]
+);
+
+/**
+ * Faz 9: Modül 6 - Finans, USALI ve Mevzuat
+ */
+export const finChartOfAccounts = pgTable(
+  "fin_chart_of_accounts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    accountType: text("account_type").notNull(),
+    normalBalance: text("normal_balance").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_coa_tenant_property"
+    }),
+    uniqueIndex("uq_fin_coa_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const finCostCenters = pgTable(
+  "fin_cost_centers",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    departmentType: text("department_type").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_cc_tenant_property"
+    }),
+    uniqueIndex("uq_fin_cc_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const finAccountingPeriods = pgTable(
+  "fin_accounting_periods",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    startDate: date("start_date").notNull(),
+    endDate: date("end_date").notNull(),
+    status: text("status").notNull().default("OPEN"),
+    lockedAt: timestamp("locked_at", { withTimezone: true }),
+    lockedByUserId: uuid("locked_by_user_id"),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_periods_tenant_property"
+    }),
+    uniqueIndex("uq_fin_periods_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const finJournalEntries = pgTable(
+  "fin_journal_entries",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    entryNumber: text("entry_number").notNull(),
+    periodId: uuid("period_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    description: text("description").notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id").notNull(),
+    status: text("status").notNull().default("POSTED"),
+    reversedEntryId: uuid("reversed_entry_id"),
+    currency: text("currency").notNull().default("TRY"),
+    createdByUserId: uuid("created_by_user_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_je_tenant_property"
+    }),
+    uniqueIndex("uq_fin_je_number").on(t.tenantId, t.propertyId, t.entryNumber),
+    index("idx_fin_je_date").on(t.tenantId, t.propertyId, t.businessDate)
+  ]
+);
+
+export const finJournalLines = pgTable(
+  "fin_journal_lines",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    journalEntryId: uuid("journal_entry_id").notNull(),
+    accountCode: text("account_code").notNull(),
+    costCenterId: uuid("cost_center_id"),
+    counterpartyId: uuid("counterparty_id"),
+    debitMinor: integer("debit_minor").notNull().default(0),
+    creditMinor: integer("credit_minor").notNull().default(0),
+    currency: text("currency").notNull().default("TRY"),
+    description: text("description").notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_jl_tenant_property"
+    }),
+    index("idx_fin_jl_entry").on(t.tenantId, t.propertyId, t.journalEntryId)
+  ]
+);
+
+export const finCashBankAccounts = pgTable(
+  "fin_cash_bank_accounts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    kind: text("kind").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    iban: text("iban"),
+    ledgerAccountCode: text("ledger_account_code").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    balanceMinor: integer("balance_minor").notNull().default(0),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_cb_tenant_property"
+    }),
+    uniqueIndex("uq_fin_cb_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const finCounterparties = pgTable(
+  "fin_counterparties",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    kind: text("kind").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    taxNumber: text("tax_number").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    isActive: boolean("is_active").notNull().default(true)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_cp_tenant_property"
+    }),
+    uniqueIndex("uq_fin_cp_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+export const finInvoices = pgTable(
+  "fin_invoices",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    direction: text("direction").notNull(),
+    invoiceNumber: text("invoice_number").notNull(),
+    counterpartyId: uuid("counterparty_id").notNull(),
+    issueDate: date("issue_date").notNull(),
+    dueDate: date("due_date").notNull(),
+    subtotalMinor: integer("subtotal_minor").notNull(),
+    vatMinor: integer("vat_minor").notNull(),
+    accommodationTaxMinor: integer("accommodation_tax_minor").notNull().default(0),
+    withholdingMinor: integer("withholding_minor").notNull().default(0),
+    totalMinor: integer("total_minor").notNull(),
+    paidMinor: integer("paid_minor").notNull().default(0),
+    currency: text("currency").notNull().default("TRY"),
+    status: text("status").notNull().default("DRAFT"),
+    journalEntryId: uuid("journal_entry_id"),
+    version: integer("version").notNull().default(1),
+    createdByUserId: uuid("created_by_user_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_inv_tenant_property"
+    }),
+    uniqueIndex("uq_fin_inv_number").on(t.tenantId, t.propertyId, t.invoiceNumber)
+  ]
+);
+
+export const finAccrualExpenses = pgTable(
+  "fin_accrual_expenses",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    kind: text("kind").notNull(),
+    costCenterId: uuid("cost_center_id").notNull(),
+    accountCode: text("account_code").notNull(),
+    businessDate: date("business_date").notNull(),
+    description: text("description").notNull(),
+    amountMinor: integer("amount_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    status: text("status").notNull().default("DRAFT"),
+    journalEntryId: uuid("journal_entry_id"),
+    createdByUserId: uuid("created_by_user_id").notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_accrual_tenant_property"
+    })
+  ]
+);
+
+export const finPaymentOrders = pgTable(
+  "fin_payment_orders",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    invoiceId: uuid("invoice_id"),
+    counterpartyId: uuid("counterparty_id").notNull(),
+    cashBankAccountId: uuid("cash_bank_account_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    amountMinor: integer("amount_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    description: text("description").notNull(),
+    status: text("status").notNull().default("PENDING_APPROVAL"),
+    requestedByUserId: uuid("requested_by_user_id").notNull(),
+    approvedByUserId: uuid("approved_by_user_id"),
+    journalEntryId: uuid("journal_entry_id"),
+    version: integer("version").notNull().default(1),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_pay_tenant_property"
+    })
+  ]
+);
+
+export const finBankStatementLines = pgTable(
+  "fin_bank_statement_lines",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    cashBankAccountId: uuid("cash_bank_account_id").notNull(),
+    transactionDate: date("transaction_date").notNull(),
+    reference: text("reference").notNull(),
+    description: text("description").notNull(),
+    amountMinor: integer("amount_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    status: text("status").notNull().default("UNMATCHED"),
+    matchedJournalEntryId: uuid("matched_journal_entry_id"),
+    matchedAt: timestamp("matched_at", { withTimezone: true })
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_bsl_tenant_property"
+    })
+  ]
+);
+
+export const finBudgetLines = pgTable(
+  "fin_budget_lines",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    periodId: uuid("period_id").notNull(),
+    costCenterId: uuid("cost_center_id").notNull(),
+    accountCode: text("account_code").notNull(),
+    budgetMinor: integer("budget_minor").notNull(),
+    currency: text("currency").notNull().default("TRY")
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_budget_tenant_property"
+    }),
+    uniqueIndex("uq_fin_budget_line").on(t.tenantId, t.propertyId, t.periodId, t.costCenterId, t.accountCode)
+  ]
+);
+
+export const finUsaliMappings = pgTable(
+  "fin_usali_mappings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    accountCode: text("account_code").notNull(),
+    usaliSection: text("usali_section").notNull(),
+    labelTr: text("label_tr").notNull(),
+    labelEn: text("label_en").notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_usali_tenant_property"
+    }),
+    uniqueIndex("uq_fin_usali_account").on(t.tenantId, t.propertyId, t.accountCode)
+  ]
+);
+
+export const finTaxRules = pgTable(
+  "fin_tax_rules",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    taxType: text("tax_type").notNull(),
+    category: text("category").notNull(),
+    rateBps: integer("rate_bps").notNull(),
+    effectiveFrom: date("effective_from").notNull(),
+    effectiveTo: date("effective_to"),
+    isActive: boolean("is_active").notNull().default(true)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_tax_tenant_property"
+    }),
+    index("idx_fin_tax_lookup").on(t.tenantId, t.propertyId, t.taxType, t.category, t.effectiveFrom)
+  ]
+);
+
+export const finEinvoiceDocuments = pgTable(
+  "fin_einvoice_documents",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    invoiceId: uuid("invoice_id").notNull(),
+    profile: text("profile").notNull(),
+    environment: text("environment").notNull().default("TEST"),
+    ettn: text("ettn").notNull(),
+    status: text("status").notNull().default("QUEUED"),
+    retryCount: integer("retry_count").notNull().default(0),
+    lastError: text("last_error"),
+    sentAt: timestamp("sent_at", { withTimezone: true }),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_einv_tenant_property"
+    }),
+    uniqueIndex("uq_fin_einv_ettn").on(t.tenantId, t.propertyId, t.ettn)
+  ]
+);
+
+export const finKvkkConsents = pgTable(
+  "fin_kvkk_consents",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    subjectType: text("subject_type").notNull(),
+    subjectId: uuid("subject_id").notNull(),
+    purpose: text("purpose").notNull(),
+    noticeVersion: text("notice_version").notNull(),
+    granted: boolean("granted").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_kvkk_consent_tenant_property"
+    })
+  ]
+);
+
+export const finRetentionPolicies = pgTable(
+  "fin_retention_policies",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    resourceType: text("resource_type").notNull(),
+    retentionYears: integer("retention_years").notNull(),
+    legalBasis: text("legal_basis").notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_ret_tenant_property"
+    }),
+    uniqueIndex("uq_fin_ret_resource").on(t.tenantId, t.propertyId, t.resourceType)
+  ]
+);
+
+export const finKvkkRequests = pgTable(
+  "fin_kvkk_requests",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    requestType: text("request_type").notNull(),
+    subjectType: text("subject_type").notNull(),
+    subjectId: uuid("subject_id").notNull(),
+    resourceType: text("resource_type").notNull(),
+    recordBusinessDate: date("record_business_date").notNull(),
+    status: text("status").notNull().default("OPEN"),
+    resolutionNote: text("resolution_note"),
+    requestedAt: timestamp("requested_at", { withTimezone: true }).notNull().defaultNow(),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true })
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_fin_kvkk_req_tenant_property"
+    })
   ]
 );

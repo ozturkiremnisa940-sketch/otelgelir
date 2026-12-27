@@ -1503,3 +1503,335 @@ export const PHASE8_DEMO_DATA = {
     }
   ]
 };
+
+export const PHASE9_DEMO_DATA = {
+  accounts: [
+    {
+      id: "92000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "102",
+      name: "Bankalar",
+      accountType: "ASSET" as const,
+      normalBalance: "DEBIT" as const,
+      isActive: true
+    },
+    {
+      id: "92000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "120",
+      name: "Alıcılar / Misafir Carisi",
+      accountType: "ASSET" as const,
+      normalBalance: "DEBIT" as const,
+      isActive: true
+    },
+    {
+      id: "92000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "391",
+      name: "Hesaplanan KDV",
+      accountType: "LIABILITY" as const,
+      normalBalance: "CREDIT" as const,
+      isActive: true
+    },
+    {
+      id: "92000000-0000-4000-8000-000000000004",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "600",
+      name: "Konaklama Gelirleri",
+      accountType: "REVENUE" as const,
+      normalBalance: "CREDIT" as const,
+      isActive: true
+    },
+    {
+      id: "92000000-0000-4000-8000-000000000005",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "601",
+      name: "F&B Satış Gelirleri",
+      accountType: "REVENUE" as const,
+      normalBalance: "CREDIT" as const,
+      isActive: true
+    },
+    {
+      id: "92000000-0000-4000-8000-000000000006",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "740",
+      name: "F&B Maliyet ve Hizmet Giderleri",
+      accountType: "EXPENSE" as const,
+      normalBalance: "DEBIT" as const,
+      isActive: true
+    },
+    {
+      id: "92000000-0000-4000-8000-000000000007",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      code: "770",
+      name: "Genel Yönetim Giderleri",
+      accountType: "EXPENSE" as const,
+      normalBalance: "DEBIT" as const,
+      isActive: true
+    }
+  ],
+  journalEntries: [
+    {
+      id: "93000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      entryNumber: "YEV-2026-12-00001",
+      periodId: "94000000-0000-4000-8000-000000000001",
+      businessDate: "2026-12-27" as const,
+      description: "Oda Konaklama & F&B Günlük Satış Fişi",
+      sourceType: "POS_SALE" as const,
+      sourceId: "95000000-0000-4000-8000-000000000001",
+      status: "POSTED" as const,
+      reversedEntryId: null,
+      currency: "TRY" as const,
+      createdByUserId: "12000000-0000-4000-8000-000000000001",
+      createdAt: new Date("2026-12-27T10:00:00Z"),
+      lines: [
+        {
+          id: "93100000-0000-4000-8000-000000000001",
+          journalEntryId: "93000000-0000-4000-8000-000000000001",
+          accountCode: "120",
+          costCenterId: null,
+          counterpartyId: "96000000-0000-4000-8000-000000000001",
+          debitMinor: 1_100_000,
+          creditMinor: 0,
+          currency: "TRY" as const,
+          description: "Misafir Cari Borç"
+        },
+        {
+          id: "93100000-0000-4000-8000-000000000002",
+          journalEntryId: "93000000-0000-4000-8000-000000000001",
+          accountCode: "600",
+          costCenterId: null,
+          counterpartyId: null,
+          debitMinor: 0,
+          creditMinor: 700_000,
+          currency: "TRY" as const,
+          description: "Oda Geliri"
+        },
+        {
+          id: "93100000-0000-4000-8000-000000000003",
+          journalEntryId: "93000000-0000-4000-8000-000000000001",
+          accountCode: "601",
+          costCenterId: null,
+          counterpartyId: null,
+          debitMinor: 0,
+          creditMinor: 300_000,
+          currency: "TRY" as const,
+          description: "F&B Geliri"
+        },
+        {
+          id: "93100000-0000-4000-8000-000000000004",
+          journalEntryId: "93000000-0000-4000-8000-000000000001",
+          accountCode: "391",
+          costCenterId: null,
+          counterpartyId: null,
+          debitMinor: 0,
+          creditMinor: 100_000,
+          currency: "TRY" as const,
+          description: "Hesaplanan KDV"
+        }
+      ]
+    },
+    {
+      id: "93000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      entryNumber: "YEV-2026-12-00002",
+      periodId: "94000000-0000-4000-8000-000000000001",
+      businessDate: "2026-12-27" as const,
+      description: "Departman ve Genel Yönetim Giderleri",
+      sourceType: "EXPENSE" as const,
+      sourceId: "95000000-0000-4000-8000-000000000002",
+      status: "POSTED" as const,
+      reversedEntryId: null,
+      currency: "TRY" as const,
+      createdByUserId: "12000000-0000-4000-8000-000000000001",
+      createdAt: new Date("2026-12-27T11:00:00Z"),
+      lines: [
+        {
+          id: "93100000-0000-4000-8000-000000000005",
+          journalEntryId: "93000000-0000-4000-8000-000000000002",
+          accountCode: "740",
+          costCenterId: null,
+          counterpartyId: null,
+          debitMinor: 120_000,
+          creditMinor: 0,
+          currency: "TRY" as const,
+          description: "F&B Malzeme Maliyeti"
+        },
+        {
+          id: "93100000-0000-4000-8000-000000000006",
+          journalEntryId: "93000000-0000-4000-8000-000000000002",
+          accountCode: "770",
+          costCenterId: null,
+          counterpartyId: null,
+          debitMinor: 150_000,
+          creditMinor: 0,
+          currency: "TRY" as const,
+          description: "Genel Yönetim Gideri"
+        },
+        {
+          id: "93100000-0000-4000-8000-000000000007",
+          journalEntryId: "93000000-0000-4000-8000-000000000002",
+          accountCode: "102",
+          costCenterId: null,
+          counterpartyId: null,
+          debitMinor: 0,
+          creditMinor: 270_000,
+          currency: "TRY" as const,
+          description: "Banka Ödemesi"
+        }
+      ]
+    }
+  ],
+  usaliMappings: [
+    {
+      id: "97000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      accountCode: "600",
+      usaliSection: "ROOMS_REVENUE" as const,
+      labelTr: "Odalar Geliri",
+      labelEn: "Rooms Revenue"
+    },
+    {
+      id: "97000000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      accountCode: "601",
+      usaliSection: "FB_REVENUE" as const,
+      labelTr: "F&B Geliri",
+      labelEn: "F&B Revenue"
+    },
+    {
+      id: "97000000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      accountCode: "740",
+      usaliSection: "FB_EXPENSE" as const,
+      labelTr: "F&B Departman Gideri",
+      labelEn: "F&B Departmental Expense"
+    },
+    {
+      id: "97000000-0000-4000-8000-000000000004",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      accountCode: "770",
+      usaliSection: "UNDISTRIBUTED_ADMIN" as const,
+      labelTr: "Dağıtılmamış Yönetim Gideri",
+      labelEn: "Undistributed Admin & General"
+    }
+  ],
+  counterparties: [
+    {
+      id: "96000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      kind: "AGENCY" as const,
+      code: "AGN-001",
+      name: "Anatolia Turizm A.Ş.",
+      taxNumber: "1234567890",
+      currency: "TRY" as const,
+      isActive: true
+    }
+  ],
+  invoices: [
+    {
+      id: "98000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      direction: "SALES" as const,
+      invoiceNumber: "FTR-2026-0001",
+      counterpartyId: "96000000-0000-4000-8000-000000000001",
+      issueDate: "2026-12-01" as const,
+      dueDate: "2026-12-15" as const,
+      subtotalMinor: 500_000,
+      vatMinor: 50_000,
+      accommodationTaxMinor: 10_000,
+      withholdingMinor: 0,
+      totalMinor: 560_000,
+      paidMinor: 100_000,
+      currency: "TRY" as const,
+      status: "PARTIALLY_PAID" as const,
+      journalEntryId: "93000000-0000-4000-8000-000000000001",
+      version: 1,
+      createdByUserId: "12000000-0000-4000-8000-000000000001",
+      createdAt: new Date("2026-12-01T09:00:00Z")
+    }
+  ],
+  bankStatementLines: [
+    {
+      id: "99000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      cashBankAccountId: "99100000-0000-4000-8000-000000000001",
+      transactionDate: "2026-12-27" as const,
+      reference: "EFT-88412",
+      description: "Anatolia Turizm Tahsilatı",
+      amountMinor: 100_000,
+      currency: "TRY" as const,
+      status: "UNMATCHED" as const,
+      matchedJournalEntryId: null,
+      matchedAt: null
+    }
+  ],
+  eInvoices: [
+    {
+      id: "99200000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      invoiceId: "98000000-0000-4000-8000-000000000001",
+      profile: "E_FATURA" as const,
+      environment: "TEST" as const,
+      ettn: "a1b2c3d4-0000-4000-8000-000000000001",
+      status: "FAILED" as const,
+      retryCount: 1,
+      lastError: "Özel entegratör geçici zaman aşımı (simülasyon)",
+      sentAt: null,
+      version: 1
+    }
+  ],
+  taxRules: [
+    {
+      id: "99300000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      taxType: "KDV" as const,
+      category: "ACCOMMODATION",
+      rateBps: 1000,
+      effectiveFrom: "2023-07-10" as const,
+      effectiveTo: null,
+      isActive: true
+    },
+    {
+      id: "99300000-0000-4000-8000-000000000002",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      taxType: "ACCOMMODATION_TAX" as const,
+      category: "ACCOMMODATION",
+      rateBps: 200,
+      effectiveFrom: "2023-01-01" as const,
+      effectiveTo: null,
+      isActive: true
+    },
+    {
+      id: "99300000-0000-4000-8000-000000000003",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      taxType: "WITHHOLDING" as const,
+      category: "RENT_WITHHOLDING",
+      rateBps: 2000,
+      effectiveFrom: "2023-01-01" as const,
+      effectiveTo: null,
+      isActive: true
+    }
+  ]
+};

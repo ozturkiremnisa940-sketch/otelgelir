@@ -63,7 +63,18 @@ export const PERMISSIONS = {
   FB_PURCHASE_CREATE: "fb.purchase.create",
   FB_PURCHASE_APPROVE: "fb.purchase.approve",
   FB_COUNT_MANAGE: "fb.count.manage",
-  FB_VARIANCE_APPROVE: "fb.variance.approve"
+  FB_VARIANCE_APPROVE: "fb.variance.approve",
+
+  // Faz 9: Finans, USALI ve Mevzuat
+  FINANCE_JOURNAL_WRITE: "finance.journal.write",
+  FINANCE_PERIOD_LOCK: "finance.period.lock",
+  FINANCE_INVOICE_WRITE: "finance.invoice.write",
+  FINANCE_PAYMENT_APPROVE: "finance.payment.approve",
+  FINANCE_RECONCILE_MANAGE: "finance.reconcile.manage",
+  FINANCE_USALI_MANAGE: "finance.usali.manage",
+  FINANCE_TAX_MANAGE: "finance.tax.manage",
+  FINANCE_EINVOICE_SEND: "finance.einvoice.send",
+  FINANCE_KVKK_MANAGE: "finance.kvkk.manage"
 } as const satisfies Record<string, PermissionCode>;
 
 export type KnownPermission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -163,7 +174,16 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.FB_PURCHASE_CREATE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FB_PURCHASE_APPROVE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FB_COUNT_MANAGE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.FB_VARIANCE_APPROVE, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.FB_VARIANCE_APPROVE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_JOURNAL_WRITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_PERIOD_LOCK, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_INVOICE_WRITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_PAYMENT_APPROVE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_RECONCILE_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_USALI_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_TAX_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_EINVOICE_SEND, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_KVKK_MANAGE, conditions: { requireSameProperty: true } }
     ]
   },
   FRONT_DESK: {
@@ -306,7 +326,19 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       },
       { permission: PERMISSIONS.FB_STOCK_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FB_PURCHASE_APPROVE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.FB_VARIANCE_APPROVE, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.FB_VARIANCE_APPROVE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_JOURNAL_WRITE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_PERIOD_LOCK, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_INVOICE_WRITE, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.FINANCE_PAYMENT_APPROVE,
+        conditions: { requireSameProperty: true, maxAmountMinor: 5_000_000 }
+      },
+      { permission: PERMISSIONS.FINANCE_RECONCILE_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_USALI_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_TAX_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_EINVOICE_SEND, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.FINANCE_KVKK_MANAGE, conditions: { requireSameProperty: true } }
     ]
   }
 };

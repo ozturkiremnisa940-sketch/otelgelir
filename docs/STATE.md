@@ -63,3 +63,11 @@
 - `ui/app/fb-cost/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 5 sekmeli F&B Maliyet Kontrol ekranı (Reçete, Stok & FEFO, Satın Alma, Mobil Sayım & Sapma, Menü Mühendisliği) TR/EN desteğiyle eklendi.
 - `data/seed.ts` (`PHASE8_DEMO_DATA`), `tests/fb/fb-cost-control.test.ts` (kuruş-kuruşuna sapma kabul testi dahil) ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
 - Not: Yerel ortamda Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+
+## Faz 9 — Modül 6: Finans, USALI ve Türkiye Uyumu (2026-12-27)
+- `domain/finance/` (`types.ts`, `finance-rules.ts`) ve `domain/rbac/permissions.ts`: hesap planı, masraf merkezi, dönem kilidi, çift taraflı yevmiye doğrulaması, mizan ve kaynak fişe drill-down, cari yaşlandırma, bütçe-gerçekleşen, USALI (departman kârı, dağıtılmamış gider, GOP), tarih geçerlilikli KDV/konaklama/stopaj kuralları, e-Defter paketi ve KVKK yasal saklama kontrolü eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0007_phase9_finance_usali_compliance.sql`: 18 yeni Finans/USALI/Mevzuat tablosu `FORCE ROW LEVEL SECURITY` ile eklendi; `fin_journal_lines` üzerinde güncelleme/silme engelleyen `prevent_fin_journal_lines_mutation` trigger'ı kuruldu.
+- `service/finance/` (`finance-ledger-service.ts`, `finance-ap-ar-service.ts`, `finance-compliance-service.ts`): satış/tahsilat/mal kabul olaylarından otomatik fiş, ters kayıt, alış/satış faturası, tahakkuk/masraf, maker-checker onaylı ödeme, banka ekstresi mutabakatı, USALI eşleme, `SimulatedEInvoiceAdapter` (test ortamı + retry) ve yasal saklaması süren kaydı koruyan KVKK servisleri yazıldı.
+- `ui/app/finance/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 5 sekmeli Finans & USALI ekranı (Mizan & Drill-Down, USALI Eşleme, Mutabakat & Dönem Kilidi, Fatura & Yaşlandırma, Vergi/e-Fatura/KVKK) TR/EN desteğiyle eklendi.
+- `data/seed.ts` (`PHASE9_DEMO_DATA`), `tests/finance/finance-usali-compliance.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel ortamda Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.

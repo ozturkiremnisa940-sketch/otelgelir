@@ -4,29 +4,29 @@
 
 **Bağımlılık:** Faz 7, 8
 
-- [ ] Hesap planı, masraf merkezi, dönem, çift taraflı yevmiye
-- [ ] Satış, tahsilat, mal kabul olaylarından otomatik fiş
-- [ ] Kasa, banka, cari, yaşlandırma raporu
-- [ ] Alış/satış faturası, tahakkuk, masraf, onaylı ödeme
-- [ ] Banka ekstresi içe aktarma ve mutabakat ekranı
-- [ ] Dönem kilidi
-- [ ] Bütçe ve gerçekleşen karşılaştırması
-- [ ] USALI hesap ve rapor eşleme editörü (departman kârı, dağıtılmamış gider, GOP)
-- [ ] KDV, konaklama vergisi ve stopaj: tarih geçerlilikli kural tablosu
-- [ ] e-Fatura / e-Arşiv: özel entegratör adaptörü, durum takibi, tekrar deneme (önce test ortamı)
-- [ ] e-Defter için muhasebe yazılımına/entegratöre aktarım
-- [ ] KVKK: aydınlatma, rıza, erişim/silme talebi, anonimleştirme, saklama takvimi
-- [ ] Yasal saklaması süren kaydı silme talebinden koru
+- [x] Hesap planı, masraf merkezi, dönem, çift taraflı yevmiye
+- [x] Satış, tahsilat, mal kabul olaylarından otomatik fiş
+- [x] Kasa, banka, cari, yaşlandırma raporu
+- [x] Alış/satış faturası, tahakkuk, masraf, onaylı ödeme
+- [x] Banka ekstresi içe aktarma ve mutabakat ekranı
+- [x] Dönem kilidi
+- [x] Bütçe ve gerçekleşen karşılaştırması
+- [x] USALI hesap ve rapor eşleme editörü (departman kârı, dağıtılmamış gider, GOP)
+- [x] KDV, konaklama vergisi ve stopaj: tarih geçerlilikli kural tablosu
+- [x] e-Fatura / e-Arşiv: özel entegratör adaptörü, durum takibi, tekrar deneme (önce test ortamı)
+- [x] e-Defter için muhasebe yazılımına/entegratöre aktarım
+- [x] KVKK: aydınlatma, rıza, erişim/silme talebi, anonimleştirme, saklama takvimi
+- [x] Yasal saklaması süren kaydı silme talebinden koru
 
 > Vergi ve mevzuat kuralları canlıya çıkmadan mali müşavir ve hukuk danışmanına onaylatılır.
 
 **Kabul:** Mizan dengede; rapor satırından kaynak işleme kadar inilebiliyor.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

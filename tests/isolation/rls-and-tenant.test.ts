@@ -31,7 +31,11 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       path.resolve(process.cwd(), "service/db/migrations/0006_phase8_fb_cost_control.sql"),
       "utf8"
     );
-    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}`;
+    const migration07 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0007_phase9_finance_usali_compliance.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}\n${migration07}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
@@ -154,7 +158,25 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       fb_goods_receipts: [{ tenantId: tenantA }, { tenantId: tenantB }],
       fb_supplier_invoices: [{ tenantId: tenantA }, { tenantId: tenantB }],
       fb_stock_counts: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      fb_variance_tasks: [{ tenantId: tenantA }, { tenantId: tenantB }]
+      fb_variance_tasks: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_chart_of_accounts: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_cost_centers: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_accounting_periods: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_journal_entries: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_journal_lines: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_cash_bank_accounts: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_counterparties: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_invoices: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_accrual_expenses: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_payment_orders: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_bank_statement_lines: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_budget_lines: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_usali_mappings: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_tax_rules: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_einvoice_documents: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_kvkk_consents: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_retention_policies: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      fin_kvkk_requests: [{ tenantId: tenantA }, { tenantId: tenantB }]
     };
 
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>
