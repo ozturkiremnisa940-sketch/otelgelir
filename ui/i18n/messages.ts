@@ -3,6 +3,7 @@ export type Locale = "tr" | "en";
 export const MESSAGES = {
   tr: {
     appTitle: "Otel Yönetim Platformu",
+    skipToContent: "Ana içeriğe atla",
     states: {
       loading: "Yükleniyor...",
       empty: "Gösterilecek kayıt bulunamadı.",
@@ -10,6 +11,63 @@ export const MESSAGES = {
       retry: "Tekrar Dene",
       unauthorizedTitle: "Yetkisiz Erişim",
       unauthorizedDesc: "Bu ekranı görüntülemek için gerekli yetkiye sahip değilsiniz."
+    },
+    shell: {
+      collapseSidebar: "Menüyü daralt",
+      expandSidebar: "Menüyü genişlet",
+      propertySwitcher: "Tesis Seçimi",
+      businessDate: "İş Günü",
+      commandPaletteButton: "Ara (Ctrl+K)",
+      themeLight: "Açık Tema",
+      themeDark: "Koyu Tema",
+      languageToggle: "TR / EN",
+      nav: {
+        home: "Ana Sayfa",
+        pms: "PMS & Ön Büro",
+        pos: "POS & Folio",
+        fb: "F&B Maliyet",
+        finance: "Finans & USALI",
+        rms: "RMS Gelir",
+        channels: "Kanallar",
+        energy: "Enerji",
+        admin: "Yönetim",
+        uiKit: "UI Kit Vitrini"
+      }
+    },
+    commandPalette: {
+      title: "Hızlı Arama ve Komut Paleti",
+      placeholder: "Misafir, oda, rezervasyon veya sayfa ara...",
+      noResults: "Eşleşen sonuç bulunamadı.",
+      close: "Kapat",
+      groups: {
+        page: "Sayfalar",
+        guest: "Misafirler",
+        room: "Odalar",
+        reservation: "Rezervasyonlar"
+      }
+    },
+    components: {
+      formula: "Formül",
+      filterSearchPlaceholder: "Tabloda ara...",
+      savedViews: "Kayıtlı Görünümler",
+      exportCsv: "Dışa Aktar",
+      clearFilters: "Temizle",
+      previous: "Önceki",
+      next: "Sonraki",
+      pageInfo: "Sayfa",
+      closePanel: "Paneli Kapat",
+      confirmCancel: "Vazgeç",
+      confirmProceed: "Onayla",
+      reasonLabel: "İşlem Gerekçesi (Denetim izine kaydedilir)",
+      reasonPlaceholder: "En az 10 karakterlik açıklama yazın...",
+      reasonRequired: "Devam etmek için en az 10 karakterlik gerekçe girmelisiniz.",
+      todayAttention: "Bugün ilgilenmen gerekenler"
+    },
+    roles: {
+      FRONT_DESK: "Resepsiyon",
+      POS_CASHIER: "Mutfak & POS",
+      ACCOUNTANT: "Muhasebe",
+      PROPERTY_MANAGER: "Yönetici"
     },
     auth: {
       loginTitle: "Güvenli Oturum Açma",
@@ -36,11 +94,51 @@ export const MESSAGES = {
       subtitle: "Otel verisine yalnızca gerekçeli, süreli ve denetim izli erişim verilir.",
       reasonLabel: "Erişim Gerekçesi",
       durationLabel: "Süre (Dakika, maks. 120)",
-      grantButton: "Geçici Erişim Başlat"
+      grantButton: "Geçici Erişim Başlat",
+      tenantsTab: "Kiracılar & Paketler",
+      supportTab: "Destek Erişimi",
+      createTenant: "Yeni Kiracı Aç",
+      tenantName: "Kiracı Adı",
+      tenantSlug: "Kiracı Slug",
+      plan: "Paket",
+      modules: "Aktif Modüller",
+      usage: "Kullanım Özeti"
+    },
+    admin: {
+      title: "Modül 9: Yönetim & Altyapı",
+      subtitle: "Kullanıcılar, rol-izin matrisi, onay motoru, bildirimler, denetim izi ve tesis kurulumu.",
+      tabs: {
+        users: "Kullanıcılar",
+        matrix: "Rol-İzin Matrisi",
+        approvals: "Onay Motoru",
+        notifications: "Bildirimler",
+        audit: "Audit Log",
+        wizard: "Tesis Kurulumu & CSV"
+      },
+      kpis: {
+        activeUsers: "Aktif Kullanıcı",
+        pendingApprovals: "Bekleyen Onay",
+        unreadNotifications: "Okunmamış Bildirim",
+        setupReadiness: "Kurulum Hazırlığı"
+      },
+      inviteUser: "Kullanıcı Davet Et",
+      deactivate: "Pasifleştir",
+      assignRole: "Tesis & Rol Ata",
+      approve: "Onayla",
+      reject: "Reddet",
+      apply: "Uygula",
+      selfApprovalBlocked: "Kendi talebinizi onaylayamazsınız",
+      markRead: "Okundu İşaretle",
+      compareBeforeAfter: "Önce / Sonra Karşılaştır",
+      cloneTemplate: "Tesisten Şablon Kopyala",
+      csvImportTitle: "CSV ile Toplu İçe Aktarım",
+      validateCsv: "Önizle & Doğrula",
+      commitCsv: "İçe Aktar"
     }
   },
   en: {
     appTitle: "Hotel Management Platform",
+    skipToContent: "Skip to main content",
     states: {
       loading: "Loading...",
       empty: "No records found.",
@@ -48,6 +146,63 @@ export const MESSAGES = {
       retry: "Retry",
       unauthorizedTitle: "Unauthorized",
       unauthorizedDesc: "You do not have permission to view this screen."
+    },
+    shell: {
+      collapseSidebar: "Collapse sidebar",
+      expandSidebar: "Expand sidebar",
+      propertySwitcher: "Select Property",
+      businessDate: "Business Date",
+      commandPaletteButton: "Search (Ctrl+K)",
+      themeLight: "Light Theme",
+      themeDark: "Dark Theme",
+      languageToggle: "TR / EN",
+      nav: {
+        home: "Home",
+        pms: "PMS & Front Desk",
+        pos: "POS & Folio",
+        fb: "F&B Cost",
+        finance: "Finance & USALI",
+        rms: "RMS Revenue",
+        channels: "Channels",
+        energy: "Energy",
+        admin: "Admin",
+        uiKit: "UI Kit Showcase"
+      }
+    },
+    commandPalette: {
+      title: "Quick Search & Command Palette",
+      placeholder: "Search guest, room, reservation or page...",
+      noResults: "No matching results found.",
+      close: "Close",
+      groups: {
+        page: "Pages",
+        guest: "Guests",
+        room: "Rooms",
+        reservation: "Reservations"
+      }
+    },
+    components: {
+      formula: "Formula",
+      filterSearchPlaceholder: "Search in table...",
+      savedViews: "Saved Views",
+      exportCsv: "Export",
+      clearFilters: "Clear",
+      previous: "Previous",
+      next: "Next",
+      pageInfo: "Page",
+      closePanel: "Close Panel",
+      confirmCancel: "Cancel",
+      confirmProceed: "Confirm",
+      reasonLabel: "Action Reason (Recorded in audit log)",
+      reasonPlaceholder: "Enter at least 10 characters explaining why...",
+      reasonRequired: "You must enter a reason of at least 10 characters.",
+      todayAttention: "Needs your attention today"
+    },
+    roles: {
+      FRONT_DESK: "Front Desk",
+      POS_CASHIER: "Kitchen & POS",
+      ACCOUNTANT: "Accounting",
+      PROPERTY_MANAGER: "Manager"
     },
     auth: {
       loginTitle: "Secure Sign In",
@@ -74,7 +229,46 @@ export const MESSAGES = {
       subtitle: "Access to property data is strictly justified, time-limited, and audited.",
       reasonLabel: "Access Reason",
       durationLabel: "Duration (Minutes, max 120)",
-      grantButton: "Start Temporary Access"
+      grantButton: "Start Temporary Access",
+      tenantsTab: "Tenants & Packages",
+      supportTab: "Support Access",
+      createTenant: "Create Tenant",
+      tenantName: "Tenant Name",
+      tenantSlug: "Tenant Slug",
+      plan: "Plan",
+      modules: "Enabled Modules",
+      usage: "Usage Summary"
+    },
+    admin: {
+      title: "Module 9: Administration",
+      subtitle: "Users, role-permission matrix, approval engine, notifications, audit log, and property setup.",
+      tabs: {
+        users: "Users",
+        matrix: "Role-Permission Matrix",
+        approvals: "Approval Engine",
+        notifications: "Notifications",
+        audit: "Audit Log",
+        wizard: "Property Setup & CSV"
+      },
+      kpis: {
+        activeUsers: "Active Users",
+        pendingApprovals: "Pending Approvals",
+        unreadNotifications: "Unread Notifications",
+        setupReadiness: "Setup Readiness"
+      },
+      inviteUser: "Invite User",
+      deactivate: "Deactivate",
+      assignRole: "Assign Property & Role",
+      approve: "Approve",
+      reject: "Reject",
+      apply: "Apply",
+      selfApprovalBlocked: "You cannot approve your own request",
+      markRead: "Mark Read",
+      compareBeforeAfter: "Compare Before / After",
+      cloneTemplate: "Clone Property Template",
+      csvImportTitle: "Bulk CSV Import",
+      validateCsv: "Preview & Validate",
+      commitCsv: "Commit Import"
     }
   }
 } as const;

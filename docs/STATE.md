@@ -15,3 +15,19 @@
 - `data/seed.ts` (2 kiracı, 3 otel), `ui/` (TR/EN i18n, `/login`, `/sessions`, `/platform-admin`, `StateView`) ve `tests/` (Money/BusinessDate, RBAC+ABAC, Auth/Audit/Idempotency, RLS/İzolasyon testleri) eklendi.
 - Not: Yerel ortamda Node.js/Docker olmadığı için testler henüz makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
 
+## Faz 3 — Tasarım Sistemi ve Uygulama Kabuğu (2026-12-27)
+- `ui/styles/tokens.css`, `ui/styles/shell.css` ve `ui/components/ThemeProvider.tsx`: `docs/TASARIM.md` renk değişkenleri, açık/koyu tema, `tabular-nums`, `:focus-visible`, `prefers-reduced-motion`, 44px dokunma hedefleri ve 360/768/1440 px taşmasız yerleşim eklendi.
+- `ui/i18n/messages.ts` ve `ui/i18n/format.ts`: TR/EN sözlükleri genişletildi; yerel para (`Money`), `BusinessDate`, saat dilimi ve baz puan biçimlendiricileri eklendi.
+- `ui/components/kit/` (11 bileşen: `StatusBadge`, `KpiCard`, `DataTable`, `FilterBar`, `SidePanel`, `ConfirmDialog`, `ReasonDialog`, `Timeline`, `EmptyState`, `Skeleton`, `Toast`) ve `ui/components/charts/Charts.tsx` (çizgi, sütun, şelale, ısı haritası) oluşturuldu.
+- `ui/components/shell/AppShell.tsx` (daraltılabilir yan menü, üst bar, tesis değiştirici, iş günü göstergesi, mobil alt menü) ve `CommandPalette.tsx` (`Ctrl+K`) eklendi.
+- `ui/components/RoleHome.tsx` (Resepsiyon, Mutfak/POS, Muhasebe, Yönetici yerleşimleri), `ui/app/page.tsx`, `ui/app/ui-kit/page.tsx`, `data/seed.ts` (`PHASE3_DEMO_DATA`) ve `tests/ui/design-system.test.ts` tamamlandı.
+- Not: Yerel ortamda Node.js/git bulunmadığı için `npm test` ve `git commit` yerel makinede çalıştırılamadı.
+
+## Faz 4 — Modül 9: Yönetim (2026-12-27)
+- `domain/admin/` (`types.ts`, `approval.ts`, `csv-import.ts`, `property-wizard.ts`) ve `domain/rbac/permissions.ts`: 5 onay tipi (`PRICE_CHANGE`, `FOLIO_OVERRIDE`, `REFUND`, `INVENTORY_VARIANCE`, `PAYMENT`), talep→onay/red→uygula motoru, süre aşımı, kendi talebini onaylayamama kuralı, CSV hata önizleme (oda, ürün, cari) ve tesis şablonu kopyalama eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0002_phase4_admin_module.sql`: `approval_requests`, `notifications`, `property_room_types`, `property_rooms`, `tenant_subscriptions` tabloları `FORCE ROW LEVEL SECURITY` ile eklendi.
+- `service/admin/` (`user-management-service.ts`, `approval-service.ts`, `notification-service.ts`, `audit-query-service.ts`, `property-setup-service.ts`, `platform-service.ts`): RBAC, tenant izolasyonu ve zincirleme audit log'lu servisler kuruldu.
+- `ui/app/admin/page.tsx`, `ui/components/admin/*` (6 sekme), `ui/app/platform-admin/page.tsx` ve `ui/components/shell/AppShell.tsx`: kullanıcı yönetimi, görsel rol-izin matrisi, onay motoru, bildirim merkezi, audit diff/CSV dışa aktarma, 5 adımlı tesis kurulum sihirbazı, şablon kopyalama, CSV içe aktarım ve SaaS platform paneli eklendi.
+- `data/seed.ts` (`PHASE4_DEMO_DATA`), `ui/i18n/messages.ts` (TR/EN) ve `tests/admin/` + `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` henüz yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+

@@ -529,6 +529,143 @@ export const outboxEvents = pgTable(
 );
 
 /**
+ * Faz 4: Genel onay motoru talepleri (fiyat, folio override, iade, sayım farkı, ödeme).
+ */
+export const approvalRequests = pgTable(
+  "approval_requests",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    type: text("type").notNull(),
+    status: text("status").notNull().default("PENDING"),
+    title: text("title").notNull(),
+    description: text("description").notNull(),
+    resourceType: text("resource_type").notNull(),
+    resourceId: text("resource_id").notNull(),
+    requesterUserId: uuid("requester_user_id").notNull(),
+    approverUserId: uuid("approver_user_id"),
+    amountMinor: integer("amount_minor"),
+    currency: text("currency").notNull().default("TRY"),
+    payload: jsonb("payload").notNull().default({}),
+    decisionReason: text("decision_reason"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    appliedAt: timestamp("applied_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_approval_requests_tenant_property"
+    }),
+    index("idx_approval_requests_tenant_status").on(t.tenantId, t.propertyId, t.status)
+  ]
+);
+
+/**
+ * Faz 4: Bildirim merkezi (uygulama içi + e-posta).
+ */
+export const notifications = pgTable(
+  "notifications",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id"),
+    recipientUserId: uuid("recipient_user_id").notNull(),
+    channel: text("channel").notNull().default("BOTH"),
+    priority: text("priority").notNull().default("NORMAL"),
+    title: text("title").notNull(),
+    body: text("body").notNull(),
+    category: text("category").notNull(),
+    isRead: boolean("is_read").notNull().default(false),
+    emailStatus: text("email_status").notNull().default("QUEUED"),
+    actionUrl: text("action_url"),
+    readAt: timestamp("read_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [index("idx_notifications_tenant_recipient").on(t.tenantId, t.recipientUserId, t.isRead)]
+);
+
+/**
+ * Faz 4: Tesis ayarları sihirbazı — oda tipleri.
+ */
+export const propertyRoomTypes = pgTable(
+  "property_room_types",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    baseCapacity: integer("base_capacity").notNull().default(2),
+    maxCapacity: integer("max_capacity").notNull().default(3),
+    baseRateMinor: integer("base_rate_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_room_types_tenant_property"
+    }),
+    uniqueIndex("uq_room_types_tenant_prop_code").on(t.tenantId, t.propertyId, t.code)
+  ]
+);
+
+/**
+ * Faz 4: Tesis ayarları sihirbazı — odalar.
+ */
+export const propertyRooms = pgTable(
+  "property_rooms",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    roomNumber: text("room_number").notNull(),
+    roomTypeCode: text("room_type_code").notNull(),
+    floor: integer("floor").notNull(),
+    status: text("status").notNull().default("CLEAN"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_rooms_tenant_property"
+    }),
+    uniqueIndex("uq_rooms_tenant_prop_number").on(t.tenantId, t.propertyId, t.roomNumber)
+  ]
+);
+
+/**
+ * Faz 4: Platform paneli — kiracı paket ve modül abonelikleri.
+ */
+export const tenantSubscriptions = pgTable(
+  "tenant_subscriptions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "restrict" }),
+    plan: text("plan").notNull().default("PRO"),
+    enabledModules: jsonb("enabled_modules").notNull().default(["pms", "pos", "finance", "dashboard", "admin"]),
+    isActive: boolean("is_active").notNull().default(true),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [uniqueIndex("uq_tenant_subscriptions_tenant").on(t.tenantId)]
+);
+
+/**
  * CI ve testlerin her kiracı tablosunda RLS politikası olduğunu doğrulaması için liste.
  */
 export const TENANT_SCOPED_TABLES = [
@@ -548,5 +685,10 @@ export const TENANT_SCOPED_TABLES = [
   "platform_access_grants",
   "audit_logs",
   "idempotency_keys",
-  "outbox_events"
+  "outbox_events",
+  "approval_requests",
+  "notifications",
+  "property_room_types",
+  "property_rooms",
+  "tenant_subscriptions"
 ] as const;

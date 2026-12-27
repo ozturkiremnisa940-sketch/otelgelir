@@ -1,0 +1,30 @@
+"use client";
+
+interface SkeletonProps {
+  readonly variant?: "text" | "card" | "table";
+  readonly rows?: number;
+}
+
+export function Skeleton({ variant = "text", rows = 3 }: SkeletonProps) {
+  if (variant === "card") {
+    return (
+      <div className="ui-card" aria-busy="true" aria-label="Yükleniyor">
+        <div className="ui-skeleton" style={{ height: "14px", width: "45%", marginBottom: "0.75rem" }} />
+        <div className="ui-skeleton" style={{ height: "28px", width: "65%", marginBottom: "0.75rem" }} />
+        <div className="ui-skeleton" style={{ height: "12px", width: "85%" }} />
+      </div>
+    );
+  }
+
+  return (
+    <div aria-busy="true" aria-label="Yükleniyor" style={{ display: "grid", gap: "0.625rem" }}>
+      {Array.from({ length: rows }).map((_, i) => (
+        <div
+          key={i}
+          className="ui-skeleton"
+          style={{ height: variant === "table" ? "40px" : "16px", width: "100%" }}
+        />
+      ))}
+    </div>
+  );
+}

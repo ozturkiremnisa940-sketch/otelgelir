@@ -5,24 +5,24 @@
 **Amaç:** 9 modülün kullanacağı zengin ve tutarlı arayüzü bir kez üretmek.
 **Bağımlılık:** Faz 2
 
-- [ ] docs/TASARIM.md renklerini CSS değişkeni yap; açık ve koyu tema
-- [ ] Daraltılabilir yan menü, üst bar, tesis değiştirici, iş günü göstergesi
-- [ ] Komut paleti (Ctrl+K): misafir, oda, rezervasyon, sayfa arama
-- [ ] Bileşenler: KPI kartı, veri tablosu, filtre çubuğu, durum rozeti, yan panel, onay penceresi, gerekçe penceresi, zaman çizelgesi, boş durum, iskelet yükleyici, bildirim
-- [ ] Grafik teması: çizgi, sütun, şelale, ısı haritası
-- [ ] Rol bazlı ana sayfa yerleşimi: resepsiyon, mutfak, muhasebe, yönetici
-- [ ] Mobil alt menü, tablet yerleşimi, en az 44 px dokunma hedefi
-- [ ] Klavye erişimi, görünür odak, ARIA, azaltılmış hareket desteği (WCAG 2.2 AA)
-- [ ] i18n ve yerel para/tarih biçimleri
-- [ ] `/ui-kit` vitrin sayfası
+- [x] docs/TASARIM.md renklerini CSS değişkeni yap; açık ve koyu tema
+- [x] Daraltılabilir yan menü, üst bar, tesis değiştirici, iş günü göstergesi
+- [x] Komut paleti (Ctrl+K): misafir, oda, rezervasyon, sayfa arama
+- [x] Bileşenler: KPI kartı, veri tablosu, filtre çubuğu, durum rozeti, yan panel, onay penceresi, gerekçe penceresi, zaman çizelgesi, boş durum, iskelet yükleyici, bildirim
+- [x] Grafik teması: çizgi, sütun, şelale, ısı haritası
+- [x] Rol bazlı ana sayfa yerleşimi: resepsiyon, mutfak, muhasebe, yönetici
+- [x] Mobil alt menü, tablet yerleşimi, en az 44 px dokunma hedefi
+- [x] Klavye erişimi, görünür odak, ARIA, azaltılmış hareket desteği (WCAG 2.2 AA)
+- [x] i18n ve yerel para/tarih biçimleri
+- [x] `/ui-kit` vitrin sayfası
 
 **Kabul:** 360, 768, 1440 px'te taşma yok; axe taramasında kritik hata yok.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

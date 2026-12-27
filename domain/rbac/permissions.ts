@@ -36,7 +36,15 @@ export const PERMISSIONS = {
   POS_DISCOUNT_APPLY: "pos.discount.apply",
 
   FINANCE_REPORT_READ: "finance.report.read",
-  FINANCE_CLOSE_DAY: "finance.day.close"
+  FINANCE_CLOSE_DAY: "finance.day.close",
+
+  // Faz 4: Yönetim, Onay, Bildirim, CSV İçe Aktarım
+  ADMIN_APPROVAL_READ: "admin.approval.read",
+  ADMIN_APPROVAL_CREATE: "admin.approval.create",
+  ADMIN_APPROVAL_DECIDE: "admin.approval.decide",
+  ADMIN_NOTIFICATION_READ: "admin.notification.read",
+  ADMIN_NOTIFICATION_MANAGE: "admin.notification.manage",
+  ADMIN_IMPORT_EXECUTE: "admin.import.execute"
 } as const satisfies Record<string, PermissionCode>;
 
 export type KnownPermission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -110,7 +118,13 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
         conditions: { requireSameProperty: true, maxAmountMinor: 500_000 }
       },
       { permission: PERMISSIONS.FINANCE_REPORT_READ, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.FINANCE_CLOSE_DAY, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.FINANCE_CLOSE_DAY, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_APPROVAL_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_APPROVAL_CREATE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_APPROVAL_DECIDE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_NOTIFICATION_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_NOTIFICATION_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_IMPORT_EXECUTE, conditions: { requireSameProperty: true } }
     ]
   },
   FRONT_DESK: {
@@ -120,6 +134,8 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
     mfaRequired: false,
     grants: [
       { permission: PERMISSIONS.AUTH_SHIFT_SWITCH, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_APPROVAL_CREATE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_NOTIFICATION_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_RESERVATION_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_RESERVATION_WRITE, conditions: { requireSameProperty: true } },
       {
@@ -191,6 +207,9 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
     mfaRequired: true,
     grants: [
       { permission: PERMISSIONS.AUDIT_LOG_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_APPROVAL_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.ADMIN_APPROVAL_DECIDE, conditions: { requireSameProperty: true, maxAmountMinor: 1_000_000 } },
+      { permission: PERMISSIONS.ADMIN_NOTIFICATION_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_REPORT_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_CLOSE_DAY, conditions: { requireSameProperty: true } },
       {

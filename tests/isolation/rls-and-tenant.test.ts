@@ -7,11 +7,15 @@ import { resolveRequestContext } from "@/service/shared/tenant-context";
 
 describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
   it("her kiracı tablosu migrasyon SQL'inde RLS ve FORCE RLS ile korunmalıdır (RLS'siz tablo CI'ı kırar)", () => {
-    const migrationPath = path.resolve(
-      process.cwd(),
-      "service/db/migrations/0001_phase2_multitenant_rbac_audit.sql"
+    const migration01 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0001_phase2_multitenant_rbac_audit.sql"),
+      "utf8"
     );
-    const sql = readFileSync(migrationPath, "utf8");
+    const migration02 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0002_phase4_admin_module.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
@@ -84,7 +88,12 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       platform_access_grants: [{ tenantId: tenantA }, { tenantId: tenantB }],
       audit_logs: [{ tenantId: tenantA }, { tenantId: tenantB }],
       idempotency_keys: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      outbox_events: [{ tenantId: tenantA }, { tenantId: tenantB }]
+      outbox_events: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      approval_requests: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      notifications: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      property_room_types: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      property_rooms: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      tenant_subscriptions: [{ tenantId: tenantA }, { tenantId: tenantB }]
     };
 
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>

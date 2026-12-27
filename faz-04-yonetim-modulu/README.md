@@ -5,24 +5,24 @@
 **Amaç:** Diğer modüllerin kullanacağı kullanıcı, onay, bildirim ve ayar altyapısı.
 **Bağımlılık:** Faz 2, 3
 
-- [ ] Kullanıcı davet, listeleme, pasifleştirme, tesis-rol atama ekranı
-- [ ] Görsel rol-izin matrisi
-- [ ] Genel onay motoru: talep → onaylayıcı → onay/red → uygula; süre aşımı; kendi talebini onaylayamama
-- [ ] Onay tipleri: fiyat, folio override, iade, sayım farkı, ödeme
-- [ ] Bildirim merkezi: uygulama içi + e-posta; öncelik ve okundu durumu
-- [ ] Audit log arama, filtre, önce/sonra karşılaştırma, dışa aktarma
-- [ ] Tesis ayarları sihirbazı: oda tipleri, odalar, departmanlar, vergiler, politikalar
-- [ ] Çoklu tesis özeti ve tesis kopyalama şablonu
-- [ ] CSV ile içe aktarma (oda, ürün, cari), hata önizlemeli
-- [ ] Platform paneli: kiracı açma, paket, modül aç/kapat, kullanım
+- [x] Kullanıcı davet, listeleme, pasifleştirme, tesis-rol atama ekranı
+- [x] Görsel rol-izin matrisi
+- [x] Genel onay motoru: talep → onaylayıcı → onay/red → uygula; süre aşımı; kendi talebini onaylayamama
+- [x] Onay tipleri: fiyat, folio override, iade, sayım farkı, ödeme
+- [x] Bildirim merkezi: uygulama içi + e-posta; öncelik ve okundu durumu
+- [x] Audit log arama, filtre, önce/sonra karşılaştırma, dışa aktarma
+- [x] Tesis ayarları sihirbazı: oda tipleri, odalar, departmanlar, vergiler, politikalar
+- [x] Çoklu tesis özeti ve tesis kopyalama şablonu
+- [x] CSV ile içe aktarma (oda, ürün, cari), hata önizlemeli
+- [x] Platform paneli: kiracı açma, paket, modül aç/kapat, kullanım
 
 **Kabul:** Yeni bir otel sadece arayüzden 30 dakikada kurulabiliyor.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

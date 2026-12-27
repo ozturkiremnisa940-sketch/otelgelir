@@ -1,0 +1,205 @@
+/* Faz 3: Tasarım Kimliği ve CSS Değişkenleri (docs/TASARIM.md) */
+
+:root,
+[data-theme="light"] {
+  /* Marka renkleri */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-contrast: #ffffff;
+  --color-primary-soft: rgba(37, 99, 235, 0.1);
+
+  --color-energy: #f97316;
+  --color-energy-contrast: #0b1026;
+  --color-energy-soft: rgba(249, 115, 22, 0.14);
+
+  --color-vivid: #ec4899;
+  --color-vivid-contrast: #ffffff;
+  --color-vivid-soft: rgba(236, 72, 153, 0.12);
+
+  /* Açık zeminde WCAG AA uyumlu koyu vurgu metinleri */
+  --color-orange-text: #c2410c;
+  --color-pink-text: #be185d;
+
+  /* Zemin ve yüzeyler */
+  --color-night-bg: #0b1026;
+  --color-light-bg: #f7f8fc;
+  --bg-page: #f7f8fc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-muted: #eef1f8;
+  --bg-sidebar: #0b1026;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --bg-sidebar-active: #2563eb;
+
+  /* Metin renkleri */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-sidebar: #e2e8f0;
+  --text-sidebar-muted: #94a3b8;
+
+  /* Kenarlık ve gölgeler */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --shadow-sm: 0 1px 2px rgba(11, 16, 38, 0.05);
+  --shadow-md: 0 6px 18px rgba(11, 16, 38, 0.08);
+  --shadow-lg: 0 16px 40px rgba(11, 16, 38, 0.16);
+
+  /* Durum renkleri (ikon + metin ile birlikte kullanılır) */
+  --status-success-bg: #ecfdf5;
+  --status-success-text: #047857;
+  --status-success-border: #a7f3d0;
+
+  --status-warning-bg: #fff7ed;
+  --status-warning-text: #c2410c;
+  --status-warning-border: #fed7aa;
+
+  --status-danger-bg: #fef2f2;
+  --status-danger-text: #b91c1c;
+  --status-danger-border: #fecaca;
+
+  --status-info-bg: #eff6ff;
+  --status-info-text: #1d4ed8;
+  --status-info-border: #bfdbfe;
+
+  --status-neutral-bg: #f1f5f9;
+  --status-neutral-text: #334155;
+  --status-neutral-border: #cbd5e1;
+
+  /* İmza gradyanı: yalnızca başlık şeridi, giriş ekranı ve ana KPI'da */
+  --gradient-signature: linear-gradient(135deg, #2563eb, #ec4899, #f97316);
+
+  /* Tipografi */
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Odak ve erişilebilirlik */
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.45);
+  --touch-target-min: 44px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0b1026;
+  --bg-surface: #131b3a;
+  --bg-surface-elevated: #19234a;
+  --bg-surface-muted: #1e2952;
+  --bg-sidebar: #070b1a;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --bg-sidebar-active: #2563eb;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-sidebar: #f1f5f9;
+  --text-sidebar-muted: #94a3b8;
+
+  --color-orange-text: #fb923c;
+  --color-pink-text: #f472b6;
+
+  --border-subtle: #25315f;
+  --border-strong: #364682;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.6);
+
+  --status-success-bg: rgba(16, 185, 129, 0.16);
+  --status-success-text: #6ee7b7;
+  --status-success-border: rgba(16, 185, 129, 0.35);
+
+  --status-warning-bg: rgba(249, 115, 22, 0.16);
+  --status-warning-text: #fdba74;
+  --status-warning-border: rgba(249, 115, 22, 0.35);
+
+  --status-danger-bg: rgba(239, 68, 68, 0.16);
+  --status-danger-text: #fca5a5;
+  --status-danger-border: rgba(239, 68, 68, 0.35);
+
+  --status-info-bg: rgba(37, 99, 235, 0.2);
+  --status-info-text: #93c5fd;
+  --status-info-border: rgba(59, 130, 246, 0.4);
+
+  --status-neutral-bg: rgba(148, 163, 184, 0.16);
+  --status-neutral-text: #cbd5e1;
+  --status-neutral-border: rgba(148, 163, 184, 0.35);
+
+  --focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  margin-top: 0;
+  letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* WCAG 2.2 AA Görünür Odak */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* En az 44px dokunma hedefi */
+.touch-target {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+}
+
+/* Azaltılmış hareket desteği */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
