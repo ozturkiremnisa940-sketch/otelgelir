@@ -34,5 +34,8 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Security & Isolation Check
+        run: npx vitest run tests/security tests/isolation
+
       - name: Build
         run: npm run build

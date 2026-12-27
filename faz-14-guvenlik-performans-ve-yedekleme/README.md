@@ -4,24 +4,24 @@
 
 **Bağımlılık:** Tüm modüller (bu maddeler her fazda da gözetilir)
 
-- [ ] Threat modeling (STRIDE) ve izolasyon sızma testi
-- [ ] OWASP kontrolleri, güvenlik başlıkları, bağımlılık ve secret taraması
-- [ ] Aktarımda ve beklemede şifreleme; secrets yöneticisi ve anahtar döndürme
-- [ ] SLO başlangıç hedefi: kritik API p95 < 500 ms, erişilebilirlik %99,9
-- [ ] k6 yük, soak ve stres testleri; indeks, cache, kuyruk; yatay ölçekleme
-- [ ] Yedekleme, zaman noktasına dönüş, **restore tatbikatı**
-- [ ] Hedef: RPO ≤ 15 dk, RTO ≤ 2 saat
-- [ ] Log, metrik, trace, hata takibi, alarm
-- [ ] Olay müdahale planı, KVKK ihlal bildirim adımları
-- [ ] Veri sınıflandırma, sahiplik, saklama ve imha kayıtları
+- [x] Threat modeling (STRIDE) ve izolasyon sızma testi
+- [x] OWASP kontrolleri, güvenlik başlıkları, bağımlılık ve secret taraması
+- [x] Aktarımda ve beklemede şifreleme; secrets yöneticisi ve anahtar döndürme
+- [x] SLO başlangıç hedefi: kritik API p95 < 500 ms, erişilebilirlik %99,9
+- [x] k6 yük, soak ve stres testleri; indeks, cache, kuyruk; yatay ölçekleme
+- [x] Yedekleme, zaman noktasına dönüş, **restore tatbikatı**
+- [x] Hedef: RPO ≤ 15 dk, RTO ≤ 2 saat
+- [x] Log, metrik, trace, hata takibi, alarm
+- [x] Olay müdahale planı, KVKK ihlal bildirim adımları
+- [x] Veri sınıflandırma, sahiplik, saklama ve imha kayıtları
 
 **Kabul:** Kritik açık yok; restore tatbikatı süresiyle birlikte raporlandı.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

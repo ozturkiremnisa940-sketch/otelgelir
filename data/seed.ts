@@ -2782,3 +2782,168 @@ export const PHASE13_DEMO_DATA = {
     }
   ]
 };
+
+export const PHASE14_DEMO_DATA = {
+  threats: [
+    {
+      id: "thr-1",
+      category: "INFORMATION_DISCLOSURE" as const,
+      title: "Kiracılar Arası Veri Sızıntısı (IDOR / SQLi)",
+      affectedSurface: "PostgreSQL & API Bağlamı",
+      severity: "CRITICAL" as const,
+      status: "MITIGATED" as const,
+      mitigationControl: "FORCE ROW LEVEL SECURITY (NOBYPASSRLS) + oturumdan tenant_id çözümü",
+      verifiedByTest: "tests/isolation/rls-and-tenant.test.ts"
+    },
+    {
+      id: "thr-2",
+      category: "ELEVATION_OF_PRIVILEGE" as const,
+      title: "Yetki Yükseltme (Buton Gizleme / Eksik Sunucu Kontrolü)",
+      affectedSurface: "RBAC & ABAC Katmanı",
+      severity: "HIGH" as const,
+      status: "MITIGATED" as const,
+      mitigationControl: "Tek merkezi assertCan() + tutar/tesis/vardiya ABAC koşulları",
+      verifiedByTest: "tests/rbac/can.test.ts"
+    },
+    {
+      id: "thr-3",
+      category: "TAMPERING" as const,
+      title: "Finansal ve Denetim Kayıtlarının Değiştirilmesi",
+      affectedSurface: "audit_logs, folio_entries, fin_journal_lines",
+      severity: "CRITICAL" as const,
+      status: "MITIGATED" as const,
+      mitigationControl: "DB BEFORE UPDATE/DELETE trigger + SHA-256 hash zinciri",
+      verifiedByTest: "tests/auth/auth-and-audit.test.ts"
+    },
+    {
+      id: "thr-4",
+      category: "SPOOFING" as const,
+      title: "Oturum Ele Geçirme / Kaba Kuvvet Giriş",
+      affectedSurface: "Better Auth + TOTP MFA + PIN",
+      severity: "HIGH" as const,
+      status: "MITIGATED" as const,
+      mitigationControl: "TOTP MFA zorunluluğu + hız sınırı + hesap kilitleme",
+      verifiedByTest: "tests/auth/auth-and-audit.test.ts"
+    }
+  ],
+  pentestFindings: [
+    {
+      id: "pt-1",
+      vector: "Cross-Tenant Header Spoofing (x-tenant-id enjeksiyonu)",
+      severity: "CRITICAL" as const,
+      status: "BLOCKED" as const,
+      evidence: "resolveRequestContext istemci başlıklarını yoksayar; oturum token'ından çözer."
+    },
+    {
+      id: "pt-2",
+      vector: "XSS / Clickjacking / MIME Sniffing",
+      severity: "HIGH" as const,
+      status: "REMEDIATED" as const,
+      evidence: "next.config.ts CSP, HSTS, X-Frame-Options: DENY ve X-Content-Type-Options: nosniff."
+    }
+  ],
+  keyVersions: [
+    {
+      id: "key-a1-1",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      keyAlias: "folio-pii-aes",
+      version: 1,
+      algorithm: "AES-256-GCM" as const,
+      status: "ACTIVE" as const,
+      createdAtUtc: "2026-10-01T00:00:00.000Z",
+      rotatedAtUtc: null,
+      expiresAtUtc: "2026-12-30T00:00:00.000Z"
+    },
+    {
+      id: "key-b1-1",
+      tenantId: TENANT_B,
+      propertyId: PROP_B1,
+      keyAlias: "folio-pii-aes",
+      version: 1,
+      algorithm: "AES-256-GCM" as const,
+      status: "ACTIVE" as const,
+      createdAtUtc: "2026-10-01T00:00:00.000Z",
+      rotatedAtUtc: null,
+      expiresAtUtc: "2026-12-30T00:00:00.000Z"
+    }
+  ],
+  restoreDrills: [
+    {
+      id: "drill-a1-1",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      backupId: "bkp-2026-12-27-0300",
+      backupType: "WAL_PITR" as const,
+      pointInTimeUtc: "2026-12-27T02:55:00.000Z",
+      rpoMinutes: 4,
+      rtoMinutes: 7,
+      durationSeconds: 412,
+      verifiedRecordsCount: 14820,
+      status: "PASSED" as const,
+      executedByUserId: USER_A_MANAGER,
+      executedAtUtc: "2026-12-27T04:10:00.000Z",
+      reportSummary: "Tatbikat PASSED (RPO/RTO UYUMLU): Süre 412 sn, RPO 4 dk, RTO 7 dk, Doğrulanan kayıt: 14820"
+    },
+    {
+      id: "drill-b1-1",
+      tenantId: TENANT_B,
+      propertyId: PROP_B1,
+      backupId: "bkp-b-2026-12-27-0300",
+      backupType: "FULL" as const,
+      pointInTimeUtc: "2026-12-27T03:00:00.000Z",
+      rpoMinutes: 9,
+      rtoMinutes: 18,
+      durationSeconds: 640,
+      verifiedRecordsCount: 5120,
+      status: "PASSED" as const,
+      executedByUserId: USER_B_ADMIN,
+      executedAtUtc: "2026-12-27T05:00:00.000Z",
+      reportSummary: "Tatbikat PASSED (RPO/RTO UYUMLU): Süre 640 sn, RPO 9 dk, RTO 18 dk, Doğrulanan kayıt: 5120"
+    }
+  ],
+  incidents: [
+    {
+      id: "inc-a1-1",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      title: "Şüpheli Çoklu Başarısız Oturum Denemesi (Otomatik Engellendi)",
+      severity: "SEV3" as const,
+      status: "CLOSED" as const,
+      detectedAtUtc: "2026-12-26T21:15:00.000Z",
+      kvkkBreachNotificationRequired: false,
+      kvkkDeadlineUtc: null,
+      kvkkNotifiedAtUtc: null,
+      containmentNotes: "Hız sınırı devreye girdi, IP geçici olarak engellendi; veri sızıntısı yok.",
+      version: 1
+    }
+  ],
+  dataGovernanceRecords: [
+    {
+      id: "dg-a1-1",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      assetName: "Misafir Kimlik & İletişim (guests)",
+      classification: "RESTRICTED_PII" as const,
+      ownerRole: "PROPERTY_MANAGER",
+      retentionDays: 1095,
+      destructionMethod: "ANONYMIZE" as const,
+      legalHold: false,
+      lastPurgedAtUtc: "2026-11-01T00:00:00.000Z",
+      nextReviewAtUtc: "2027-02-01T00:00:00.000Z"
+    },
+    {
+      id: "dg-a1-2",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      assetName: "Folio & Yevmiye Kayıtları (folio_entries, fin_journal_lines)",
+      classification: "CONFIDENTIAL" as const,
+      ownerRole: "ACCOUNTANT",
+      retentionDays: 3650,
+      destructionMethod: "HARD_DELETE_AFTER_LEGAL_HOLD" as const,
+      legalHold: true,
+      lastPurgedAtUtc: null,
+      nextReviewAtUtc: "2027-12-31T00:00:00.000Z"
+    }
+  ]
+};

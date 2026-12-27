@@ -31,6 +31,7 @@ export const MESSAGES = {
         channels: "Kanallar",
         energy: "Enerji",
         dashboard: "Yönetim Dashboard",
+        security: "Güvenlik & Yedekleme",
         admin: "Yönetim",
         uiKit: "UI Kit Vitrini"
       }
@@ -388,6 +389,23 @@ export const MESSAGES = {
         createSchedule: "E-Posta Planı Ekle"
       },
       empty: "Bu görünümde dashboard verisi bulunamadı."
+    },
+    security: {
+      title: "Güvenlik, Performans ve Güvenilirlik",
+      subtitle: "STRIDE tehdit modeli, OWASP başlıkları, SLO izleme, PITR restore tatbikatı, KVKK olay müdahalesi ve veri yönetişimi",
+      tabs: {
+        posture: "STRIDE & OWASP",
+        slo: "SLO & Gözlemlenebilirlik",
+        backup: "Yedekleme & Tatbikat",
+        incidents: "Olay Müdahale & KVKK",
+        governance: "Veri Yönetişimi"
+      },
+      actions: {
+        rotateKey: "Anahtarı Döndür",
+        runDrill: "Restore Tatbikatı Çalıştır",
+        notifyKvkk: "KVKK Bildirimi İşaretle"
+      },
+      empty: "Bu görünümde güvenlik veya tatbikat kaydı bulunamadı."
     }
   },
   en: {
@@ -420,6 +438,7 @@ export const MESSAGES = {
         channels: "Channels",
         energy: "Energy",
         dashboard: "Executive Dashboard",
+        security: "Security & Backup",
         admin: "Admin",
         uiKit: "UI Kit Showcase"
       }
@@ -777,6 +796,23 @@ export const MESSAGES = {
         createSchedule: "Add Email Schedule"
       },
       empty: "No dashboard data in this view."
+    },
+    security: {
+      title: "Security, Performance & Reliability",
+      subtitle: "STRIDE threat model, OWASP headers, SLO monitoring, PITR restore drills, KVKK incident response and data governance",
+      tabs: {
+        posture: "STRIDE & OWASP",
+        slo: "SLO & Observability",
+        backup: "Backup & Restore Drill",
+        incidents: "Incident & KVKK",
+        governance: "Data Governance"
+      },
+      actions: {
+        rotateKey: "Rotate Key",
+        runDrill: "Run Restore Drill",
+        notifyKvkk: "Mark KVKK Notified"
+      },
+      empty: "No security or drill records in this view."
     }
   }
 } as const;

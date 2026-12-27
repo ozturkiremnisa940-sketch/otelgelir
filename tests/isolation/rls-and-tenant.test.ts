@@ -51,7 +51,11 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       path.resolve(process.cwd(), "service/db/migrations/0011_phase13_executive_dashboard.sql"),
       "utf8"
     );
-    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}\n${migration07}\n${migration08}\n${migration09}\n${migration10}\n${migration11}`;
+    const migration12 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0012_phase14_security_performance_backup.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}\n${migration05}\n${migration06}\n${migration07}\n${migration08}\n${migration09}\n${migration10}\n${migration11}\n${migration12}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
@@ -217,7 +221,11 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       channel_reconciliation_items: [{ tenantId: tenantA }, { tenantId: tenantB }],
       dashboard_fx_rates: [{ tenantId: tenantA }, { tenantId: tenantB }],
       dashboard_email_schedules: [{ tenantId: tenantA }, { tenantId: tenantB }],
-      dashboard_export_logs: [{ tenantId: tenantA }, { tenantId: tenantB }]
+      dashboard_export_logs: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      security_key_versions: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      backup_restore_drills: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      security_incidents: [{ tenantId: tenantA }, { tenantId: tenantB }],
+      data_governance_records: [{ tenantId: tenantA }, { tenantId: tenantB }]
     };
 
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>

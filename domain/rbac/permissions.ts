@@ -101,7 +101,14 @@ export const PERMISSIONS = {
   DASHBOARD_READ: "dashboard.overview.read",
   DASHBOARD_EXPORT: "dashboard.report.export",
   DASHBOARD_SCHEDULE_MANAGE: "dashboard.schedule.manage",
-  DASHBOARD_FX_MANAGE: "dashboard.fx.manage"
+  DASHBOARD_FX_MANAGE: "dashboard.fx.manage",
+
+  // Faz 14: Güvenlik, Performans, Güvenilirlik ve Veri Yönetişimi
+  SECURITY_POSTURE_READ: "security.posture.read",
+  SECURITY_KEY_ROTATE: "security.key.rotate",
+  SECURITY_BACKUP_DRILL: "security.backup.drill",
+  SECURITY_INCIDENT_MANAGE: "security.incident.manage",
+  SECURITY_DATA_GOVERNANCE: "security.governance.manage"
 } as const satisfies Record<string, PermissionCode>;
 
 export type KnownPermission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -228,6 +235,9 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.BOOKING_ENGINE_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.DASHBOARD_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.DASHBOARD_EXPORT, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.SECURITY_POSTURE_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.SECURITY_BACKUP_DRILL, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.SECURITY_INCIDENT_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.DASHBOARD_SCHEDULE_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.DASHBOARD_FX_MANAGE, conditions: { requireSameProperty: true } }
     ]

@@ -105,3 +105,12 @@
 - `ui/app/dashboard/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 5 sekmeli mobil uyumlu Yönetim Dashboard ekranı (Tek Bakışta, Net Kâr Köprüsü şelalesi + detay paneli, Kaçak Radarı, Çoklu Tesis & Döviz, PDF/Excel & Zamanlanmış E-Posta; yükleniyor/boş/hata/yetkisiz durumları) TR/EN desteğiyle eklendi.
 - `data/seed.ts` (`PHASE13_DEMO_DATA`), `tests/dashboard/executive-dashboard.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
 - Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+
+
+## Faz 14 — Güvenlik, Performans ve Güvenilirlik (2026-12-27)
+- `domain/security/` (`types.ts`, `security-rules.ts`) ve `domain/rbac/permissions.ts`: STRIDE tehdit modeli, OWASP başlıkları, secret tarayıcı, SLO (`p95 < 500 ms`, `%99,9`), RPO `<= 15 dk` / RTO `<= 2 saat` tatbikat değerlendirmesi, KVKK 72 saat ihlal bildirimi ve veri saklama/imha kuralları eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0012_phase14_security_performance_backup.sql`: 4 yeni kiracı tablosu (`security_key_versions`, `backup_restore_drills`, `security_incidents`, `data_governance_records`) `FORCE ROW LEVEL SECURITY` ve performans indeksleriyle eklendi.
+- `service/security/` (`crypto-kms.ts`, `observability.ts`, `security-ops-service.ts`): AES-256-GCM beklemede şifreleme, sıfır kesintili anahtar döndürme, metrik/trace/hata/alarm toplayıcı, TTL önbellek, restore tatbikatı, KVKK olay müdahalesi ve audit log yazıldı.
+- `ui/next.config.ts`, `.github/workflows/ci.yml`, `tests/perf/k6-load-soak-stress.js` ve `docs/GUVENLIK_VE_OLAY_MUDAHALE.md`: CSP/HSTS/X-Frame-Options başlıkları, CI güvenlik adımı, k6 load/soak/stress senaryoları ve tatbikat raporu (412 sn) eklendi.
+- `ui/app/security/page.tsx`, `ui/components/shell/AppShell.tsx`, `ui/i18n/messages.ts`, `data/seed.ts` (`PHASE14_DEMO_DATA`), `tests/security/security-performance-backup.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` tamamlandı.
+- Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel makinede koşturulamadı; GitHub Actions CI ile doğrulanacaktır.

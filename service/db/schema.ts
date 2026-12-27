@@ -772,7 +772,11 @@ export const TENANT_SCOPED_TABLES = [
   "channel_reconciliation_items",
   "dashboard_fx_rates",
   "dashboard_email_schedules",
-  "dashboard_export_logs"
+  "dashboard_export_logs",
+  "security_key_versions",
+  "backup_restore_drills",
+  "security_incidents",
+  "data_governance_records"
 ] as const;
 
 /**
@@ -3071,5 +3075,118 @@ export const dashboardExportLogs = pgTable(
       foreignColumns: [properties.tenantId, properties.id],
       name: "fk_dashboard_export_tenant_property"
     })
+  ]
+);
+
+/**
+ * Faz 14: Secrets yöneticisi ve anahtar döndürme sürümleri.
+ */
+export const securityKeyVersions = pgTable(
+  "security_key_versions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    keyAlias: text("key_alias").notNull(),
+    version: integer("version").notNull(),
+    algorithm: text("algorithm").notNull(),
+    status: text("status").notNull(),
+    createdAtUtc: timestamp("created_at_utc", { withTimezone: true }).notNull().defaultNow(),
+    rotatedAtUtc: timestamp("rotated_at_utc", { withTimezone: true }),
+    expiresAtUtc: timestamp("expires_at_utc", { withTimezone: true }).notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_sec_keys_tenant_property"
+    }),
+    uniqueIndex("uq_sec_keys_alias_version").on(t.tenantId, t.propertyId, t.keyAlias, t.version)
+  ]
+);
+
+/**
+ * Faz 14: Yedekleme, zaman noktasına dönüş (PITR) ve restore tatbikat kayıtları.
+ */
+export const backupRestoreDrills = pgTable(
+  "backup_restore_drills",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    backupId: text("backup_id").notNull(),
+    backupType: text("backup_type").notNull(),
+    pointInTimeUtc: timestamp("point_in_time_utc", { withTimezone: true }).notNull(),
+    rpoMinutes: integer("rpo_minutes").notNull(),
+    rtoMinutes: integer("rto_minutes").notNull(),
+    durationSeconds: integer("duration_seconds").notNull(),
+    verifiedRecordsCount: integer("verified_records_count").notNull(),
+    status: text("status").notNull(),
+    executedByUserId: uuid("executed_by_user_id").notNull(),
+    executedAtUtc: timestamp("executed_at_utc", { withTimezone: true }).notNull().defaultNow(),
+    reportSummary: text("report_summary").notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_backup_drills_tenant_property"
+    })
+  ]
+);
+
+/**
+ * Faz 14: Güvenlik olayları ve KVKK 72 saat ihlal bildirim takibi.
+ */
+export const securityIncidents = pgTable(
+  "security_incidents",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    title: text("title").notNull(),
+    severity: text("severity").notNull(),
+    status: text("status").notNull(),
+    detectedAtUtc: timestamp("detected_at_utc", { withTimezone: true }).notNull(),
+    kvkkBreachNotificationRequired: boolean("kvkk_breach_notification_required").notNull().default(false),
+    kvkkDeadlineUtc: timestamp("kvkk_deadline_utc", { withTimezone: true }),
+    kvkkNotifiedAtUtc: timestamp("kvkk_notified_at_utc", { withTimezone: true }),
+    containmentNotes: text("containment_notes").notNull().default(""),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_sec_incidents_tenant_property"
+    })
+  ]
+);
+
+/**
+ * Faz 14: Veri sınıflandırma, sahiplik, saklama ve imha kayıtları.
+ */
+export const dataGovernanceRecords = pgTable(
+  "data_governance_records",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    assetName: text("asset_name").notNull(),
+    classification: text("classification").notNull(),
+    ownerRole: text("owner_role").notNull(),
+    retentionDays: integer("retention_days").notNull(),
+    destructionMethod: text("destruction_method").notNull(),
+    legalHold: boolean("legal_hold").notNull().default(false),
+    lastPurgedAtUtc: timestamp("last_purged_at_utc", { withTimezone: true }),
+    nextReviewAtUtc: timestamp("next_review_at_utc", { withTimezone: true }).notNull()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_data_gov_tenant_property"
+    }),
+    uniqueIndex("uq_data_gov_asset").on(t.tenantId, t.propertyId, t.assetName)
   ]
 );
