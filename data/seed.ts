@@ -1121,3 +1121,69 @@ export const PHASE5_DEMO_DATA = {
     }
   ] satisfies readonly ReservationChangeHistoryEntry[]
 };
+
+export const PHASE6_DEMO_DATA = {
+  housekeepingTasks: [
+    {
+      id: "71000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      roomId: "62000000-0000-4000-8000-000000000102",
+      roomNumber: "102",
+      floor: 1,
+      zone: "NORTH",
+      taskType: "CHECKOUT_CLEAN" as const,
+      priority: "HIGH" as const,
+      status: "PENDING" as const,
+      assignedToUserId: "14000000-0000-4000-8000-000000000003",
+      assignedToName: "Elif Yılmaz",
+      notes: "Check-out sonrası standart temizlik",
+      photoAttachments: [],
+      createdAt: new Date("2026-12-27T09:00:00Z"),
+      completedAt: null,
+      inspectedBy: null,
+      version: 1
+    }
+  ],
+  maintenanceWorkOrders: [
+    {
+      id: "72000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      roomId: "62000000-0000-4000-8000-000000000201",
+      roomNumber: "201",
+      title: "Banyo bataryası sızıntısı",
+      description: "Contanın değiştirilmesi gerekiyor",
+      category: "PLUMBING" as const,
+      priority: "NORMAL" as const,
+      status: "OPEN" as const,
+      blocksRoomAsOoo: false,
+      photoUrls: [],
+      reportedBy: "14000000-0000-4000-8000-000000000003",
+      assignedTo: "Teknik Ekip",
+      createdAt: new Date("2026-12-27T09:30:00Z"),
+      resolvedAt: null,
+      version: 1
+    }
+  ],
+  lostAndFound: [
+    {
+      id: "73000000-0000-4000-8000-000000000001",
+      tenantId: "10000000-0000-4000-8000-000000000001",
+      propertyId: "11000000-0000-4000-8000-000000000001",
+      roomId: "62000000-0000-4000-8000-000000000101",
+      roomNumber: "101",
+      foundLocation: "Oda 101 Komodin",
+      itemName: "USB-C Şarj Kablosu",
+      description: "Beyaz örgülü 1m kablo",
+      category: "ELECTRONICS",
+      status: "FOUND" as const,
+      foundBy: "14000000-0000-4000-8000-000000000003",
+      foundAt: new Date("2026-12-27T10:00:00Z"),
+      claimedByGuestName: null,
+      claimedAt: null,
+      notes: null,
+      version: 1
+    }
+  ]
+};

@@ -656,4 +656,44 @@ export class InMemoryReservationService {
 
     return block;
   }
+
+  listReservationsInternal(tenantId: UUID, propertyId: UUID): readonly Reservation[] {
+    return (this.reservationsByTenant.get(tenantId) ?? []).filter((r) => r.propertyId === propertyId);
+  }
+
+  findReservationInternal(tenantId: UUID, propertyId: UUID, reservationId: UUID): Reservation | null {
+    return (
+      (this.reservationsByTenant.get(tenantId) ?? []).find(
+        (r) => r.id === reservationId && r.propertyId === propertyId
+      ) ?? null
+    );
+  }
+
+  findRatePlanInternal(tenantId: UUID, propertyId: UUID, code: string): RatePlan | null {
+    return (
+      (this.ratePlansByTenant.get(tenantId) ?? []).find(
+        (rp) => rp.propertyId === propertyId && rp.code === code
+      ) ?? null
+    );
+  }
+
+  applyReservationUpdateInternal(
+    tenantId: UUID,
+    propertyId: UUID,
+    updated: Reservation,
+    changeEntry?: ReservationChangeHistoryEntry
+  ): Reservation {
+    const list = this.reservationsByTenant.get(tenantId) ?? [];
+    const idx = list.findIndex((r) => r.id === updated.id && r.propertyId === propertyId);
+    if (idx === -1) {
+      throw new Error("Rezervasyon bulunamadı.");
+    }
+    list[idx] = updated;
+    if (changeEntry) {
+      const historyList = this.changeHistoryByTenant.get(tenantId) ?? [];
+      historyList.push(changeEntry);
+      this.changeHistoryByTenant.set(tenantId, historyList);
+    }
+    return updated;
+  }
 }

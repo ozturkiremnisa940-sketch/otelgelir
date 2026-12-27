@@ -4,24 +4,24 @@
 
 **Bağımlılık:** Faz 5
 
-- [ ] Check-in: oda atama, kimlik bilgisi, depozito, erken giriş
-- [ ] Check-out: folio bakiyesi kontrolü (Faz 7 arayüzüyle), geç çıkış
-- [ ] Walk-in, oda değiştirme, konaklama uzatma
-- [ ] Kimlik Bildirme Sistemi (KBS) için veri hazırlama ve gönderim adaptörü
-- [ ] Oda durumları: temiz, kirli, denetlendi, arızalı, kapalı
-- [ ] Housekeeping mobil panosu: görev atama, öncelik, fotoğraflı arıza
-- [ ] Teknik servis iş emri; kapalı oda satılabilir envanterden düşer
-- [ ] Kayıp eşya kaydı
-- [ ] **Gece denetimi:** açık işlemler kontrolü, oda ücreti tahakkuku, no-show işleme, iş günü kapatma; yarıda kalırsa güvenle tekrar çalışır
-- [ ] Resepsiyon ana sayfası
+- [x] Check-in: oda atama, kimlik bilgisi, depozito, erken giriş
+- [x] Check-out: folio bakiyesi kontrolü (Faz 7 arayüzüyle), geç çıkış
+- [x] Walk-in, oda değiştirme, konaklama uzatma
+- [x] Kimlik Bildirme Sistemi (KBS) için veri hazırlama ve gönderim adaptörü
+- [x] Oda durumları: temiz, kirli, denetlendi, arızalı, kapalı
+- [x] Housekeeping mobil panosu: görev atama, öncelik, fotoğraflı arıza
+- [x] Teknik servis iş emri; kapalı oda satılabilir envanterden düşer
+- [x] Kayıp eşya kaydı
+- [x] **Gece denetimi:** açık işlemler kontrolü, oda ücreti tahakkuku, no-show işleme, iş günü kapatma; yarıda kalırsa güvenle tekrar çalışır
+- [x] Resepsiyon ana sayfası
 
 **Kabul:** Rezervasyondan çıkışa uçtan uca test geçiyor; gece denetimi iki kez çalışsa da çift kayıt yok.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

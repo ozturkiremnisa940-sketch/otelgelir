@@ -166,6 +166,48 @@ export const MESSAGES = {
         inHouse: "İçerideki Misafirler"
       },
       keyboardHint: "Klavye: Yön tuşları ile taşı/uzat (←/→ gün taşı, +1/-1 gece uzat)"
+    },
+    frontDesk: {
+      title: "Ön Büro & Resepsiyon",
+      subtitle: "Check-in, check-out, walk-in, oda değiştirme, KBS ve gece denetimi",
+      tabs: {
+        overview: "Resepsiyon Özeti",
+        housekeeping: "Housekeeping Panosu",
+        maintenance: "Teknik Servis",
+        lostFound: "Kayıp Eşya",
+        kbs: "KBS Bildirimleri",
+        nightAudit: "Gece Denetimi"
+      },
+      actions: {
+        checkIn: "Check-in Yap",
+        checkOut: "Check-out Yap",
+        walkIn: "Walk-in Giriş",
+        moveRoom: "Oda Değiştir",
+        extendStay: "Konaklama Uzat",
+        runNightAudit: "Gece Denetimini Başlat / Devam Et",
+        createWorkOrder: "İş Emri Aç",
+        recordLostFound: "Kayıp Eşya Ekle",
+        retryKbs: "KBS Yeniden Gönder"
+      },
+      fields: {
+        roomNumber: "Oda",
+        idType: "Kimlik Tipi",
+        idNumber: "Kimlik / Pasaport No (Maskeli)",
+        depositMinor: "Depozito (Kuruş)",
+        earlyCheckIn: "Erken Giriş (Early Check-in)",
+        lateCheckOut: "Geç Çıkış (Late Check-out)",
+        folioBalance: "Folio Bakiyesi",
+        reason: "Açıklama / Neden",
+        additionalNights: "Ek Gece"
+      },
+      roomStatuses: {
+        CLEAN: "Temiz",
+        DIRTY: "Kirli",
+        INSPECTED: "Denetlendi",
+        OOO: "Kapalı (OOO)",
+        OOS: "Arızalı (OOS)"
+      },
+      empty: "Bu görünümde kayıt bulunamadı."
     }
   },
   en: {
@@ -333,6 +375,48 @@ export const MESSAGES = {
         inHouse: "In-House"
       },
       keyboardHint: "Keyboard: Move/extend reservation (←/→ shift day, +1/-1 extend night)"
+    },
+    frontDesk: {
+      title: "Front Desk & Reception",
+      subtitle: "Check-in, check-out, walk-in, room move, KBS & night audit",
+      tabs: {
+        overview: "Reception Home",
+        housekeeping: "Housekeeping Board",
+        maintenance: "Maintenance",
+        lostFound: "Lost & Found",
+        kbs: "KBS Submissions",
+        nightAudit: "Night Audit"
+      },
+      actions: {
+        checkIn: "Check In",
+        checkOut: "Check Out",
+        walkIn: "Walk-in",
+        moveRoom: "Move Room",
+        extendStay: "Extend Stay",
+        runNightAudit: "Run / Resume Night Audit",
+        createWorkOrder: "Create Work Order",
+        recordLostFound: "Log Lost & Found",
+        retryKbs: "Retry KBS"
+      },
+      fields: {
+        roomNumber: "Room",
+        idType: "ID Type",
+        idNumber: "ID / Passport (Masked)",
+        depositMinor: "Deposit (Minor)",
+        earlyCheckIn: "Early Check-in",
+        lateCheckOut: "Late Check-out",
+        folioBalance: "Folio Balance",
+        reason: "Reason",
+        additionalNights: "Additional Nights"
+      },
+      roomStatuses: {
+        CLEAN: "Clean",
+        DIRTY: "Dirty",
+        INSPECTED: "Inspected",
+        OOO: "Out of Order",
+        OOS: "Out of Service"
+      },
+      empty: "No records in this view."
     }
   }
 } as const;

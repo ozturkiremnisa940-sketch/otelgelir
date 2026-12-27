@@ -29,6 +29,10 @@ export const PERMISSIONS = {
   PMS_FRONT_DESK_CHECKIN: "pms.frontdesk.checkin",
   PMS_FRONT_DESK_CHECKOUT: "pms.frontdesk.checkout",
   PMS_HOUSEKEEPING_UPDATE: "pms.housekeeping.update",
+  PMS_MAINTENANCE_MANAGE: "pms.maintenance.manage",
+  PMS_LOST_FOUND_MANAGE: "pms.lost_found.manage",
+  PMS_KBS_SUBMIT: "pms.kbs.submit",
+  PMS_NIGHT_AUDIT_RUN: "pms.night_audit.run",
 
   FOLIO_CHARGE_CREATE: "folio.charge.create",
   FOLIO_CHARGE_OVERRIDE: "folio.charge.override",
@@ -112,6 +116,11 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.PMS_GUEST_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_FRONT_DESK_CHECKIN, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_FRONT_DESK_CHECKOUT, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_HOUSEKEEPING_UPDATE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_MAINTENANCE_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_LOST_FOUND_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_KBS_SUBMIT, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.PMS_NIGHT_AUDIT_RUN, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FOLIO_CHARGE_CREATE, conditions: { requireSameProperty: true } },
       {
         permission: PERMISSIONS.FOLIO_CHARGE_OVERRIDE,
@@ -152,6 +161,18 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
         conditions: { requireSameProperty: true, requireActiveShift: true }
       },
       {
+        permission: PERMISSIONS.PMS_KBS_SUBMIT,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.PMS_LOST_FOUND_MANAGE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
+        permission: PERMISSIONS.PMS_MAINTENANCE_MANAGE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      },
+      {
         permission: PERMISSIONS.FOLIO_CHARGE_CREATE,
         conditions: { requireSameProperty: true, requireActiveShift: true }
       },
@@ -178,6 +199,20 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
         conditions: {
           requireSameProperty: true,
           requireSameDepartment: true,
+          requireActiveShift: true
+        }
+      },
+      {
+        permission: PERMISSIONS.PMS_MAINTENANCE_MANAGE,
+        conditions: {
+          requireSameProperty: true,
+          requireActiveShift: true
+        }
+      },
+      {
+        permission: PERMISSIONS.PMS_LOST_FOUND_MANAGE,
+        conditions: {
+          requireSameProperty: true,
           requireActiveShift: true
         }
       }

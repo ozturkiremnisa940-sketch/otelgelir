@@ -222,3 +222,175 @@ export interface ReservationChangeHistoryEntry {
   readonly actorUserId: UUID;
   readonly reason: string | null;
 }
+
+// --- Faz 6: Ön Büro, Housekeeping, Teknik Servis, Kayıp Eşya, KBS ve Gece Denetimi ---
+
+export type IdDocumentType = "TCKN" | "PASSPORT" | "DRIVING_LICENSE";
+
+export interface CheckInIdentityInfo {
+  readonly idType: IdDocumentType;
+  readonly idNumberMasked: string;
+  readonly nationality: string;
+  readonly dateOfBirth?: string | null;
+  readonly documentExpiry?: string | null;
+}
+
+export type KbsSubmissionType = "CHECK_IN" | "CHECK_OUT" | "ROOM_MOVE";
+export type KbsSubmissionStatus = "PENDING" | "SENT" | "ACKNOWLEDGED" | "FAILED";
+
+export interface KbsSubmission {
+  readonly id: UUID;
+  readonly tenantId: UUID;
+  readonly propertyId: UUID;
+  readonly reservationId: UUID;
+  readonly guestId: UUID;
+  readonly roomNumber: string;
+  readonly submissionType: KbsSubmissionType;
+  readonly status: KbsSubmissionStatus;
+  readonly idType: IdDocumentType;
+  readonly idNumberMasked: string;
+  readonly payloadSummary: Readonly<Record<string, unknown>>;
+  readonly externalReference: string | null;
+  readonly errorMessage: string | null;
+  readonly submittedAt: Date | null;
+  readonly createdAt: Date;
+  readonly version: number;
+}
+
+export interface FolioBalanceSummary {
+  readonly reservationId: UUID;
+  readonly chargesMinor: number;
+  readonly paymentsMinor: number;
+  readonly balanceMinor: number;
+  readonly currency: CurrencyCode;
+  readonly hasOpenItems: boolean;
+}
+
+export type TaskPriority = "LOW" | "NORMAL" | "HIGH" | "URGENT";
+
+export type HousekeepingTaskType =
+  | "CHECKOUT_CLEAN"
+  | "STAYOVER_CLEAN"
+  | "DEEP_CLEAN"
+  | "INSPECTION"
+  | "TURN_DOWN";
+
+export type HousekeepingTaskStatus =
+  | "PENDING"
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "INSPECTED"
+  | "CANCELLED";
+
+export interface PhotoAttachment {
+  readonly id: string;
+  readonly url: string;
+  readonly caption: string;
+  readonly uploadedAt: Date;
+}
+
+export interface HousekeepingTask {
+  readonly id: UUID;
+  readonly tenantId: UUID;
+  readonly propertyId: UUID;
+  readonly roomId: UUID;
+  readonly roomNumber: string;
+  readonly floor: number;
+  readonly zone: string;
+  readonly taskType: HousekeepingTaskType;
+  readonly priority: TaskPriority;
+  readonly status: HousekeepingTaskStatus;
+  readonly assignedToUserId: UUID | null;
+  readonly assignedToName: string | null;
+  readonly notes: string | null;
+  readonly photoAttachments: readonly PhotoAttachment[];
+  readonly createdAt: Date;
+  readonly completedAt: Date | null;
+  readonly inspectedBy: UUID | null;
+  readonly version: number;
+}
+
+export type MaintenanceCategory = "PLUMBING" | "ELECTRICAL" | "HVAC" | "FURNITURE" | "OTHER";
+export type MaintenanceStatus = "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED";
+
+export interface MaintenanceWorkOrder {
+  readonly id: UUID;
+  readonly tenantId: UUID;
+  readonly propertyId: UUID;
+  readonly roomId: UUID;
+  readonly roomNumber: string;
+  readonly title: string;
+  readonly description: string;
+  readonly category: MaintenanceCategory;
+  readonly priority: TaskPriority;
+  readonly status: MaintenanceStatus;
+  readonly blocksRoomAsOoo: boolean;
+  readonly photoUrls: readonly string[];
+  readonly reportedBy: UUID;
+  readonly assignedTo: string | null;
+  readonly createdAt: Date;
+  readonly resolvedAt: Date | null;
+  readonly version: number;
+}
+
+export type LostAndFoundStatus = "FOUND" | "CLAIMED" | "DISPOSED";
+
+export interface LostAndFoundItem {
+  readonly id: UUID;
+  readonly tenantId: UUID;
+  readonly propertyId: UUID;
+  readonly roomId: UUID | null;
+  readonly roomNumber: string | null;
+  readonly foundLocation: string;
+  readonly itemName: string;
+  readonly description: string;
+  readonly category: string;
+  readonly status: LostAndFoundStatus;
+  readonly foundBy: UUID;
+  readonly foundAt: Date;
+  readonly claimedByGuestName: string | null;
+  readonly claimedAt: Date | null;
+  readonly notes: string | null;
+  readonly version: number;
+}
+
+export type NightAuditStep =
+  | "CHECK_OPEN_ITEMS"
+  | "POST_ROOM_CHARGES"
+  | "PROCESS_NO_SHOWS"
+  | "CLOSE_BUSINESS_DATE";
+
+export type NightAuditRunStatus = "RUNNING" | "FAILED" | "COMPLETED";
+
+export interface NightAuditRun {
+  readonly id: UUID;
+  readonly tenantId: UUID;
+  readonly propertyId: UUID;
+  readonly businessDate: BusinessDate;
+  readonly status: NightAuditRunStatus;
+  readonly currentStep: NightAuditStep;
+  readonly completedStepKeys: readonly string[];
+  readonly postedRoomChargesCount: number;
+  readonly postedRoomChargesMinor: number;
+  readonly noShowProcessedCount: number;
+  readonly currency: CurrencyCode;
+  readonly startedBy: UUID;
+  readonly startedAt: Date;
+  readonly completedAt: Date | null;
+  readonly lastError: string | null;
+  readonly version: number;
+}
+
+export interface NightAuditPosting {
+  readonly id: UUID;
+  readonly tenantId: UUID;
+  readonly propertyId: UUID;
+  readonly nightAuditRunId: UUID;
+  readonly businessDate: BusinessDate;
+  readonly reservationId: UUID;
+  readonly postingType: "ROOM_CHARGE" | "NO_SHOW_PENALTY";
+  readonly amountMinor: number;
+  readonly currency: CurrencyCode;
+  readonly idempotencyKey: string;
+  readonly createdAt: Date;
+}

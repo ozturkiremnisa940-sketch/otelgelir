@@ -227,4 +227,50 @@ export class InMemoryInventoryService {
 
     return updated;
   }
+
+  /**
+   * Modül içi servisler (Ön Büro check-out, Teknik Servis arıza/kapanış vb.) için oda durumunu günceller.
+   */
+  updateRoomStatusInternal(
+    tenantId: UUID,
+    propertyId: UUID,
+    roomId: UUID,
+    status: PhysicalRoomStatus,
+    actorUserId: UUID,
+    reason: string,
+    meta: { ipAddress: string; userAgent: string }
+  ): PmsPhysicalRoom {
+    const idx = this.rooms.findIndex(
+      (r) => r.id === roomId && r.tenantId === tenantId && r.propertyId === propertyId
+    );
+    if (idx === -1) {
+      throw new Error("Fiziksel oda bulunamadı.");
+    }
+    const current = this.rooms[idx]!;
+    if (current.status === status) {
+      return current;
+    }
+    const updated: PmsPhysicalRoom = {
+      ...current,
+      status,
+      version: current.version + 1
+    };
+    this.rooms[idx] = updated;
+
+    this.auditStore.append(crypto.randomUUID(), {
+      tenantId,
+      propertyId,
+      actorUserId,
+      actorType: "USER",
+      action: "pms.room.status_updated",
+      resourceType: "property_room",
+      resourceId: roomId,
+      ipAddress: meta.ipAddress,
+      userAgent: meta.userAgent,
+      beforeState: { status: current.status, version: current.version },
+      afterState: { status: updated.status, version: updated.version, reason }
+    });
+
+    return updated;
+  }
 }

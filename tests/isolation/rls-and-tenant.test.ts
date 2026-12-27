@@ -19,10 +19,24 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       path.resolve(process.cwd(), "service/db/migrations/0003_phase5_pms_inventory_reservations.sql"),
       "utf8"
     );
-    const sql = `${migration01}\n${migration02}\n${migration03}`;
+    const migration04 = readFileSync(
+      path.resolve(process.cwd(), "service/db/migrations/0004_phase6_frontdesk_hk_night_audit.sql"),
+      "utf8"
+    );
+    const sql = `${migration01}\n${migration02}\n${migration03}\n${migration04}`;
 
     for (const tableName of TENANT_SCOPED_TABLES) {
       expect(sql).toContain(`'${tableName}'`);
+    }
+    for (const phase6Table of [
+      "kbs_submissions",
+      "housekeeping_tasks",
+      "maintenance_work_orders",
+      "lost_and_found_items",
+      "night_audit_runs",
+      "night_audit_postings"
+    ]) {
+      expect(sql).toContain(`'${phase6Table}'`);
     }
     expect(sql).toContain("ENABLE ROW LEVEL SECURITY");
     expect(sql).toContain("FORCE ROW LEVEL SECURITY");

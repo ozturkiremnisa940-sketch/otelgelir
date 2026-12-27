@@ -39,3 +39,11 @@
 - `data/seed.ts` (`PHASE5_DEMO_DATA`), `tests/pms/` (100 eşzamanlı istek kabul testi, çakışma/durum/pickup/KVKK/birleştirme testleri) ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
 - Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` henüz yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
 
+## Faz 6 — Modül 1B: Ön Büro, Housekeeping, Teknik Servis ve Gece Denetimi (2026-12-27)
+- `domain/pms/` (`types.ts`, `front-desk.ts`, `housekeeping.ts`, `night-audit.ts`) ve `domain/rbac/permissions.ts`: Check-in/check-out, kimlik maskeleme, KBS veri hazırlama, oda/görev/iş emri/kayıp eşya durum makineleri ve idempotent gece denetimi adımları eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0004_phase6_frontdesk_hk_night_audit.sql`: `kbs_submissions`, `housekeeping_tasks`, `maintenance_work_orders`, `lost_and_found_items`, `night_audit_runs`, `night_audit_postings` tabloları `FORCE ROW LEVEL SECURITY` ile eklendi.
+- `service/pms/` (`front-desk-service.ts`, `housekeeping-service.ts`, `kbs-service.ts`, `night-audit-service.ts`): `FolioGateway` (Faz 7 arayüzü), `SimulatedKbsAdapter`, OOO envanter düşümü, yarıda kesilse bile güvenle devam eden çift kayıtsız gece denetimi ve audit log kuruldu.
+- `ui/app/front-desk/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: Resepsiyon ana sayfası, mobil Housekeeping panosu, teknik servis, kayıp eşya, KBS ve gece denetimi ekranları eklendi.
+- `data/seed.ts` (`PHASE6_DEMO_DATA`), `tests/pms/pms-front-desk-e2e.test.ts`, `tests/pms/pms-housekeeping-and-night-audit.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+

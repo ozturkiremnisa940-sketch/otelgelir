@@ -938,3 +938,204 @@ export const reservationChangeHistory = pgTable(
     index("idx_res_history_tenant_prop_date").on(t.tenantId, t.propertyId, t.businessDate)
   ]
 );
+
+/**
+ * Faz 6: Kimlik Bildirme Sistemi (KBS) gönderim kayıtları.
+ */
+export const kbsSubmissions = pgTable(
+  "kbs_submissions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    reservationId: uuid("reservation_id").notNull(),
+    guestId: uuid("guest_id").notNull(),
+    roomNumber: text("room_number").notNull(),
+    submissionType: text("submission_type").notNull(), // CHECK_IN | CHECK_OUT | ROOM_MOVE
+    status: text("status").notNull().default("PENDING"), // PENDING | SENT | ACKNOWLEDGED | FAILED
+    idType: text("id_type").notNull(),
+    idNumberMasked: text("id_number_masked").notNull(),
+    payloadSummary: jsonb("payload_summary").notNull().default({}),
+    externalReference: text("external_reference"),
+    errorMessage: text("error_message"),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_kbs_tenant_property"
+    }),
+    index("idx_kbs_tenant_prop_res").on(t.tenantId, t.propertyId, t.reservationId)
+  ]
+);
+
+/**
+ * Faz 6: Housekeeping görev panosu.
+ */
+export const housekeepingTasks = pgTable(
+  "housekeeping_tasks",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    roomId: uuid("room_id").notNull(),
+    roomNumber: text("room_number").notNull(),
+    floor: integer("floor").notNull(),
+    zone: text("zone").notNull().default("MAIN"),
+    taskType: text("task_type").notNull(), // CHECKOUT_CLEAN | STAYOVER_CLEAN | DEEP_CLEAN | INSPECTION | TURN_DOWN
+    priority: text("priority").notNull().default("NORMAL"), // LOW | NORMAL | HIGH | URGENT
+    status: text("status").notNull().default("PENDING"), // PENDING | IN_PROGRESS | COMPLETED | INSPECTED | CANCELLED
+    assignedToUserId: uuid("assigned_to_user_id"),
+    assignedToName: text("assigned_to_name"),
+    notes: text("notes"),
+    photoAttachments: jsonb("photo_attachments").notNull().default([]),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+    inspectedBy: uuid("inspected_by"),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_hk_tasks_tenant_property"
+    }),
+    index("idx_hk_tasks_tenant_prop_status").on(t.tenantId, t.propertyId, t.status)
+  ]
+);
+
+/**
+ * Faz 6: Teknik servis iş emirleri.
+ */
+export const maintenanceWorkOrders = pgTable(
+  "maintenance_work_orders",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    roomId: uuid("room_id").notNull(),
+    roomNumber: text("room_number").notNull(),
+    title: text("title").notNull(),
+    description: text("description").notNull().default(""),
+    category: text("category").notNull().default("OTHER"), // PLUMBING | ELECTRICAL | HVAC | FURNITURE | OTHER
+    priority: text("priority").notNull().default("NORMAL"),
+    status: text("status").notNull().default("OPEN"), // OPEN | IN_PROGRESS | RESOLVED | CLOSED
+    blocksRoomAsOoo: boolean("blocks_room_as_ooo").notNull().default(false),
+    photoUrls: jsonb("photo_urls").notNull().default([]),
+    reportedBy: uuid("reported_by").notNull(),
+    assignedTo: text("assigned_to"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_maint_tenant_property"
+    }),
+    index("idx_maint_tenant_prop_status").on(t.tenantId, t.propertyId, t.status)
+  ]
+);
+
+/**
+ * Faz 6: Kayıp eşya kayıtları.
+ */
+export const lostAndFoundItems = pgTable(
+  "lost_and_found_items",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    roomId: uuid("room_id"),
+    roomNumber: text("room_number"),
+    foundLocation: text("found_location").notNull(),
+    itemName: text("item_name").notNull(),
+    description: text("description").notNull().default(""),
+    category: text("category").notNull().default("GENERAL"),
+    status: text("status").notNull().default("FOUND"), // FOUND | CLAIMED | DISPOSED
+    foundBy: uuid("found_by").notNull(),
+    foundAt: timestamp("found_at", { withTimezone: true }).notNull().defaultNow(),
+    claimedByGuestName: text("claimed_by_guest_name"),
+    claimedAt: timestamp("claimed_at", { withTimezone: true }),
+    notes: text("notes"),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_lost_found_tenant_property"
+    }),
+    index("idx_lost_found_tenant_prop_status").on(t.tenantId, t.propertyId, t.status)
+  ]
+);
+
+/**
+ * Faz 6: Gece denetimi (Night Audit) çalışma ve adım defteri.
+ */
+export const nightAuditRuns = pgTable(
+  "night_audit_runs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    status: text("status").notNull().default("RUNNING"), // RUNNING | FAILED | COMPLETED
+    currentStep: text("current_step").notNull().default("CHECK_OPEN_ITEMS"),
+    completedStepKeys: jsonb("completed_step_keys").notNull().default([]),
+    postedRoomChargesCount: integer("posted_room_charges_count").notNull().default(0),
+    postedRoomChargesMinor: integer("posted_room_charges_minor").notNull().default(0),
+    noShowProcessedCount: integer("no_show_processed_count").notNull().default(0),
+    currency: text("currency").notNull().default("TRY"),
+    startedBy: uuid("started_by").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+    lastError: text("last_error"),
+    version: integer("version").notNull().default(1)
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_night_audit_tenant_property"
+    }),
+    uniqueIndex("uq_night_audit_tenant_prop_date").on(t.tenantId, t.propertyId, t.businessDate)
+  ]
+);
+
+/**
+ * Faz 6: Gece denetimi idempotent tahakkuk defteri.
+ */
+export const nightAuditPostings = pgTable(
+  "night_audit_postings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    nightAuditRunId: uuid("night_audit_run_id").notNull(),
+    businessDate: date("business_date").notNull(),
+    reservationId: uuid("reservation_id").notNull(),
+    postingType: text("posting_type").notNull(), // ROOM_CHARGE | NO_SHOW_PENALTY
+    amountMinor: integer("amount_minor").notNull(),
+    currency: text("currency").notNull().default("TRY"),
+    idempotencyKey: text("idempotency_key").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_night_audit_postings_tenant_property"
+    }),
+    uniqueIndex("uq_night_audit_postings_idem").on(
+      t.tenantId,
+      t.propertyId,
+      t.businessDate,
+      t.idempotencyKey
+    )
+  ]
+);
