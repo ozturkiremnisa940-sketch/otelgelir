@@ -769,7 +769,10 @@ export const TENANT_SCOPED_TABLES = [
   "channel_outbound_sync_jobs",
   "channel_inbound_messages",
   "channel_reservations",
-  "channel_reconciliation_items"
+  "channel_reconciliation_items",
+  "dashboard_fx_rates",
+  "dashboard_email_schedules",
+  "dashboard_export_logs"
 ] as const;
 
 /**
@@ -2982,5 +2985,91 @@ export const channelReconciliationItems = pgTable(
       name: "fk_channel_recon_tenant_property"
     }),
     index("idx_channel_recon_status").on(t.tenantId, t.propertyId, t.status, t.businessDate)
+  ]
+);
+
+/**
+ * Faz 13: Yönetim Dashboard döviz kurları (tamsayı ölçekli, 10_000 = 1.0000).
+ */
+export const dashboardFxRates = pgTable(
+  "dashboard_fx_rates",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    fromCurrency: text("from_currency").notNull(),
+    toCurrency: text("to_currency").notNull(),
+    rateScaled10000: integer("rate_scaled_10000").notNull(),
+    effectiveDate: date("effective_date").notNull(),
+    version: integer("version").notNull().default(1),
+    updatedAtUtc: timestamp("updated_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_dashboard_fx_tenant_property"
+    }),
+    uniqueIndex("uq_dashboard_fx_pair_date").on(
+      t.tenantId,
+      t.propertyId,
+      t.fromCurrency,
+      t.toCurrency,
+      t.effectiveDate
+    )
+  ]
+);
+
+/**
+ * Faz 13: Zamanlanmış yönetici e-posta raporları.
+ */
+export const dashboardEmailSchedules = pgTable(
+  "dashboard_email_schedules",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    recipientEmailsJson: jsonb("recipient_emails_json").$type<string[]>().notNull(),
+    frequency: text("frequency").notNull(),
+    format: text("format").notNull(),
+    includeLeakRadar: boolean("include_leak_radar").notNull().default(true),
+    includeMultiProperty: boolean("include_multi_property").notNull().default(true),
+    sendHourUtc: integer("send_hour_utc").notNull().default(7),
+    isActive: boolean("is_active").notNull().default(true),
+    lastSentAtUtc: timestamp("last_sent_at_utc", { withTimezone: true }),
+    version: integer("version").notNull().default(1),
+    createdAtUtc: timestamp("created_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_dashboard_sched_tenant_property"
+    })
+  ]
+);
+
+/**
+ * Faz 13: PDF / Excel dışa aktarma denetim kayıtları.
+ */
+export const dashboardExportLogs = pgTable(
+  "dashboard_export_logs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id").notNull(),
+    propertyId: uuid("property_id").notNull(),
+    exportedByUserId: uuid("exported_by_user_id").notNull(),
+    format: text("format").notNull(),
+    businessDate: date("business_date").notNull(),
+    reportingCurrency: text("reporting_currency").notNull(),
+    finalityStatus: text("finality_status").notNull(),
+    createdAtUtc: timestamp("created_at_utc", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.tenantId, t.propertyId],
+      foreignColumns: [properties.tenantId, properties.id],
+      name: "fk_dashboard_export_tenant_property"
+    })
   ]
 );

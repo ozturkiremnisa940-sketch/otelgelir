@@ -2602,3 +2602,183 @@ export const PHASE12_DEMO_DATA: {
     }
   ]
 };
+
+export const PHASE13_DEMO_DATA = {
+  asOfDate: "2026-12-27" as const,
+  sellableRooms: 60,
+  soldRoomsByTimeframe: {
+    TODAY: 50,
+    MTD: 1320,
+    YTD: 15840
+  },
+  roomsRevenueMinorByTimeframe: {
+    TODAY: 18_500_000,
+    MTD: 462_000_000,
+    YTD: 5_280_000_000
+  },
+  periods: [
+    {
+      id: "91000000-0000-4000-8000-000000000000",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "2026-11",
+      startDate: "2026-11-01" as const,
+      endDate: "2026-11-30" as const,
+      status: "LOCKED" as const,
+      lockedAt: new Date("2026-12-03T10:00:00Z"),
+      lockedByUserId: USER_A_MGR,
+      version: 2
+    },
+    {
+      id: "91000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      code: "2026-12",
+      startDate: "2026-12-01" as const,
+      endDate: "2026-12-31" as const,
+      status: "OPEN" as const,
+      lockedAt: null,
+      lockedByUserId: null,
+      version: 1
+    }
+  ],
+  closedBusinessDates: ["2026-12-25", "2026-12-26"] as const,
+  nonOperatingInputs: {
+    managementFeeMinor: 85_000,
+    rentMinor: 120_000,
+    insuranceMinor: 35_000,
+    depreciationMinor: 90_000,
+    interestMinor: 45_000,
+    taxMinor: 110_000
+  },
+  fxRates: [
+    {
+      id: "d1000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      fromCurrency: "EUR" as const,
+      toCurrency: "TRY" as const,
+      rateScaled10000: 365_000,
+      effectiveDate: "2026-12-27" as const,
+      version: 1
+    },
+    {
+      id: "d1000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      fromCurrency: "USD" as const,
+      toCurrency: "TRY" as const,
+      rateScaled10000: 342_000,
+      effectiveDate: "2026-12-27" as const,
+      version: 1
+    }
+  ],
+  emailSchedules: [
+    {
+      id: "d2000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      recipientEmails: ["gm@grandantalya.example", "cfo@grandantalya.example"],
+      frequency: "DAILY" as const,
+      format: "PDF" as const,
+      includeLeakRadar: true,
+      includeMultiProperty: true,
+      sendHourUtc: 7,
+      isActive: true,
+      lastSentAtUtc: new Date("2026-12-26T07:00:00Z"),
+      version: 1
+    }
+  ],
+  leakSignals: [
+    {
+      id: "d3000000-0000-4000-8000-000000000001",
+      category: "STOCK_VARIANCE" as const,
+      titleTr: "F&B Antrikot & Zeytinyağı Teorik-Fiili Sapması",
+      titleEn: "F&B Ribeye & Olive Oil Theoretical-Actual Variance",
+      descriptionTr: "Ana mutfak kör sayımında teorik reçete tüketimine göre %6.4 fire dışı sapma tespit edildi.",
+      descriptionEn: "Main kitchen blind count detected 6.4% unexplained variance vs theoretical recipe usage.",
+      impactMinor: 425_000,
+      currency: "TRY" as const,
+      eventCount: 4,
+      thresholdCount: 2,
+      sourceModuleRoute: "/fb-cost",
+      sourceRecordId: "84000000-0000-4000-8000-000000000001",
+      detectedAtUtc: new Date("2026-12-27T09:15:00Z")
+    },
+    {
+      id: "d3000000-0000-4000-8000-000000000002",
+      category: "ENERGY_ANOMALY" as const,
+      titleTr: "Gece Su Tüketimi Anomalisi (Blok B)",
+      titleEn: "Overnight Water Consumption Anomaly (Block B)",
+      descriptionTr: "02:00-05:00 arası baz çizgi üstü +18.5 m³ su tüketimi; tesisat kaçağı şüphesi.",
+      descriptionEn: "+18.5 m³ water usage above baseline between 02:00-05:00; suspected pipe leak.",
+      impactMinor: 610_000,
+      currency: "TRY" as const,
+      eventCount: 3,
+      thresholdCount: 1,
+      sourceModuleRoute: "/energy",
+      sourceRecordId: "e5000000-0000-4000-8000-000000000001",
+      detectedAtUtc: new Date("2026-12-27T06:30:00Z")
+    },
+    {
+      id: "d3000000-0000-4000-8000-000000000003",
+      category: "CANCELLATION_OVERRIDE" as const,
+      titleTr: "Yetkili Override ve Son Dakika İptal Yoğunluğu",
+      titleEn: "Manager Override & Last-Minute Cancellation Spike",
+      descriptionTr: "Son 24 saatte 7 adet folio override ve 3 adet ücretsiz geç iptal işlemi gerçekleşti.",
+      descriptionEn: "7 folio overrides and 3 fee-waived late cancellations in the last 24 hours.",
+      impactMinor: 290_000,
+      currency: "TRY" as const,
+      eventCount: 10,
+      thresholdCount: 5,
+      sourceModuleRoute: "/pos",
+      sourceRecordId: "71000000-0000-4000-8000-000000000001",
+      detectedAtUtc: new Date("2026-12-27T11:20:00Z")
+    },
+    {
+      id: "d3000000-0000-4000-8000-000000000004",
+      category: "CASH_VARIANCE" as const,
+      titleTr: "Lobi Bar Vardiya Kasa Farkı",
+      titleEn: "Lobby Bar Shift Cash Drawer Variance",
+      descriptionTr: "Akşam vardiyası Z-raporu kapanışında nakit kasada -1.450 TL açık tespit edildi.",
+      descriptionEn: "Evening shift Z-report closing recorded -1,450 TRY cash drawer shortage.",
+      impactMinor: 145_000,
+      currency: "TRY" as const,
+      eventCount: 2,
+      thresholdCount: 1,
+      sourceModuleRoute: "/pos",
+      sourceRecordId: "72000000-0000-4000-8000-000000000001",
+      detectedAtUtc: new Date("2026-12-27T23:45:00Z")
+    }
+  ],
+  multiPropertySnapshots: [
+    {
+      propertyId: PROP_A1,
+      propertyCode: "AYT-GRN",
+      propertyName: "Grand Antalya Resort",
+      currency: "TRY" as const,
+      sellableRooms: 60,
+      soldRooms: 50,
+      roomsRevenueMinor: 18_500_000,
+      totalRevenueMinor: 24_800_000,
+      gopMinor: 9_920_000,
+      netProfitMinor: 6_450_000,
+      leakImpactMinor: 1_470_000,
+      finalityStatus: "ESTIMATED" as const
+    },
+    {
+      propertyId: PROP_A2,
+      propertyCode: "NAV-KAP",
+      propertyName: "Kapadokya Cave Suites",
+      currency: "EUR" as const,
+      sellableRooms: 32,
+      soldRooms: 28,
+      roomsRevenueMinor: 490_000,
+      totalRevenueMinor: 640_000,
+      gopMinor: 288_000,
+      netProfitMinor: 195_000,
+      leakImpactMinor: 12_000,
+      finalityStatus: "FINALIZED" as const
+    }
+  ]
+};

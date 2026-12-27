@@ -95,7 +95,13 @@ export const PERMISSIONS = {
   CHANNELS_MANAGE: "channels.connection.manage",
   CHANNELS_SYNC_TRIGGER: "channels.sync.trigger",
   CHANNELS_WEBHOOK_MANAGE: "channels.webhook.manage",
-  BOOKING_ENGINE_MANAGE: "channels.booking_engine.manage"
+  BOOKING_ENGINE_MANAGE: "channels.booking_engine.manage",
+
+  // Faz 13: Yönetim Dashboard
+  DASHBOARD_READ: "dashboard.overview.read",
+  DASHBOARD_EXPORT: "dashboard.report.export",
+  DASHBOARD_SCHEDULE_MANAGE: "dashboard.schedule.manage",
+  DASHBOARD_FX_MANAGE: "dashboard.fx.manage"
 } as const satisfies Record<string, PermissionCode>;
 
 export type KnownPermission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -219,7 +225,11 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.CHANNELS_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.CHANNELS_SYNC_TRIGGER, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.CHANNELS_WEBHOOK_MANAGE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.BOOKING_ENGINE_MANAGE, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.BOOKING_ENGINE_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.DASHBOARD_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.DASHBOARD_EXPORT, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.DASHBOARD_SCHEDULE_MANAGE, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.DASHBOARD_FX_MANAGE, conditions: { requireSameProperty: true } }
     ]
   },
   FRONT_DESK: {
@@ -378,7 +388,9 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.FINANCE_KVKK_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.ENERGY_METER_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.RMS_DATA_READ, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.CHANNELS_READ, conditions: { requireSameProperty: true } }
+      { permission: PERMISSIONS.CHANNELS_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.DASHBOARD_READ, conditions: { requireSameProperty: true } },
+      { permission: PERMISSIONS.DASHBOARD_EXPORT, conditions: { requireSameProperty: true } }
     ]
   }
 };

@@ -97,3 +97,11 @@
 - `ui/app/channels/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 4 sekmeli Kanal & Web Rezervasyon ekranı (Sağlık & Net Gelir, Oda/Fiyat Eşleme, Kuyruk/Mutabakat/İçe Akış, Mobil TR/EN Web Rezervasyon Motoru) eklendi.
 - `data/seed.ts` (`PHASE12_DEMO_DATA`), `tests/channels/channel-integrations.test.ts` (5x mükerrer, kesinti sonrası toparlanma, DLQ, out-of-order, mutabakat, web rezervasyonu, izolasyon/RBAC) ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
 - Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.
+
+## Faz 13 — Modül 8: Yönetim Dashboard (2026-12-27)
+- `domain/dashboard/` (`types.ts`, `dashboard-rules.ts`) ve `domain/rbac/permissions.ts`: OCC/ADR/RevPAR/TRevPAR/GOP/GOPPAR hesapları, Bugün/MTD/YTD bütçe ve geçen yıl karşılaştırması, Finans USALI (`computeUsaliStatement`) ile 1:1 birebir uyumlu Gelir → GOP → EBITDA → Net Kâr köprüsü, basamak açıklamaları ve kaynak fişe drill-down, kesinleşmiş/tahmini veri ayrımı (dönem kapanmadan uyarı), 4 kategorili kaçak radarı, tamsayı kuruş bazlı çoklu tesis para birimi dönüşümü ve PDF/Excel dışa aktarma eklendi.
+- `service/db/schema.ts` ve `service/db/migrations/0011_phase13_executive_dashboard.sql`: 3 yeni kiracı tablosu (`dashboard_fx_rates`, `dashboard_email_schedules`, `dashboard_export_logs`) `FORCE ROW LEVEL SECURITY` ile eklendi.
+- `service/dashboard/dashboard-service.ts`: `InMemoryExecutiveDashboardService` ve `SimulatedExecutiveEmailAdapter` (idempotency, optimistic locking, RBAC, tenant izolasyonu ve audit log) yazıldı.
+- `ui/app/dashboard/page.tsx`, `ui/components/shell/AppShell.tsx` ve `ui/i18n/messages.ts`: 5 sekmeli mobil uyumlu Yönetim Dashboard ekranı (Tek Bakışta, Net Kâr Köprüsü şelalesi + detay paneli, Kaçak Radarı, Çoklu Tesis & Döviz, PDF/Excel & Zamanlanmış E-Posta; yükleniyor/boş/hata/yetkisiz durumları) TR/EN desteğiyle eklendi.
+- `data/seed.ts` (`PHASE13_DEMO_DATA`), `tests/dashboard/executive-dashboard.test.ts` ve `tests/isolation/rls-and-tenant.test.ts` güncellendi.
+- Not: Yerel makinede Node.js/npm kurulu olmadığı için `npm test`/`typecheck` yerel ortamda koşturulamadı; GitHub Actions CI ile doğrulanacaktır.

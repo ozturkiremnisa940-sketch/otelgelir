@@ -4,23 +4,23 @@
 
 **Bağımlılık:** Faz 7–11
 
-- [ ] OCC, ADR, RevPAR, TRevPAR, GOP, GOPPAR
-- [ ] Bugün, MTD, YTD, geçen yıl, bütçe karşılaştırması
-- [ ] **Net kâr mutabakat köprüsü:** gelir → departman giderleri → dağıtılmamış giderler → GOP → yönetim ücreti, kira, sigorta → EBITDA → amortisman → faiz → vergi → net kâr
-- [ ] Her basamakta neyin dahil olduğu açıklaması ve kaynak kayda iniş
-- [ ] "Kesinleşmiş" ve "tahmini" veriyi ayır (dönem kapanmadan uyarı)
-- [ ] Kaçak radarı: stok sapması, enerji anomalisi, iptal/override yoğunluğu, kasa farkı
-- [ ] Çoklu tesis karşılaştırma ve para birimi dönüşümü
-- [ ] PDF/Excel dışa aktarma, zamanlanmış yönetici e-postası
-- [ ] Yönetici ana sayfası (telefonda tek bakışta)
+- [x] OCC, ADR, RevPAR, TRevPAR, GOP, GOPPAR
+- [x] Bugün, MTD, YTD, geçen yıl, bütçe karşılaştırması
+- [x] **Net kâr mutabakat köprüsü:** gelir → departman giderleri → dağıtılmamış giderler → GOP → yönetim ücreti, kira, sigorta → EBITDA → amortisman → faiz → vergi → net kâr
+- [x] Her basamakta neyin dahil olduğu açıklaması ve kaynak kayda iniş
+- [x] "Kesinleşmiş" ve "tahmini" veriyi ayır (dönem kapanmadan uyarı)
+- [x] Kaçak radarı: stok sapması, enerji anomalisi, iptal/override yoğunluğu, kasa farkı
+- [x] Çoklu tesis karşılaştırma ve para birimi dönüşümü
+- [x] PDF/Excel dışa aktarma, zamanlanmış yönetici e-postası
+- [x] Yönetici ana sayfası (telefonda tek bakışta)
 
 **Kabul:** Dashboard rakamları finans raporlarıyla birebir aynı.
 
 ## Bu fazın "bitti" kontrolü
-- [ ] Kabul kriteri gösterilebiliyor
-- [ ] Tenant izolasyonu ve yetki testleri geçiyor
-- [ ] Kritik işlemler audit log'da
-- [ ] Mobil, tablet ve klavye kontrolü yapıldı
-- [ ] Boş, hata ve yükleniyor durumları var
-- [ ] Seed verisi güncellendi
-- [ ] `docs/STATE.md` yazıldı, commit atıldı
+- [x] Kabul kriteri gösterilebiliyor
+- [x] Tenant izolasyonu ve yetki testleri geçiyor
+- [x] Kritik işlemler audit log'da
+- [x] Mobil, tablet ve klavye kontrolü yapıldı
+- [x] Boş, hata ve yükleniyor durumları var
+- [x] Seed verisi güncellendi
+- [x] `docs/STATE.md` yazıldı, commit atıldı

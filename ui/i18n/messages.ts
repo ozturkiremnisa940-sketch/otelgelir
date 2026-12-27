@@ -30,6 +30,7 @@ export const MESSAGES = {
         rms: "RMS Gelir",
         channels: "Kanallar",
         energy: "Enerji",
+        dashboard: "Yönetim Dashboard",
         admin: "Yönetim",
         uiKit: "UI Kit Vitrini"
       }
@@ -360,6 +361,33 @@ export const MESSAGES = {
         completeBooking: "Rezervasyonu Tamamla"
       },
       empty: "Bu görünümde kanal kaydı bulunamadı."
+    },
+    dashboard: {
+      title: "Yönetim Dashboard",
+      subtitle: "Ciro → Net Kâr köprüsü, USALI uyumu, kaçak radarı ve çoklu tesis özeti",
+      tabs: {
+        overview: "Tek Bakışta Özet",
+        bridge: "Net Kâr Köprüsü",
+        leakRadar: "Kaçak Radarı",
+        multiProperty: "Çoklu Tesis & Döviz",
+        exports: "Dışa Aktarma & E-Posta"
+      },
+      timeframes: {
+        TODAY: "Bugün",
+        MTD: "Ay Başından (MTD)",
+        YTD: "Yıl Başından (YTD)"
+      },
+      finality: {
+        finalized: "Kesinleşmiş",
+        estimated: "Tahmini (Dönem Açık)"
+      },
+      actions: {
+        exportPdf: "PDF İndir / Yazdır",
+        exportExcel: "Excel (CSV) İndir",
+        triggerEmail: "Zamanlanmış E-Postayı Gönder",
+        createSchedule: "E-Posta Planı Ekle"
+      },
+      empty: "Bu görünümde dashboard verisi bulunamadı."
     }
   },
   en: {
@@ -391,6 +419,7 @@ export const MESSAGES = {
         rms: "RMS Revenue",
         channels: "Channels",
         energy: "Energy",
+        dashboard: "Executive Dashboard",
         admin: "Admin",
         uiKit: "UI Kit Showcase"
       }
@@ -721,6 +750,33 @@ export const MESSAGES = {
         completeBooking: "Complete Booking"
       },
       empty: "No channel records in this view."
+    },
+    dashboard: {
+      title: "Executive Dashboard",
+      subtitle: "Revenue-to-Net-Profit bridge, USALI alignment, leak radar and multi-property overview",
+      tabs: {
+        overview: "At a Glance",
+        bridge: "Net Profit Bridge",
+        leakRadar: "Leak Radar",
+        multiProperty: "Multi-Property & FX",
+        exports: "Exports & Email"
+      },
+      timeframes: {
+        TODAY: "Today",
+        MTD: "Month-to-Date",
+        YTD: "Year-to-Date"
+      },
+      finality: {
+        finalized: "Finalized",
+        estimated: "Estimated (Open Period)"
+      },
+      actions: {
+        exportPdf: "Export / Print PDF",
+        exportExcel: "Export Excel (CSV)",
+        triggerEmail: "Send Scheduled Email",
+        createSchedule: "Add Email Schedule"
+      },
+      empty: "No dashboard data in this view."
     }
   }
 } as const;
