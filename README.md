@@ -1,8 +1,8 @@
 <div align="center">
 
-# OtelOS — Otel Yönetim Platformu
+# OtelOS — Uçtan Uca Otel Operasyon ve Gelir Yönetimi Platformu
 
-Çok kiracılı (**multi-tenant**), rol tabanlı erişim kontrollü (**RBAC**) ve denetim izli (**audit log**) uçtan uca otel operasyon ve gelir yönetimi platformu.
+Çok kiracılı (**multi-tenant**), rol tabanlı erişim kontrollü (**RBAC**) ve denetim izli (**audit log**) kurumsal otel yönetim platformu.
 
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
 ![React](https://img.shields.io/badge/React-19-149eca?logo=react)
@@ -15,13 +15,49 @@
 
 ---
 
-## Detaylı Kullanım Kılavuzu
+## 1. Proje Özeti ve Çözülen Problem
 
-Bu bölüm, **OtelOS** içindeki her ekranı, her sekmeyi ve her işlemin nasıl yapılacağını adım adım anlatır. *(Ayrıca bkz. [docs/KULLANIM_KILAVUZU.md](docs/KULLANIM_KILAVUZU.md))*
+Otellerde **PMS (Rezervasyon)**, **Ön Büro**, **POS (Restoran/Bar)**, **F&B Maliyet/Stok**, **Enerji**, **Gelir Yönetimi (RMS)** ve **Finans** genellikle birbirinden kopuk yazılımlarda tutulur. Bu kopukluk yüzünden ciro yüksek görünse bile:
+- Restoran satışları oda folyosuna ve mutfak stoğuna eşzamanlı yansımaz,
+- Mutfak fireleri ve eksik sayımlar geç fark edilir,
+- Gece saatlerindeki su/enerji kaçakları gözden kaçar,
+- Doluluk artarken dinamik fiyatlandırma fırsatı kaçırılır,
+- Departman kârlılığı uluslararası **USALI** standardında tek ekranda izlenemez.
 
-### 1. Kurulum, Giriş ve Genel Arayüz
+**OtelOS**, tüm bu operasyonları tek bir çok kiracılı platformda birleştirir. Her kritik işlem **denetim izine (audit log)** kaydedilir, her kullanıcı yalnızca kendi otelinin (**tenant**) ve rolünün (**RBAC**) izin verdiği verileri görür.
 
-#### Sunucuyu Başlatma
+---
+
+## 2. Öne Çıkan Teknik ve İş Özellikleri
+
+- **Çok Kiracılı İzolasyon (Multi-Tenancy):** Tesis seçici ve servis katmanı kontrolleriyle bir otelin verisi başka bir otele kesinlikle sızmaz (izolasyon testleriyle doğrulanmıştır).
+- **Rol Tabanlı Erişim Kontrolü (RBAC) & Denetim İzi:** Ön Büro, POS Kasiyer, Muhasebe ve Otel Müdürü için özelleşmiş ekranlar; kritik işlemlerde gerekçe zorunluluğu (`ReasonDialog`) ve değiştirilemez audit log.
+- **Açıklanabilir Gelir Yönetimi (Explainable RMS):** Sistem doluluk bazlı fiyat önerisi ürettiğinde yalnızca yeni fiyatı değil, *"Neden bu fiyat?"* sorusunun gerekçesini de sunar.
+- **Kaçak Radarı ve Net Kâr Köprüsü:** F&B stok sapmaları, gece enerji/su tüketim anomalileri ve kanal mutabakat farkları tek bir yönetici radarında toplanır ve net kâra etkisi köprü grafikle gösterilir.
+- **USALI ve Türkiye Mevzuatı Uyumu:** USALI departman eşleştirmesi, e-Fatura / e-Arşiv kuyruğu, e-Defter dışa aktarma ve tarih geçerlilikli vergi kuralları.
+- **Otomatik CI/CD ve Android APK:** GitHub Actions üzerinde hem tip/lint/test doğrulaması (`.github/workflows/ci.yml`) hem de Capacitor Android APK derlemesi (`.github/workflows/build-apk.yml`) tanımlıdır.
+
+---
+
+## 3. Uçtan Uca Örnek İş Senaryosu (Demo Akışı)
+
+1. **Genel Müdür Ekranı (`/dashboard`):** Yönetici *"Ciro yüksek, peki kâr nerede?"* sorusuyla Net Kâr Köprüsü ve Kaçak Radarı'nı inceler.
+2. **Yeni Rezervasyon (`/pms`):** Rezervasyon sihirbazı ile oluşturulan kayıt `TapeChart` takviminde anında görünür.
+3. **Dinamik Fiyat Önerisi (`/rms`):** Doluluk arttığında sistem yeni fiyat önerir; yönetici *"Neden bu fiyat?"* gerekçesini okuyup onaylar.
+4. **POS → Dijital Folio (`/pos`):** Restoranda yapılan satış **"Odaya Yaz"** ile misafirin oda hesabına aktarılır; stok ve folio bakiyesi aynı anda güncellenir.
+5. **Stok Sapma Alarmı (`/fb-cost`):** Sayımda eksik ürün girildiğinde sistem otomatik sapma alarmı üretir.
+6. **Enerji Anomalisi (`/energy`):** Gece su/enerji tüketimi normalin üzerine çıktığında teknik ekip için doğrulama görevi açılır.
+7. **Finansal Etki (`/finance`):** Tüm departmanların sonucu USALI uyumlu finansal tablolara ve net kâr köprüsüne yansır.
+8. **Güvenlik & İzolasyon (`/admin`, `/security`):** Farklı tesis kullanıcısının bu verileri göremediği ve tüm işlemlerin audit log'a işlendiği doğrulanır.
+
+---
+
+## 4. Detaylı Kullanım Kılavuzu
+
+Bu bölüm, platformdaki her ekranı, sekmeyi ve butonun kullanımını adım adım açıklar. *(Ayrı dosya olarak bkz. [docs/KULLANIM_KILAVUZU.md](docs/KULLANIM_KILAVUZU.md))*
+
+### 4.1. Kurulum, Giriş ve Genel Arayüz
+
 ```bash
 npm install
 # İsteğe bağlı PostgreSQL: docker compose up -d && npm run db:migrate
@@ -29,19 +65,12 @@ npm run dev
 ```
 Tarayıcıdan `http://localhost:3000` adresini açın.
 
-#### Giriş (`/login`) ve Oturumlar (`/sessions`)
-- `/login` sayfasında **Şifre** veya **PIN** sekmesini seçerek oturum açabilirsiniz.
-- Açık cihaz ve oturumlarınızı `/sessions` ekranından takip edebilirsiniz.
-
-#### Genel Arayüz Kontrolleri (`AppShell`)
-- **Tesis (Property) Seçici:** Yetkili olduğunuz oteller arasında geçiş yapın. Seçilen otele göre tüm veriler izole edilir; başka otelin verisi kesinlikle görünmez.
+- **Giriş (`/login`) ve Oturumlar (`/sessions`):** **Şifre** veya **PIN** sekmesini seçerek giriş yapın; açık cihaz ve oturumları `/sessions` sayfasından yönetin.
+- **Tesis (Property) Seçici (`AppShell`):** Üst/yan menüden yetkili olduğunuz oteller arasında geçiş yapın.
 - **Komut Paleti (`Ctrl + K` / `Cmd + K`):** Klavyeden hızlıca sayfa ve işlem arayın.
-- **Menü Daraltma (`«` / `»`):** Sol menüyü daraltıp ekran alanını genişletin.
-- **Tema ve Dil:** Açık/koyu tema geçişi ve çoklu dil desteği kullanın.
+- **Menü Daraltma (`«` / `»`), Tema ve Dil:** Sol menüyü daraltın, açık/koyu tema ve dil arasında geçiş yapın.
 
----
-
-### 2. Rol Bazlı Ana Ekran (`/`)
+### 4.2. Rol Bazlı Ana Ekran (`/`)
 
 Üstteki **4 rol sekmesinden** görevinize uygun olanı seçin:
 1. **Ön Büro (`FRONT_DESK`):** Günlük giriş/çıkış yapacak misafirler, oda numaraları ve bakiye durumları.
@@ -50,11 +79,9 @@ Tarayıcıdan `http://localhost:3000` adresini açın.
 4. **Otel Müdürü (`PROPERTY_MANAGER`):** Tüm otelin KPI kartları, grafikler ve *"Bugün ilgilenmen gerekenler"* uyarıları.
 
 - Tablodaki bir rezervasyon satırına tıkladığınızda sağdan **Detay Paneli (`SidePanel`)** açılır.
-- Kritik işlemlerde açılan **Gerekçe Penceresi (`ReasonDialog`)** üzerinden açıklama girilerek onay verilir ve kayıt audit log'a düşer.
+- Kritik işlemlerde açılan **Gerekçe Penceresi (`ReasonDialog`)** üzerinden açıklama girilerek onay verilir.
 
----
-
-## Modüller ve Adım Adım Kullanım
+### 4.3. Modüller ve Adım Adım Kullanım
 
 | Modül | Rota | Nasıl Kullanılır? |
 | :--- | :--- | :--- |
@@ -73,25 +100,26 @@ Tarayıcıdan `http://localhost:3000` adresini açın.
 
 ---
 
-## Mimari Yapı
+## 5. Mimari Yapı ve Klasör Düzeni
 
 ```text
 otel-platform-projesi/
-├── domain/          # Saf iş kuralları, modeller ve doğrulama mantığı
-├── service/         # Uygulama servisleri, veritabanı erişimi ve iş akışları
+├── domain/          # Saf iş kuralları, modeller ve doğrulama mantığı (framework bağımsız)
+├── service/         # Uygulama servisleri, veritabanı şeması (Drizzle) ve iş akışları
 ├── ui/              # Next.js App Router sayfaları, bileşenler, grafikler ve i18n
-├── data/            # Başlangıç ve demo verileri (seed)
+├── data/            # Başlangıç ve 12 aylık demo verileri (seed)
 ├── tests/           # Birim ve entegrasyon testleri (21 dosya, 94 test)
 ├── android/         # Capacitor Android projesi
+├── .github/         # CI doğrulama ve Android APK build workflow'ları
 └── docs/            # Teknik kararlar, Kullanım Kılavuzu ve faz dokümanları (docs/fazlar/)
 ```
 
 ---
 
-## Doğrulama Komutları
+## 6. Doğrulama ve Test Komutları
 
 ```bash
-npm run typecheck   # TypeScript tip kontrolü
+npm run typecheck   # TypeScript tip kontrolü (tsc --noEmit)
 npm run lint        # ESLint kod kalitesi kontrolü
 npm test            # Vitest test paketi (21 dosya, 94 test)
 npm run build       # Production derlemesi
@@ -99,7 +127,7 @@ npm run build       # Production derlemesi
 
 ---
 
-## Tamamlanan Fazlar
+## 7. Tamamlanan Fazlar
 
 <details>
 <summary>15 Fazın Tamamı Tamamlandı (Detaylar için tıklayın)</summary>
