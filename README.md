@@ -15,7 +15,61 @@
 
 ---
 
-## Modüller ve Sayfalar
+## Kullanım Kılavuzu
+
+Bu bölüm, **Otel Yönetim Platformu (OtelOS)** uygulamasının kurulumunu, temel arayüz kontrollerini, rol bazlı kullanımını, tüm modüllerini ve sık kullanılan iş akışlarını adım adım açıklar. *(Ayrıca bkz. [docs/KULLANIM_KILAVUZU.md](docs/KULLANIM_KILAVUZU.md))*
+
+### 1. Kurulum ve Çalıştırma
+
+#### Bağımlılıkları Yükleme
+```bash
+npm install
+```
+
+#### Veritabanı (İsteğe Bağlı — PostgreSQL)
+```bash
+docker compose up -d
+npm run db:migrate
+```
+
+#### Geliştirme Sunucusunu Başlatma
+```bash
+npm run dev
+```
+
+Tarayıcıdan `http://localhost:3000` adresini açabilirsiniz.
+
+---
+
+### 2. Arayüz ve Genel Kontroller (`AppShell`)
+
+Uygulamanın tüm sayfalarında sol tarafta ana menü, üstte ise hızlı kontrol araçları yer alır:
+
+- **Tesis (Property) Seçici:** Çok kiracılı (multi-tenant) yapı sayesinde yetkili olduğunuz oteller arasında geçiş yapabilirsiniz.
+- **Komut Paleti (`Ctrl + K` / `Cmd + K`):** Klavyeden hızlıca sayfa ve işlem aramak için kullanılır.
+- **Menü Daraltma / Genişletme:** Sol menüdeki `«` / `»` düğmesi ile menüyü daraltıp ekran alanını büyütebilirsiniz.
+- **Tema ve Dil:** Açık/koyu tema geçişi ve çoklu dil desteği sunar.
+
+---
+
+### 3. Giriş ve Rol Bazlı Ana Ekran
+
+#### Giriş Ekranı (`/login`)
+- **Şifre** veya **PIN** sekmesi ile giriş yöntemini seçerek oturum açabilirsiniz.
+- Aktif oturumlarınızı `/sessions` sayfasından görüntüleyebilirsiniz.
+
+#### Rol Bazlı Ana Ekran (`/`)
+Ana sayfada dört farklı operasyonel rol görünümü arasında geçiş yapabilirsiniz:
+1. **Ön Büro (`FRONT_DESK`):** Günlük giriş/çıkışlar, oda durumları ve misafir bakiyeleri.
+2. **POS Kasiyer (`POS_CASHIER`):** Restoran/bar satışları ve hızlı oda hesabına aktarım.
+3. **Muhasebe (`ACCOUNTANT`):** Finansal özetler, açık bakiyeler ve USALI uyumlu kayıtlar.
+4. **Otel / Tesis Müdürü (`PROPERTY_MANAGER`):** Tüm departmanların KPI özetleri, dikkat gerektiren uyarılar ve kârlılık göstergeleri.
+
+Tablodaki bir rezervasyon satırına tıklandığında yan panel (`SidePanel`) açılarak detayları gösterir; kritik onaylarda gerekçe penceresi (`ReasonDialog`) üzerinden açıklama girilir.
+
+---
+
+### 4. Modüller ve Sayfalar
 
 | Modül | Rota | Açıklama |
 | :--- | :--- | :--- |
@@ -33,6 +87,15 @@
 
 ---
 
+### 5. Sık Kullanılan İş Akışları
+
+1. **Yeni Rezervasyon ve Check-in:** `/pms` üzerinden rezervasyonu oluşturun → `/front-desk` ekranından misafiri odaya alın (Check-in).
+2. **Odaya Harcama İşleme:** `/pos` ekranından siparişi seçin → "Odaya Yaz" ile misafirin dijital folyosuna aktarın (stok ve bakiye eşzamanlı güncellenir).
+3. **Fiyat Önerisini Onaylama:** `/rms` sayfasında önerilen fiyatı inceleyin → *"Neden bu fiyat?"* gerekçe detayını kontrol edip onaylayın.
+4. **Demo Verisini Sıfırlama:** Sunum veya test sonrası `/pilot` ekranından demo verilerini tek tuşla başlangıç durumuna döndürebilirsiniz.
+
+---
+
 ## Mimari Yapı
 
 ```text
@@ -45,31 +108,6 @@ otel-platform-projesi/
 ├── android/         # Capacitor Android projesi
 └── docs/            # Teknik kararlar, Kullanım Kılavuzu ve faz dokümanları (docs/fazlar/)
 ```
-
----
-
-## Kurulum ve Çalıştırma
-
-### 1. Bağımlılıkları Yükleme
-
-```bash
-npm install
-```
-
-### 2. Veritabanı (İsteğe Bağlı — PostgreSQL)
-
-```bash
-docker compose up -d
-npm run db:migrate
-```
-
-### 3. Geliştirme Sunucusunu Başlatma
-
-```bash
-npm run dev
-```
-
-Tarayıcıdan `http://localhost:3000` adresini açabilirsiniz. Tüm ekranlar ve kullanım adımları için [Kullanım Kılavuzu](docs/KULLANIM_KILAVUZU.md) dosyasına bakabilirsiniz.
 
 ---
 
