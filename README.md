@@ -15,84 +15,61 @@
 
 ---
 
-## Kullanım Kılavuzu
+## Detaylı Kullanım Kılavuzu
 
-Bu bölüm, **Otel Yönetim Platformu (OtelOS)** uygulamasının kurulumunu, temel arayüz kontrollerini, rol bazlı kullanımını, tüm modüllerini ve sık kullanılan iş akışlarını adım adım açıklar. *(Ayrıca bkz. [docs/KULLANIM_KILAVUZU.md](docs/KULLANIM_KILAVUZU.md))*
+Bu bölüm, **OtelOS** içindeki her ekranı, her sekmeyi ve her işlemin nasıl yapılacağını adım adım anlatır. *(Ayrıca bkz. [docs/KULLANIM_KILAVUZU.md](docs/KULLANIM_KILAVUZU.md))*
 
-### 1. Kurulum ve Çalıştırma
+### 1. Kurulum, Giriş ve Genel Arayüz
 
-#### Bağımlılıkları Yükleme
+#### Sunucuyu Başlatma
 ```bash
 npm install
-```
-
-#### Veritabanı (İsteğe Bağlı — PostgreSQL)
-```bash
-docker compose up -d
-npm run db:migrate
-```
-
-#### Geliştirme Sunucusunu Başlatma
-```bash
+# İsteğe bağlı PostgreSQL: docker compose up -d && npm run db:migrate
 npm run dev
 ```
+Tarayıcıdan `http://localhost:3000` adresini açın.
 
-Tarayıcıdan `http://localhost:3000` adresini açabilirsiniz.
+#### Giriş (`/login`) ve Oturumlar (`/sessions`)
+- `/login` sayfasında **Şifre** veya **PIN** sekmesini seçerek oturum açabilirsiniz.
+- Açık cihaz ve oturumlarınızı `/sessions` ekranından takip edebilirsiniz.
 
----
-
-### 2. Arayüz ve Genel Kontroller (`AppShell`)
-
-Uygulamanın tüm sayfalarında sol tarafta ana menü, üstte ise hızlı kontrol araçları yer alır:
-
-- **Tesis (Property) Seçici:** Çok kiracılı (multi-tenant) yapı sayesinde yetkili olduğunuz oteller arasında geçiş yapabilirsiniz.
-- **Komut Paleti (`Ctrl + K` / `Cmd + K`):** Klavyeden hızlıca sayfa ve işlem aramak için kullanılır.
-- **Menü Daraltma / Genişletme:** Sol menüdeki `«` / `»` düğmesi ile menüyü daraltıp ekran alanını büyütebilirsiniz.
-- **Tema ve Dil:** Açık/koyu tema geçişi ve çoklu dil desteği sunar.
+#### Genel Arayüz Kontrolleri (`AppShell`)
+- **Tesis (Property) Seçici:** Yetkili olduğunuz oteller arasında geçiş yapın. Seçilen otele göre tüm veriler izole edilir; başka otelin verisi kesinlikle görünmez.
+- **Komut Paleti (`Ctrl + K` / `Cmd + K`):** Klavyeden hızlıca sayfa ve işlem arayın.
+- **Menü Daraltma (`«` / `»`):** Sol menüyü daraltıp ekran alanını genişletin.
+- **Tema ve Dil:** Açık/koyu tema geçişi ve çoklu dil desteği kullanın.
 
 ---
 
-### 3. Giriş ve Rol Bazlı Ana Ekran
+### 2. Rol Bazlı Ana Ekran (`/`)
 
-#### Giriş Ekranı (`/login`)
-- **Şifre** veya **PIN** sekmesi ile giriş yöntemini seçerek oturum açabilirsiniz.
-- Aktif oturumlarınızı `/sessions` sayfasından görüntüleyebilirsiniz.
+Üstteki **4 rol sekmesinden** görevinize uygun olanı seçin:
+1. **Ön Büro (`FRONT_DESK`):** Günlük giriş/çıkış yapacak misafirler, oda numaraları ve bakiye durumları.
+2. **POS Kasiyer (`POS_CASHIER`):** Restoran/bar satış özeti ve açık adisyonlar.
+3. **Muhasebe (`ACCOUNTANT`):** Açık bakiyeler, tahsilatlar ve finansal uyarılar.
+4. **Otel Müdürü (`PROPERTY_MANAGER`):** Tüm otelin KPI kartları, grafikler ve *"Bugün ilgilenmen gerekenler"* uyarıları.
 
-#### Rol Bazlı Ana Ekran (`/`)
-Ana sayfada dört farklı operasyonel rol görünümü arasında geçiş yapabilirsiniz:
-1. **Ön Büro (`FRONT_DESK`):** Günlük giriş/çıkışlar, oda durumları ve misafir bakiyeleri.
-2. **POS Kasiyer (`POS_CASHIER`):** Restoran/bar satışları ve hızlı oda hesabına aktarım.
-3. **Muhasebe (`ACCOUNTANT`):** Finansal özetler, açık bakiyeler ve USALI uyumlu kayıtlar.
-4. **Otel / Tesis Müdürü (`PROPERTY_MANAGER`):** Tüm departmanların KPI özetleri, dikkat gerektiren uyarılar ve kârlılık göstergeleri.
-
-Tablodaki bir rezervasyon satırına tıklandığında yan panel (`SidePanel`) açılarak detayları gösterir; kritik onaylarda gerekçe penceresi (`ReasonDialog`) üzerinden açıklama girilir.
+- Tablodaki bir rezervasyon satırına tıkladığınızda sağdan **Detay Paneli (`SidePanel`)** açılır.
+- Kritik işlemlerde açılan **Gerekçe Penceresi (`ReasonDialog`)** üzerinden açıklama girilerek onay verilir ve kayıt audit log'a düşer.
 
 ---
 
-### 4. Modüller ve Sayfalar
+## Modüller ve Adım Adım Kullanım
 
-| Modül | Rota | Açıklama |
+| Modül | Rota | Nasıl Kullanılır? |
 | :--- | :--- | :--- |
-| **Rol Bazlı Ana Ekran** | `/` | `FRONT_DESK`, `POS_CASHIER`, `ACCOUNTANT`, `PROPERTY_MANAGER` rolleri için özelleşmiş ana görünüm |
-| **Yönetim Dashboard** | `/dashboard` | Genel müdür kârlılık özeti, net kâr köprüsü ve kaçak radarı |
-| **PMS & Ön Büro** | `/pms`, `/front-desk` | Oda envanteri, rezervasyon takvimi, check-in/out, housekeeping ve gece denetimi |
-| **POS & Dijital Folio** | `/pos` | Restoran/bar satışlarının eşzamanlı stok düşümü ve oda folyosuna aktarımı |
-| **F&B Maliyet Kontrol** | `/fb-cost` | Reçete yönetimi, stok sayımı ve eksik ürün / fire sapma alarmları |
-| **Finans (USALI)** | `/finance` | USALI standardına uygun gelir-gider takibi ve departman kârlılığı |
-| **RMS (Gelir Yönetimi)** | `/rms` | Doluluk bazlı dinamik fiyat önerileri ve açıklanabilir (*"Neden bu fiyat?"*) onay akışı |
-| **Kanal Entegrasyonları** | `/channels` | OTA ve dış satış kanallarıyla senkronizasyon ve mutabakat |
-| **Enerji & Kayıp-Kaçak** | `/energy` | Tüketim izleme ve olağandışı gece tüketimleri için doğrulama görevleri |
-| **Güvenlik & Yönetim** | `/security`, `/admin`, `/platform-admin` | Kiracı izolasyonu, RBAC yetki matrisi, aktif oturumlar ve audit log |
-| **Pilot & Demo** | `/pilot`, `/landing` | 12 aylık demo verisi, tek tuşla sıfırlama ve ROI hesaplayıcısı |
-
----
-
-### 5. Sık Kullanılan İş Akışları
-
-1. **Yeni Rezervasyon ve Check-in:** `/pms` üzerinden rezervasyonu oluşturun → `/front-desk` ekranından misafiri odaya alın (Check-in).
-2. **Odaya Harcama İşleme:** `/pos` ekranından siparişi seçin → "Odaya Yaz" ile misafirin dijital folyosuna aktarın (stok ve bakiye eşzamanlı güncellenir).
-3. **Fiyat Önerisini Onaylama:** `/rms` sayfasında önerilen fiyatı inceleyin → *"Neden bu fiyat?"* gerekçe detayını kontrol edip onaylayın.
-4. **Demo Verisini Sıfırlama:** Sunum veya test sonrası `/pilot` ekranından demo verilerini tek tuşla başlangıç durumuna döndürebilirsiniz.
+| **Yönetim Dashboard** | `/dashboard` | Dönem seçin (günlük/haftalık/aylık), **Net Kâr Köprüsü** ve **Kaçak Radarı** ile kârı eriten riskleri görün; alıcı e-posta (`yonetici@otel.com`) yazıp rapor gönderin veya dışa aktarma önizlemesini alın. |
+| **PMS & Envanter** | `/pms` | Takvim (`TapeChart`) üzerinden odaları izleyin; **Yeni Rezervasyon Sihirbazı** ile misafir, tarih ve oda tipi seçip rezervasyon açın; oda tipi bazında **overbooking limiti** belirleyin. |
+| **Ön Büro (Front Desk)** | `/front-desk` | Misafir **Check-in / Check-out** yapın; **Housekeeping** sekmesinde **Kat Filtresi** ile oda temizlik durumunu güncelleyin; **Arızalı Oda** seçip başlık yazarak teknik iş emri açın; **Kayıp Eşya** sekmesinde bulunan yer ve eşya adı girerek kayıt oluşturun; **Gece Denetimi** yapın. |
+| **POS & Dijital Folio** | `/pos` | **Canlı Adisyon** sekmesinde ürün ekleyin, ödemeyi alın veya **"Odaya Yaz"** ile tutarı doğrudan misafirin oda folyosuna aktarın (stok ve bakiye eşzamanlı güncellenir). **Mutfak** ve **Vardiya** sekmelerinden mutfak takibi ve kasa kapanışı yapın. |
+| **F&B Maliyet Kontrol** | `/fb-cost` | **Depo Stokları & FEFO Lot Takibi** ekranında negatif stok politikasını seçin; **Satın Alma & 3'lü Eşleşme** ile irsaliye-fatura kontrolü yapın; sayım ekranında **sayılan miktar** kutusuna gerçek stoğu girerek eksik ürün (sapma) alarmlarını görün. |
+| **Finans (USALI)** | `/finance` | **Mizan**, **USALI Eşleştirme**, **Mutabakat** ve **Faturalar** sekmelerini yönetin; **e-Fatura / e-Arşiv Kuyruğu**ndan belge gönderin, **e-Defter** çıktısı alın ve tarih geçerlilikli vergi kurallarını izleyin. |
+| **RMS (Gelir Yönetimi)** | `/rms` | Doluluk arttığında üretilen fiyat önerilerini inceleyin, *"Neden bu fiyat?"* gerekçesini okuyup onaylayın veya reddedin; **Simülatör** sekmesinde fiyat senaryolarını test edin. |
+| **Kanal Entegrasyonları** | `/channels` | Oda/fiyat **Eşleştirmelerini (Mappings)** yapın, **Push Sync** ile kanallara gönderin, hata kuyruğunu yönetin ve **Web Rezervasyon Motoru**nu test edin. |
+| **Enerji & Kayıp-Kaçak** | `/energy` | **Sayaç seçin** ve **Ham sayaç endeksi** girin; gece tüketimi anomalisi oluştuğunda açılan doğrulama görevine bulguyu yazıp (ör. *"Kazan dairesi vanasında sızıntı"*) görevi kapatın. |
+| **Yönetim (Admin)** | `/admin` | 6 sekmeden oluşur: **Onay Merkezi**, **Bildirim Merkezi**, **Tesis Kurulum Sihirbazı**, **Rol Matrisi (RBAC)**, **Kullanıcı Yönetimi** ve **Denetim İzi (Audit Log)**. |
+| **Güvenlik & Platform** | `/security`, `/platform-admin` | `/security` altında STRIDE tehdit modeli, OWASP başlıkları, anahtar döndürme, SLO, yedekleme/PITR tatbikatları ve KVKK 72 saat olay takibi; `/platform-admin` altında SaaS kiracı plan yönetimi yer alır. |
+| **Pilot & Demo** | `/pilot`, `/landing` | 12 aylık demo verisi, **tek tuşla sıfırlama**, kullanım turu, günlük kontrol listesi, pilot öncesi/sonrası metrik karşılaştırması, geri bildirim formu ve **ROI hesaplayıcısı** bulunur. |
 
 ---
 
