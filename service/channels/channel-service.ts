@@ -408,7 +408,9 @@ export class InMemoryChannelService {
           ...job,
           status: exhausted ? "DEAD_LETTER" : "RETRY_WAIT",
           attemptCount: nextAttempt,
-          nextRetryAtUtc: exhausted ? nowUtc : computeNextRetryAt(nowUtc, nextAttempt, 1000, 60_000),
+          nextRetryAtUtc: exhausted
+            ? nowUtc
+            : computeNextRetryAt(nowUtc, nextAttempt, 1000, 60_000),
           lastError: message,
           updatedAtUtc: nowUtc,
           version: job.version + 1
@@ -919,11 +921,7 @@ export class InMemoryChannelService {
     );
   }
 
-  getChannelHealth(
-    subject: AuthSubject,
-    tenantId: UUID,
-    propertyId: UUID
-  ): ChannelHealthSummary[] {
+  getChannelHealth(subject: AuthSubject, tenantId: UUID, propertyId: UUID): ChannelHealthSummary[] {
     this.assertScope(subject, tenantId, propertyId);
     assertCan(subject, PERMISSIONS.CHANNELS_READ, { propertyId });
 
@@ -994,11 +992,7 @@ export class InMemoryChannelService {
     );
   }
 
-  listOutboundJobs(
-    subject: AuthSubject,
-    tenantId: UUID,
-    propertyId: UUID
-  ): OutboundSyncJob[] {
+  listOutboundJobs(subject: AuthSubject, tenantId: UUID, propertyId: UUID): OutboundSyncJob[] {
     this.assertScope(subject, tenantId, propertyId);
     assertCan(subject, PERMISSIONS.CHANNELS_READ, { propertyId });
     return Array.from(this.outboundJobs.values()).filter(
@@ -1006,11 +1000,7 @@ export class InMemoryChannelService {
     );
   }
 
-  listInboundLogs(
-    subject: AuthSubject,
-    tenantId: UUID,
-    propertyId: UUID
-  ): InboundMessageLog[] {
+  listInboundLogs(subject: AuthSubject, tenantId: UUID, propertyId: UUID): InboundMessageLog[] {
     this.assertScope(subject, tenantId, propertyId);
     assertCan(subject, PERMISSIONS.CHANNELS_READ, { propertyId });
     return Array.from(this.inboundLogs.values()).filter(

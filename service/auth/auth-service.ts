@@ -129,7 +129,11 @@ export class AuthService {
 
     let mfaVerified = !user.mfaEnabled;
     if (user.mfaEnabled) {
-      if (params.totpCode && user.totpSecret && verifyTotpCode(user.totpSecret, params.totpCode, now.getTime())) {
+      if (
+        params.totpCode &&
+        user.totpSecret &&
+        verifyTotpCode(user.totpSecret, params.totpCode, now.getTime())
+      ) {
         mfaVerified = true;
       } else if (params.recoveryCode) {
         const set = this.recoveryHashes.get(user.id);
@@ -186,7 +190,14 @@ export class AuthService {
     );
   }
 
-  revokeSession(tenantId: UUID, sessionId: UUID, actorUserId: UUID, ipAddress: string, userAgent: string, now = new Date()): void {
+  revokeSession(
+    tenantId: UUID,
+    sessionId: UUID,
+    actorUserId: UUID,
+    ipAddress: string,
+    userAgent: string,
+    now = new Date()
+  ): void {
     const session = this.sessions.get(sessionId);
     if (!session || session.tenantId !== tenantId) {
       throw new Error("Oturum bulunamadı.");
@@ -307,7 +318,11 @@ export class AuthService {
     return { invitationId, rawToken };
   }
 
-  requestPasswordReset(tenantId: UUID, email: string, now = new Date()): { rawToken: string } | null {
+  requestPasswordReset(
+    tenantId: UUID,
+    email: string,
+    now = new Date()
+  ): { rawToken: string } | null {
     const user = [...this.users.values()].find(
       (u) => u.tenantId === tenantId && u.email.toLowerCase() === email.toLowerCase() && u.isActive
     );
@@ -325,7 +340,13 @@ export class AuthService {
     return { rawToken };
   }
 
-  completePasswordReset(rawToken: string, newPassword: string, ipAddress: string, userAgent: string, now = new Date()): void {
+  completePasswordReset(
+    rawToken: string,
+    newPassword: string,
+    ipAddress: string,
+    userAgent: string,
+    now = new Date()
+  ): void {
     const rec = this.passwordResets.get(hashToken(rawToken));
     if (!rec || rec.usedAt !== null || rec.expiresAt <= now) {
       throw new Error("Geçersiz veya süresi dolmuş parola sıfırlama bağlantısı.");
@@ -351,7 +372,15 @@ export class AuthService {
     });
   }
 
-  deactivateUser(tenantId: UUID, targetUserId: UUID, actorUserId: UUID, reason: string, ipAddress: string, userAgent: string, now = new Date()): void {
+  deactivateUser(
+    tenantId: UUID,
+    targetUserId: UUID,
+    actorUserId: UUID,
+    reason: string,
+    ipAddress: string,
+    userAgent: string,
+    now = new Date()
+  ): void {
     const user = this.users.get(targetUserId);
     if (!user || user.tenantId !== tenantId) {
       throw new Error("Kullanıcı bulunamadı.");

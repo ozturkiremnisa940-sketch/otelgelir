@@ -44,7 +44,12 @@ export class InMemoryFbStockService {
     return `${tenantId}:${propertyId}`;
   }
 
-  private balanceKey(tenantId: UUID, propertyId: UUID, warehouseId: UUID, stockItemId: UUID): string {
+  private balanceKey(
+    tenantId: UUID,
+    propertyId: UUID,
+    warehouseId: UUID,
+    stockItemId: UUID
+  ): string {
     return `${tenantId}:${propertyId}:${warehouseId}:${stockItemId}`;
   }
 
@@ -364,7 +369,11 @@ export class InMemoryFbStockService {
     readonly businessDate: BusinessDate;
     readonly reason?: string | null;
     readonly managerApprovedNegative?: boolean;
-  }): { readonly movements: readonly StockMovement[]; readonly totalCostMinor: number; readonly warning: string | null } {
+  }): {
+    readonly movements: readonly StockMovement[];
+    readonly totalCostMinor: number;
+    readonly warning: string | null;
+  } {
     if (params.quantityBase <= 0) {
       throw new Error("Çıkış miktarı pozitif olmalıdır");
     }
@@ -415,7 +424,9 @@ export class InMemoryFbStockService {
         version: lot.version + 1
       });
 
-      const isLast = i === allocations.length - 1 && alloc.allocatedBaseQty + allocatedTotal === params.quantityBase;
+      const isLast =
+        i === allocations.length - 1 &&
+        alloc.allocatedBaseQty + allocatedTotal === params.quantityBase;
       const sliceCost = isLast
         ? allocatedCostRemaining
         : Math.round((totalCostMinor * alloc.allocatedBaseQty) / params.quantityBase);
@@ -506,7 +517,10 @@ export class InMemoryFbStockService {
       readonly idempotencyKey: string;
       readonly expectedVersion?: number;
     }
-  ): Promise<{ readonly outMovements: readonly StockMovement[]; readonly inMovement: StockMovement }> {
+  ): Promise<{
+    readonly outMovements: readonly StockMovement[];
+    readonly inMovement: StockMovement;
+  }> {
     this.assertScope(subject, input.tenantId, input.propertyId);
     assertCan(subject, PERMISSIONS.FB_STOCK_WRITE, { propertyId: input.propertyId });
 
@@ -609,7 +623,11 @@ export class InMemoryFbStockService {
       readonly idempotencyKey: string;
       readonly managerApprovedNegative?: boolean;
     }
-  ): Promise<{ readonly movements: readonly StockMovement[]; readonly totalCostMinor: number; readonly warning: string | null }> {
+  ): Promise<{
+    readonly movements: readonly StockMovement[];
+    readonly totalCostMinor: number;
+    readonly warning: string | null;
+  }> {
     this.assertScope(subject, input.tenantId, input.propertyId);
     assertCan(subject, PERMISSIONS.FB_STOCK_WRITE, { propertyId: input.propertyId });
 

@@ -271,7 +271,10 @@ export default function EnergyPage() {
   const handleCsvPreviewImport = () => {
     const parsed = parseEnergyCsv(csvText);
     if (parsed.errors.length > 0) {
-      notify(`CSV hatası: Satır ${parsed.errors[0]!.rowNumber} - ${parsed.errors[0]!.message}`, "error");
+      notify(
+        `CSV hatası: Satır ${parsed.errors[0]!.rowNumber} - ${parsed.errors[0]!.message}`,
+        "error"
+      );
       return;
     }
     notify(`${parsed.validRows.length} CSV satırı doğrulandı ve içe aktarıldı.`, "success");
@@ -381,10 +384,15 @@ export default function EnergyPage() {
 
   return (
     <AppShell activePropertyId={activePropertyId} onPropertyChange={setActivePropertyId}>
-      <section className="module-header" style={{ background: "linear-gradient(135deg, #F97316, #2563EB)" }}>
+      <section
+        className="module-header"
+        style={{ background: "linear-gradient(135deg, #F97316, #2563EB)" }}
+      >
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
-            <span aria-hidden="true" style={{ fontSize: "1.4rem" }}>⚡</span>
+            <span aria-hidden="true" style={{ fontSize: "1.4rem" }}>
+              ⚡
+            </span>
             <h1 style={{ margin: 0, fontSize: "1.35rem" }}>{t.energy.title}</h1>
             <StatusBadge tone="info" label={activeProperty?.code ?? ""} />
             <StatusBadge
@@ -460,12 +468,27 @@ export default function EnergyPage() {
             aria-label="Bugün ilgilenmen gerekenler"
             style={{ marginTop: "1rem", borderLeft: "4px solid var(--color-energy)" }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: "0.75rem"
+              }}
+            >
               <div>
                 <strong>Bugün ilgilenmen gerekenler</strong>
-                <div style={{ fontSize: "0.88rem", color: "var(--text-secondary)", marginTop: "0.2rem" }}>
+                <div
+                  style={{
+                    fontSize: "0.88rem",
+                    color: "var(--text-secondary)",
+                    marginTop: "0.2rem"
+                  }}
+                >
                   {openAnomalyCount} açık anomali doğrulama görevi,{" "}
-                  {scopedClosures.filter((c) => c.status === "PROPOSED" && c.canCloseSafely).length} onay bekleyen boş kat kapatma önerisi.
+                  {scopedClosures.filter((c) => c.status === "PROPOSED" && c.canCloseSafely).length}{" "}
+                  onay bekleyen boş kat kapatma önerisi.
                 </div>
               </div>
               <div style={{ display: "flex", gap: "0.5rem" }}>
@@ -489,7 +512,11 @@ export default function EnergyPage() {
             </div>
           </section>
 
-          <div role="tablist" aria-label={t.energy.title} style={{ display: "flex", gap: "0.5rem", marginTop: "1rem", flexWrap: "wrap" }}>
+          <div
+            role="tablist"
+            aria-label={t.energy.title}
+            style={{ display: "flex", gap: "0.5rem", marginTop: "1rem", flexWrap: "wrap" }}
+          >
             {(["overview", "meters", "anomalies", "savings"] as const).map((tabKey) => (
               <button
                 key={tabKey}
@@ -512,14 +539,32 @@ export default function EnergyPage() {
           ) : (
             <div style={{ marginTop: "1rem" }}>
               {activeTab === "overview" && (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1rem" }}>
-                  <HeatmapChart title="Kat / Bölge Enerji Tüketim Isı Haritası" cells={heatmapCells} />
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+                    gap: "1rem"
+                  }}
+                >
+                  <HeatmapChart
+                    title="Kat / Bölge Enerji Tüketim Isı Haritası"
+                    cells={heatmapCells}
+                  />
                   <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                    <LineChart title="Ana Su Sayacı Günlük Tüketim (m³)" data={chartPoints} unit=" m³" />
+                    <LineChart
+                      title="Ana Su Sayacı Günlük Tüketim (m³)"
+                      data={chartPoints}
+                      unit=" m³"
+                    />
                     {waterBaseline && (
                       <div className="ui-card">
-                        <h2 style={{ fontSize: "1rem", margin: "0 0 0.5rem" }}>Açıklanabilir Baz Çizgi Modeli (OLS)</h2>
-                        <p className="tabular-nums" style={{ margin: 0, fontSize: "0.88rem", color: "var(--text-secondary)" }}>
+                        <h2 style={{ fontSize: "1rem", margin: "0 0 0.5rem" }}>
+                          Açıklanabilir Baz Çizgi Modeli (OLS)
+                        </h2>
+                        <p
+                          className="tabular-nums"
+                          style={{ margin: 0, fontSize: "0.88rem", color: "var(--text-secondary)" }}
+                        >
                           Baz Yük: <strong>{waterBaseline.intercept}</strong> m³ | Oda Başı Eğim:{" "}
                           <strong>+{waterBaseline.slopeOccupancy}</strong> m³/oda | Hava Eğimi:{" "}
                           <strong>+{waterBaseline.slopeDegreeDays}</strong> m³/DD | R²:{" "}
@@ -533,19 +578,49 @@ export default function EnergyPage() {
               )}
 
               {activeTab === "meters" && (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1rem" }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+                    gap: "1rem"
+                  }}
+                >
                   <div className="ui-card">
-                    <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>Sayaç ve Alt Sayaç Ağacı</h2>
+                    <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>
+                      Sayaç ve Alt Sayaç Ağacı
+                    </h2>
                     {meterTree.map((node) => (
-                      <div key={node.meter.id} style={{ marginBottom: "0.75rem", padding: "0.6rem", border: "1px solid var(--border-subtle)", borderRadius: "8px" }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                          <strong>{node.meter.code} — {node.meter.name}</strong>
-                          <StatusBadge tone="info" label={`${node.meter.utilityType} (x${node.meter.multiplier})`} />
+                      <div
+                        key={node.meter.id}
+                        style={{
+                          marginBottom: "0.75rem",
+                          padding: "0.6rem",
+                          border: "1px solid var(--border-subtle)",
+                          borderRadius: "8px"
+                        }}
+                      >
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center"
+                          }}
+                        >
+                          <strong>
+                            {node.meter.code} — {node.meter.name}
+                          </strong>
+                          <StatusBadge
+                            tone="info"
+                            label={`${node.meter.utilityType} (x${node.meter.multiplier})`}
+                          />
                         </div>
                         {node.children.length > 0 && (
                           <ul style={{ margin: "0.45rem 0 0", paddingLeft: "1.2rem" }}>
                             {node.children.map((child) => (
-                              <li key={child.meter.id} style={{ fontSize: "0.88rem", marginBottom: "0.2rem" }}>
+                              <li
+                                key={child.meter.id}
+                                style={{ fontSize: "0.88rem", marginBottom: "0.2rem" }}
+                              >
                                 {child.meter.code} — {child.meter.name} ({child.meter.zoneName})
                               </li>
                             ))}
@@ -557,7 +632,9 @@ export default function EnergyPage() {
 
                   <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                     <div className="ui-card">
-                      <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>Elle Sayaç Okuması Ekle</h2>
+                      <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>
+                        Elle Sayaç Okuması Ekle
+                      </h2>
                       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                         <select
                           aria-label="Sayaç seçin"
@@ -592,7 +669,9 @@ export default function EnergyPage() {
                     </div>
 
                     <div className="ui-card">
-                      <h2 style={{ fontSize: "1rem", margin: "0 0 0.5rem" }}>CSV Toplu Veri Girişi</h2>
+                      <h2 style={{ fontSize: "1rem", margin: "0 0 0.5rem" }}>
+                        CSV Toplu Veri Girişi
+                      </h2>
                       <textarea
                         aria-label="CSV sayaç okumaları"
                         className="ui-input"
@@ -616,7 +695,9 @@ export default function EnergyPage() {
 
               {activeTab === "anomalies" && (
                 <div className="ui-card" style={{ overflowX: "auto" }}>
-                  <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>Anomali Alarmları ve Doğrulama Görevleri</h2>
+                  <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>
+                    Anomali Alarmları ve Doğrulama Görevleri
+                  </h2>
                   <table className="ui-table">
                     <thead>
                       <tr>
@@ -631,12 +712,16 @@ export default function EnergyPage() {
                     <tbody>
                       {scopedAnomalies.map((task) => (
                         <tr key={task.id}>
-                          <td className="tabular-nums">{formatBusinessDate(task.businessDate, locale)}</td>
+                          <td className="tabular-nums">
+                            {formatBusinessDate(task.businessDate, locale)}
+                          </td>
                           <td>{task.utilityType}</td>
                           <td className="tabular-nums">
                             {task.actualUnits} / {task.expectedUnits} ({task.upperBoundUnits})
                           </td>
-                          <td className="tabular-nums">{formatMoneyMinor(task.estimatedLossMinor, task.currency, locale)}</td>
+                          <td className="tabular-nums">
+                            {formatMoneyMinor(task.estimatedLossMinor, task.currency, locale)}
+                          </td>
                           <td>
                             <StatusBadge
                               tone={
@@ -675,7 +760,9 @@ export default function EnergyPage() {
               {activeTab === "savings" && (
                 <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                   <div className="ui-card" style={{ overflowX: "auto" }}>
-                    <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>Gece Tarifesine Yük Kaydırma Planları</h2>
+                    <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>
+                      Gece Tarifesine Yük Kaydırma Planları
+                    </h2>
                     <table className="ui-table">
                       <thead>
                         <tr>
@@ -690,10 +777,20 @@ export default function EnergyPage() {
                         {scopedLoadShifts.map((plan) => (
                           <tr key={plan.id}>
                             <td>{plan.equipmentName}</td>
-                            <td>{plan.fromPeriod} → {plan.toPeriod}</td>
+                            <td>
+                              {plan.fromPeriod} → {plan.toPeriod}
+                            </td>
                             <td className="tabular-nums">{plan.shiftableUnitsPerDay} kWh/gün</td>
-                            <td className="tabular-nums">{formatMoneyMinor(plan.estimatedMonthlySavingsMinor, plan.currency, locale)}</td>
-                            <td><StatusBadge tone="info" label={plan.status} /></td>
+                            <td className="tabular-nums">
+                              {formatMoneyMinor(
+                                plan.estimatedMonthlySavingsMinor,
+                                plan.currency,
+                                locale
+                              )}
+                            </td>
+                            <td>
+                              <StatusBadge tone="info" label={plan.status} />
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -701,7 +798,9 @@ export default function EnergyPage() {
                   </div>
 
                   <div className="ui-card" style={{ overflowX: "auto" }}>
-                    <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>Düşük Dolulukta Boş Kat Kapatma Önerileri</h2>
+                    <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>
+                      Düşük Dolulukta Boş Kat Kapatma Önerileri
+                    </h2>
                     <table className="ui-table">
                       <thead>
                         <tr>
@@ -717,14 +816,29 @@ export default function EnergyPage() {
                         {scopedClosures.map((rec) => (
                           <tr key={rec.id}>
                             <td className="tabular-nums">{rec.floorNumber}. Kat</td>
-                            <td className="tabular-nums">{rec.businessDateStart} — {rec.businessDateEnd}</td>
                             <td className="tabular-nums">
-                              {rec.existingReservationsOnFloor} {rec.canCloseSafely ? "(Güvenli)" : "(Kapatılamaz)"}
+                              {rec.businessDateStart} — {rec.businessDateEnd}
                             </td>
-                            <td className="tabular-nums">{formatMoneyMinor(rec.estimatedTotalSavingsMinor, rec.currency, locale)}</td>
+                            <td className="tabular-nums">
+                              {rec.existingReservationsOnFloor}{" "}
+                              {rec.canCloseSafely ? "(Güvenli)" : "(Kapatılamaz)"}
+                            </td>
+                            <td className="tabular-nums">
+                              {formatMoneyMinor(
+                                rec.estimatedTotalSavingsMinor,
+                                rec.currency,
+                                locale
+                              )}
+                            </td>
                             <td>
                               <StatusBadge
-                                tone={rec.status === "APPROVED" ? "success" : rec.status === "REJECTED" ? "danger" : "warning"}
+                                tone={
+                                  rec.status === "APPROVED"
+                                    ? "success"
+                                    : rec.status === "REJECTED"
+                                      ? "danger"
+                                      : "warning"
+                                }
                                 label={rec.status}
                               />
                             </td>
@@ -758,7 +872,9 @@ export default function EnergyPage() {
                   </div>
 
                   <div className="ui-card" style={{ overflowX: "auto" }}>
-                    <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>Doğrulanan Tasarruf Defteri (TL)</h2>
+                    <h2 style={{ fontSize: "1rem", margin: "0 0 0.75rem" }}>
+                      Doğrulanan Tasarruf Defteri (TL)
+                    </h2>
                     <table className="ui-table">
                       <thead>
                         <tr>
@@ -771,10 +887,18 @@ export default function EnergyPage() {
                       <tbody>
                         {scopedSavings.map((sav) => (
                           <tr key={sav.id}>
-                            <td className="tabular-nums">{formatBusinessDate(sav.verifiedDate, locale)}</td>
-                            <td><StatusBadge tone="success" label={sav.sourceType} /></td>
+                            <td className="tabular-nums">
+                              {formatBusinessDate(sav.verifiedDate, locale)}
+                            </td>
+                            <td>
+                              <StatusBadge tone="success" label={sav.sourceType} />
+                            </td>
                             <td>{sav.description}</td>
-                            <td className="tabular-nums"><strong>{formatMoneyMinor(sav.savedAmountMinor, sav.currency, locale)}</strong></td>
+                            <td className="tabular-nums">
+                              <strong>
+                                {formatMoneyMinor(sav.savedAmountMinor, sav.currency, locale)}
+                              </strong>
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -795,9 +919,16 @@ export default function EnergyPage() {
         {selectedTask && (
           <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
             <div style={{ fontSize: "0.9rem" }}>
-              <div><strong>Tarih:</strong> {selectedTask.businessDate}</div>
-              <div><strong>Gerçek / Beklenen:</strong> {selectedTask.actualUnits} / {selectedTask.expectedUnits}</div>
-              <div><strong>Fazla Tüketim:</strong> +{selectedTask.excessUnits}</div>
+              <div>
+                <strong>Tarih:</strong> {selectedTask.businessDate}
+              </div>
+              <div>
+                <strong>Gerçek / Beklenen:</strong> {selectedTask.actualUnits} /{" "}
+                {selectedTask.expectedUnits}
+              </div>
+              <div>
+                <strong>Fazla Tüketim:</strong> +{selectedTask.excessUnits}
+              </div>
             </div>
             <label style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
               <span>Saha Kontrol Notu *</span>

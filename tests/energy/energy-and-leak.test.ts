@@ -220,7 +220,10 @@ describe("Faz 10 — Enerji ve Kayıp/Kaçak", () => {
   });
 
   it("sayaç ağacı, çarpan, sayaç sıfırlanması (rollover) ve eksik veri enterpolasyonu çalışır", async () => {
-    const service = new InMemoryEnergyService(new InMemoryAuditStore(), new InMemoryIdempotencyStore());
+    const service = new InMemoryEnergyService(
+      new InMemoryAuditStore(),
+      new InMemoryIdempotencyStore()
+    );
     const mgr = createManagerSubject();
 
     const mainElec = service.upsertMeter(mgr, {
@@ -299,7 +302,10 @@ describe("Faz 10 — Enerji ve Kayıp/Kaçak", () => {
   });
 
   it("CSV ayrıştırma, ana-alt sayaç farkı, gece tarifesi yük kaydırma ve boş kat kapatma kuralları çalışır", async () => {
-    const service = new InMemoryEnergyService(new InMemoryAuditStore(), new InMemoryIdempotencyStore());
+    const service = new InMemoryEnergyService(
+      new InMemoryAuditStore(),
+      new InMemoryIdempotencyStore()
+    );
     const mgr = createManagerSubject();
 
     const csv = parseEnergyCsv(
@@ -467,7 +473,10 @@ describe("Faz 10 — Enerji ve Kayıp/Kaçak", () => {
   });
 
   it("yetkisiz rol veya farklı tesis kapsamı enerji işlemlerini gerçekleştiremez", () => {
-    const service = new InMemoryEnergyService(new InMemoryAuditStore(), new InMemoryIdempotencyStore());
+    const service = new InMemoryEnergyService(
+      new InMemoryAuditStore(),
+      new InMemoryIdempotencyStore()
+    );
     const frontDesk = createFrontDeskSubject();
     const otherPropMgr = createManagerSubject(PROP_A2);
 

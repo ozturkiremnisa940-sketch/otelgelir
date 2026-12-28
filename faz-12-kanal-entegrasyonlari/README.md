@@ -17,6 +17,7 @@
 **Kabul:** Aynı mesaj 5 kez gelse tek rezervasyon; kesinti sonrası senkron kendini toparlıyor.
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

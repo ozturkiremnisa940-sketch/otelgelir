@@ -164,7 +164,12 @@ export default function RmsPage() {
           : r
       )
     );
-    notify(locale === "tr" ? "Fiyat önerisi onaylandı ve yayınlandı." : "Price recommendation approved & published.", "success");
+    notify(
+      locale === "tr"
+        ? "Fiyat önerisi onaylandı ve yayınlandı."
+        : "Price recommendation approved & published.",
+      "success"
+    );
   };
 
   const handleBulkApprove = () => {
@@ -177,7 +182,10 @@ export default function RmsPage() {
       )
     );
     setSelectedIds([]);
-    notify(locale === "tr" ? "Seçili öneriler toplu onaylandı." : "Selected recommendations approved.", "success");
+    notify(
+      locale === "tr" ? "Seçili öneriler toplu onaylandı." : "Selected recommendations approved.",
+      "success"
+    );
   };
 
   const handleRevert = (id: string) => {
@@ -194,7 +202,10 @@ export default function RmsPage() {
           : r
       )
     );
-    notify(locale === "tr" ? "Fiyat önerisi geri alındı." : "Price recommendation reverted.", "info");
+    notify(
+      locale === "tr" ? "Fiyat önerisi geri alındı." : "Price recommendation reverted.",
+      "info"
+    );
   };
 
   if (!isAuthorized) {
@@ -208,10 +219,20 @@ export default function RmsPage() {
   return (
     <AppShell activePropertyId={activePropertyId} onPropertyChange={setActivePropertyId}>
       <section style={{ display: "grid", gap: "1rem" }}>
-        <header style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+        <header
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "0.75rem",
+            alignItems: "center"
+          }}
+        >
           <div>
             <h1 style={{ margin: 0, fontSize: "1.4rem" }}>{t.rms.title}</h1>
-            <p style={{ margin: "0.25rem 0 0", color: "var(--text-secondary)", fontSize: "0.9rem" }}>
+            <p
+              style={{ margin: "0.25rem 0 0", color: "var(--text-secondary)", fontSize: "0.9rem" }}
+            >
               {t.rms.subtitle}
             </p>
           </div>
@@ -243,7 +264,11 @@ export default function RmsPage() {
           <KpiCard label={t.rms.kpis.forecastMape} value={`%${kpiSummary.mapePct}`} />
         </div>
 
-        <div role="tablist" aria-label={t.rms.title} style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+        <div
+          role="tablist"
+          aria-label={t.rms.title}
+          style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}
+        >
           {(["calendar", "recommendations", "simulator", "experiments"] as const).map((tab) => (
             <button
               key={tab}
@@ -268,19 +293,35 @@ export default function RmsPage() {
             {activeTab === "calendar" && (
               <div style={{ display: "grid", gap: "1rem" }}>
                 <HeatmapChart
-                  title={locale === "tr" ? "90 Günlük Doluluk Isı Takvimi (%)" : "90-Day Occupancy Heatmap (%)"}
+                  title={
+                    locale === "tr"
+                      ? "90 Günlük Doluluk Isı Takvimi (%)"
+                      : "90-Day Occupancy Heatmap (%)"
+                  }
                   cells={heatmapCells}
                 />
 
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1rem" }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                    gap: "1rem"
+                  }}
+                >
                   <LineChart
-                    title={locale === "tr" ? "24 Saatlik Net Pickup Eğrisi (Oda)" : "24h Net Pickup Curve (Rooms)"}
+                    title={
+                      locale === "tr"
+                        ? "24 Saatlik Net Pickup Eğrisi (Oda)"
+                        : "24h Net Pickup Curve (Rooms)"
+                    }
                     data={pickupCurvePoints}
                   />
 
                   <div className="ui-card" style={{ overflowX: "auto" }}>
                     <h2 style={{ margin: "0 0 0.75rem", fontSize: "1rem" }}>
-                      {locale === "tr" ? "Rakip Fiyat Karşılaştırması" : "Competitor Rate Comparison"}
+                      {locale === "tr"
+                        ? "Rakip Fiyat Karşılaştırması"
+                        : "Competitor Rate Comparison"}
                     </h2>
                     {competitorRates.length === 0 ? (
                       <EmptyState title={t.rms.empty} />
@@ -299,7 +340,9 @@ export default function RmsPage() {
                             <tr key={c.id}>
                               <td>{c.competitorName}</td>
                               <td>{formatBusinessDate(c.businessDate, locale)}</td>
-                              <td className="tabular-nums">{formatMoneyMinor(c.rateMinor, c.currency, locale)}</td>
+                              <td className="tabular-nums">
+                                {formatMoneyMinor(c.rateMinor, c.currency, locale)}
+                              </td>
                               <td>
                                 <StatusBadge
                                   tone={c.source === "PERMITTED_FEED" ? "info" : "neutral"}
@@ -317,8 +360,19 @@ export default function RmsPage() {
             )}
 
             {activeTab === "recommendations" && (
-              <div className="ui-card" style={{ display: "grid", gap: "0.75rem", overflowX: "auto" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}>
+              <div
+                className="ui-card"
+                style={{ display: "grid", gap: "0.75rem", overflowX: "auto" }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "0.5rem",
+                    alignItems: "center"
+                  }}
+                >
                   <h2 style={{ margin: 0, fontSize: "1rem" }}>{t.rms.tabs.recommendations}</h2>
                   <button
                     type="button"
@@ -350,7 +404,8 @@ export default function RmsPage() {
                     </thead>
                     <tbody>
                       {propRecommendations.map((rec) => {
-                        const canApprove = rec.status === "PROPOSED" || rec.status === "RECALCULATED";
+                        const canApprove =
+                          rec.status === "PROPOSED" || rec.status === "RECALCULATED";
                         const canRevert = rec.status === "PUBLISHED" || rec.status === "APPROVED";
                         return (
                           <tr key={rec.id}>
@@ -362,14 +417,18 @@ export default function RmsPage() {
                                 disabled={!canApprove}
                                 onChange={(e) =>
                                   setSelectedIds((prev) =>
-                                    e.target.checked ? [...prev, rec.id] : prev.filter((id) => id !== rec.id)
+                                    e.target.checked
+                                      ? [...prev, rec.id]
+                                      : prev.filter((id) => id !== rec.id)
                                   )
                                 }
                               />
                             </td>
                             <td>
                               <div>{formatBusinessDate(rec.businessDate, locale)}</div>
-                              <small style={{ color: "var(--text-secondary)" }}>{rec.roomTypeCode}</small>
+                              <small style={{ color: "var(--text-secondary)" }}>
+                                {rec.roomTypeCode}
+                              </small>
                             </td>
                             <td className="tabular-nums">
                               {formatMoneyMinor(rec.currentRateMinor, rec.currency, locale)}
@@ -441,7 +500,13 @@ export default function RmsPage() {
             {activeTab === "simulator" && (
               <div className="ui-card" style={{ display: "grid", gap: "1rem" }}>
                 <h2 style={{ margin: 0, fontSize: "1rem" }}>{t.rms.tabs.simulator}</h2>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                    gap: "0.75rem"
+                  }}
+                >
                   <label>
                     <span>{locale === "tr" ? "Varışa Kalan Gün" : "Days to Arrival"}</span>
                     <input
@@ -490,10 +555,19 @@ export default function RmsPage() {
                     checked={simBlackout}
                     onChange={(e) => setSimBlackout(e.target.checked)}
                   />
-                  <span>{locale === "tr" ? "Manuel Kilit / Blackout" : "Manual Lock / Blackout"}</span>
+                  <span>
+                    {locale === "tr" ? "Manuel Kilit / Blackout" : "Manual Lock / Blackout"}
+                  </span>
                 </label>
 
-                <div className="ui-card" style={{ backgroundColor: "var(--bg-surface-muted)", display: "grid", gap: "0.5rem" }}>
+                <div
+                  className="ui-card"
+                  style={{
+                    backgroundColor: "var(--bg-surface-muted)",
+                    display: "grid",
+                    gap: "0.5rem"
+                  }}
+                >
                   <div>
                     <strong>{locale === "tr" ? "Önerilen Fiyat: " : "Recommended Rate: "}</strong>
                     <span className="tabular-nums">
@@ -505,7 +579,11 @@ export default function RmsPage() {
                     <span>{simResult.explanation.triggeredRuleName ?? "-"}</span>
                   </div>
                   <div>
-                    <strong>{locale === "tr" ? "Brüt Taban Fiyat (Maliyet+Komisyon+Vergi): " : "Gross Floor Price: "}</strong>
+                    <strong>
+                      {locale === "tr"
+                        ? "Brüt Taban Fiyat (Maliyet+Komisyon+Vergi): "
+                        : "Gross Floor Price: "}
+                    </strong>
                     <span className="tabular-nums">
                       {formatMoneyMinor(simResult.netFloor.grossFloorMinor, "TRY", locale)}
                     </span>
@@ -521,9 +599,17 @@ export default function RmsPage() {
               <div style={{ display: "grid", gap: "1rem" }}>
                 <div className="ui-card" style={{ overflowX: "auto" }}>
                   <h2 style={{ margin: "0 0 0.75rem", fontSize: "1rem" }}>
-                    {locale === "tr" ? "A/B & Kontrollü Dönem Deneyleri" : "A/B & Controlled Period Experiments"}
+                    {locale === "tr"
+                      ? "A/B & Kontrollü Dönem Deneyleri"
+                      : "A/B & Controlled Period Experiments"}
                   </h2>
-                  <p style={{ margin: "0 0 0.75rem", color: "var(--text-secondary)", fontSize: "0.85rem" }}>
+                  <p
+                    style={{
+                      margin: "0 0 0.75rem",
+                      color: "var(--text-secondary)",
+                      fontSize: "0.85rem"
+                    }}
+                  >
                     {automationCheck.reason}
                   </p>
                   <table className="ui-table">
@@ -542,11 +628,20 @@ export default function RmsPage() {
                         .map((exp) => (
                           <tr key={exp.id}>
                             <td>{exp.name}</td>
-                            <td className="tabular-nums">{formatMoneyMinor(exp.controlRevparMinor, exp.currency, locale)}</td>
-                            <td className="tabular-nums">{formatMoneyMinor(exp.treatmentRevparMinor, exp.currency, locale)}</td>
-                            <td className="tabular-nums">+{(exp.measuredUpliftBps / 100).toFixed(1)}%</td>
+                            <td className="tabular-nums">
+                              {formatMoneyMinor(exp.controlRevparMinor, exp.currency, locale)}
+                            </td>
+                            <td className="tabular-nums">
+                              {formatMoneyMinor(exp.treatmentRevparMinor, exp.currency, locale)}
+                            </td>
+                            <td className="tabular-nums">
+                              +{(exp.measuredUpliftBps / 100).toFixed(1)}%
+                            </td>
                             <td>
-                              <StatusBadge tone={(exp.status as string) === "COMPLETED" ? "success" : "info"} label={exp.status} />
+                              <StatusBadge
+                                tone={(exp.status as string) === "COMPLETED" ? "success" : "info"}
+                                label={exp.status}
+                              />
                             </td>
                           </tr>
                         ))}
@@ -566,7 +661,8 @@ export default function RmsPage() {
           {inspectedRec && (
             <div style={{ display: "grid", gap: "0.75rem" }}>
               <div>
-                <strong>{formatBusinessDate(inspectedRec.businessDate, locale)}</strong> — {inspectedRec.roomTypeCode}
+                <strong>{formatBusinessDate(inspectedRec.businessDate, locale)}</strong> —{" "}
+                {inspectedRec.roomTypeCode}
               </div>
               <div>
                 <small style={{ color: "var(--text-secondary)" }}>
@@ -595,13 +691,24 @@ export default function RmsPage() {
                   {locale === "tr" ? "Min / Max / Taban" : "Min / Max / Floor"}
                 </small>
                 <div>
-                  {formatMoneyMinor(inspectedRec.explanation.effectiveMinRateMinor, inspectedRec.currency, locale)} –{" "}
-                  {formatMoneyMinor(inspectedRec.explanation.effectiveMaxRateMinor, inspectedRec.currency, locale)}
+                  {formatMoneyMinor(
+                    inspectedRec.explanation.effectiveMinRateMinor,
+                    inspectedRec.currency,
+                    locale
+                  )}{" "}
+                  –{" "}
+                  {formatMoneyMinor(
+                    inspectedRec.explanation.effectiveMaxRateMinor,
+                    inspectedRec.currency,
+                    locale
+                  )}
                 </div>
               </div>
               <div className="tabular-nums">
                 <small style={{ color: "var(--text-secondary)" }}>
-                  {locale === "tr" ? "Tahmini Günlük Gelir Etkisi" : "Estimated Daily Revenue Impact"}
+                  {locale === "tr"
+                    ? "Tahmini Günlük Gelir Etkisi"
+                    : "Estimated Daily Revenue Impact"}
                 </small>
                 <div style={{ fontWeight: 700 }}>
                   {formatMoneyMinor(

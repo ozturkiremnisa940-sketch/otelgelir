@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PHASE2_SEED, PHASE4_DEMO_DATA, PHASE5_DEMO_DATA } from "@/data/seed";
-import { computeDailyInventory, hasRoomAssignmentOverlap, matchesRoomFilter } from "@/domain/pms/inventory";
+import {
+  computeDailyInventory,
+  hasRoomAssignmentOverlap,
+  matchesRoomFilter
+} from "@/domain/pms/inventory";
 import type { AuthSubject } from "@/domain/rbac/can";
 import { ROLE_TEMPLATES } from "@/domain/rbac/permissions";
 import { InMemoryAuditStore } from "@/service/audit/audit-log";
@@ -92,7 +96,10 @@ describe("Faz 5 Envanter, Çakışma Kısıtı ve 100 Eşzamanlı İstek Kabul T
 
   it("aynı fiziksel odaya çakışan tarihlerde atama engellenir ve DB EXCLUDE kısıtı migrasyonda tanımlıdır", async () => {
     const sql = readFileSync(
-      path.resolve(process.cwd(), "service/db/migrations/0003_phase5_pms_inventory_reservations.sql"),
+      path.resolve(
+        process.cwd(),
+        "service/db/migrations/0003_phase5_pms_inventory_reservations.sql"
+      ),
       "utf8"
     );
     expect(sql).toContain("ex_reservations_no_room_overlap");

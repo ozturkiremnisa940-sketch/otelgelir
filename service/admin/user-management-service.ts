@@ -82,7 +82,11 @@ export class InMemoryUserManagementService {
       resourceId: created.userId,
       ipAddress: meta.ipAddress,
       userAgent: meta.userAgent,
-      afterState: { email: created.email, roleCode: created.roleCode, propertyId: created.propertyId },
+      afterState: {
+        email: created.email,
+        roleCode: created.roleCode,
+        propertyId: created.propertyId
+      },
       createdAt: now
     });
 
@@ -139,7 +143,12 @@ export class InMemoryUserManagementService {
     subject: AuthSubject,
     tenantId: UUID,
     targetUserId: UUID,
-    assignment: { propertyId: UUID; propertyName: string; roleCode: string; departmentCode: string | null },
+    assignment: {
+      propertyId: UUID;
+      propertyName: string;
+      roleCode: string;
+      departmentCode: string | null;
+    },
     meta: { ipAddress: string; userAgent: string },
     now = new Date()
   ): UserMembershipSummary {

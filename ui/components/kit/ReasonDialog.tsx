@@ -78,7 +78,13 @@ export function ReasonDialog({
           {title}
         </h2>
         {description && (
-          <p style={{ margin: "0 0 0.875rem 0", fontSize: "0.875rem", color: "var(--text-secondary)" }}>
+          <p
+            style={{
+              margin: "0 0 0.875rem 0",
+              fontSize: "0.875rem",
+              color: "var(--text-secondary)"
+            }}
+          >
             {description}
           </p>
         )}
@@ -96,7 +102,14 @@ export function ReasonDialog({
         </label>
 
         {error && (
-          <p role="alert" style={{ margin: "0 0 0.75rem 0", color: "var(--status-danger-text)", fontSize: "0.85rem" }}>
+          <p
+            role="alert"
+            style={{
+              margin: "0 0 0.75rem 0",
+              color: "var(--status-danger-text)",
+              fontSize: "0.85rem"
+            }}
+          >
             {error}
           </p>
         )}

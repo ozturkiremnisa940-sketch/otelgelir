@@ -18,6 +18,7 @@
 **Kabul:** Rezervasyondan çıkışa uçtan uca test geçiyor; gece denetimi iki kez çalışsa da çift kayıt yok.
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

@@ -5,7 +5,15 @@ import type { UserMembershipSummary } from "@/domain/admin/types";
 import { ROLE_TEMPLATES } from "@/domain/rbac/permissions";
 import { PHASE2_SEED } from "@/data/seed";
 import { getMessages, type Locale } from "@/ui/i18n/messages";
-import { DataTable, FilterBar, ReasonDialog, SidePanel, StatusBadge, useToast, type TableColumn } from "@/ui/components/kit";
+import {
+  DataTable,
+  FilterBar,
+  ReasonDialog,
+  SidePanel,
+  StatusBadge,
+  useToast,
+  type TableColumn
+} from "@/ui/components/kit";
 
 interface UserManagementTabProps {
   readonly users: readonly UserMembershipSummary[];
@@ -19,7 +27,12 @@ interface UserManagementTabProps {
     departmentCode: string | null;
   }) => void;
   readonly onDeactivate: (userId: string, reason: string) => void;
-  readonly onAssignRole: (userId: string, propertyId: string, roleCode: string, departmentCode: string | null) => void;
+  readonly onAssignRole: (
+    userId: string,
+    propertyId: string,
+    roleCode: string,
+    departmentCode: string | null
+  ) => void;
 }
 
 export function UserManagementTab({
@@ -54,7 +67,8 @@ export function UserManagementTab({
     if (statusFilter === "INACTIVE" && u.isActive) return false;
     if (search.trim()) {
       const q = search.toLowerCase();
-      if (!`${u.fullName} ${u.email} ${u.roleCode} ${u.propertyName}`.toLowerCase().includes(q)) return false;
+      if (!`${u.fullName} ${u.email} ${u.roleCode} ${u.propertyName}`.toLowerCase().includes(q))
+        return false;
     }
     return true;
   });
@@ -105,12 +119,22 @@ export function UserManagementTab({
     {
       key: "mfa",
       header: "MFA",
-      render: (r) => <StatusBadge tone={r.mfaEnabled ? "success" : "warning"} label={r.mfaEnabled ? "TOTP Aktif" : "Kurulmadı"} />
+      render: (r) => (
+        <StatusBadge
+          tone={r.mfaEnabled ? "success" : "warning"}
+          label={r.mfaEnabled ? "TOTP Aktif" : "Kurulmadı"}
+        />
+      )
     },
     {
       key: "status",
       header: "Durum",
-      render: (r) => <StatusBadge tone={r.isActive ? "success" : "neutral"} label={r.isActive ? "Aktif" : "Pasif"} />
+      render: (r) => (
+        <StatusBadge
+          tone={r.isActive ? "success" : "neutral"}
+          label={r.isActive ? "Aktif" : "Pasif"}
+        />
+      )
     },
     {
       key: "actions",
@@ -149,7 +173,16 @@ export function UserManagementTab({
 
   return (
     <section aria-label={t.tabs.users}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem", flexWrap: "wrap", gap: "0.75rem" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "0.75rem",
+          flexWrap: "wrap",
+          gap: "0.75rem"
+        }}
+      >
         <FilterBar
           search={search}
           onSearchChange={setSearch}
@@ -183,15 +216,30 @@ export function UserManagementTab({
         <form onSubmit={handleInviteSubmit} style={{ display: "grid", gap: "0.875rem" }}>
           <label style={{ display: "grid", gap: "0.25rem" }}>
             <span>Ad Soyad</span>
-            <input className="ui-input" required value={fullName} onChange={(e) => setFullName(e.target.value)} />
+            <input
+              className="ui-input"
+              required
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+            />
           </label>
           <label style={{ display: "grid", gap: "0.25rem" }}>
             <span>E-posta</span>
-            <input className="ui-input" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input
+              className="ui-input"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </label>
           <label style={{ display: "grid", gap: "0.25rem" }}>
             <span>Tesis</span>
-            <select className="ui-select" value={propertyId} onChange={(e) => setPropertyId(e.target.value)}>
+            <select
+              className="ui-select"
+              value={propertyId}
+              onChange={(e) => setPropertyId(e.target.value)}
+            >
               {PHASE2_SEED.properties.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name}
@@ -201,7 +249,11 @@ export function UserManagementTab({
           </label>
           <label style={{ display: "grid", gap: "0.25rem" }}>
             <span>Rol Şablonu</span>
-            <select className="ui-select" value={roleCode} onChange={(e) => setRoleCode(e.target.value)}>
+            <select
+              className="ui-select"
+              value={roleCode}
+              onChange={(e) => setRoleCode(e.target.value)}
+            >
               {Object.values(ROLE_TEMPLATES).map((role) => (
                 <option key={role.code} value={role.code}>
                   {role.nameTr} ({role.code})
@@ -211,7 +263,12 @@ export function UserManagementTab({
           </label>
           <label style={{ display: "grid", gap: "0.25rem" }}>
             <span>Departman Kodu (Opsiyonel)</span>
-            <input className="ui-input" value={departmentCode} onChange={(e) => setDepartmentCode(e.target.value)} placeholder="FO, HK, FB, FIN" />
+            <input
+              className="ui-input"
+              value={departmentCode}
+              onChange={(e) => setDepartmentCode(e.target.value)}
+              placeholder="FO, HK, FB, FIN"
+            />
           </label>
           <button type="submit" className="ui-btn ui-btn-primary">
             Daveti Gönder
@@ -238,7 +295,11 @@ export function UserManagementTab({
           >
             <label style={{ display: "grid", gap: "0.25rem" }}>
               <span>Tesis</span>
-              <select className="ui-select" value={editPropertyId} onChange={(e) => setEditPropertyId(e.target.value)}>
+              <select
+                className="ui-select"
+                value={editPropertyId}
+                onChange={(e) => setEditPropertyId(e.target.value)}
+              >
                 {PHASE2_SEED.properties.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.name}
@@ -248,7 +309,11 @@ export function UserManagementTab({
             </label>
             <label style={{ display: "grid", gap: "0.25rem" }}>
               <span>Rol</span>
-              <select className="ui-select" value={editRoleCode} onChange={(e) => setEditRoleCode(e.target.value)}>
+              <select
+                className="ui-select"
+                value={editRoleCode}
+                onChange={(e) => setEditRoleCode(e.target.value)}
+              >
                 {Object.values(ROLE_TEMPLATES).map((role) => (
                   <option key={role.code} value={role.code}>
                     {role.nameTr}
@@ -258,7 +323,11 @@ export function UserManagementTab({
             </label>
             <label style={{ display: "grid", gap: "0.25rem" }}>
               <span>Departman Kodu</span>
-              <input className="ui-input" value={editDeptCode} onChange={(e) => setEditDeptCode(e.target.value)} />
+              <input
+                className="ui-input"
+                value={editDeptCode}
+                onChange={(e) => setEditDeptCode(e.target.value)}
+              />
             </label>
             <button type="submit" className="ui-btn ui-btn-primary">
               Atamayı Kaydet

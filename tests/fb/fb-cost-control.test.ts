@@ -484,8 +484,20 @@ describe("Faz 8: F&B Maliyet Kontrol", () => {
 
     // Menü mühendisliği matrisi
     const matrix = computeMenuEngineeringMatrix([
-      { posMenuItemId: "1", name: "Star Item", unitsSold: 100, sellingPriceMinor: 50_000, unitCostMinor: 10_000 },
-      { posMenuItemId: "2", name: "Dog Item", unitsSold: 10, sellingPriceMinor: 20_000, unitCostMinor: 15_000 }
+      {
+        posMenuItemId: "1",
+        name: "Star Item",
+        unitsSold: 100,
+        sellingPriceMinor: 50_000,
+        unitCostMinor: 10_000
+      },
+      {
+        posMenuItemId: "2",
+        name: "Dog Item",
+        unitsSold: 10,
+        sellingPriceMinor: 20_000,
+        unitCostMinor: 15_000
+      }
     ]);
     expect(matrix.find((m) => m.posMenuItemId === "1")?.category).toBe("STAR");
     expect(matrix.find((m) => m.posMenuItemId === "2")?.category).toBe("DOG");

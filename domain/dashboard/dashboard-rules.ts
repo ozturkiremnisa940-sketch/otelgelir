@@ -90,12 +90,42 @@ export function buildPeriodComparisonSummary(params: {
   }> = [
     { code: "OCC", a: actual.occBps, b: budget.occBps, p: priorYear.occBps, isBps: true },
     { code: "ADR", a: actual.adrMinor, b: budget.adrMinor, p: priorYear.adrMinor, isBps: false },
-    { code: "REVPAR", a: actual.revParMinor, b: budget.revParMinor, p: priorYear.revParMinor, isBps: false },
-    { code: "TREVPAR", a: actual.tRevParMinor, b: budget.tRevParMinor, p: priorYear.tRevParMinor, isBps: false },
-    { code: "TOTAL_REVENUE", a: actual.totalRevenueMinor, b: budget.totalRevenueMinor, p: priorYear.totalRevenueMinor, isBps: false },
+    {
+      code: "REVPAR",
+      a: actual.revParMinor,
+      b: budget.revParMinor,
+      p: priorYear.revParMinor,
+      isBps: false
+    },
+    {
+      code: "TREVPAR",
+      a: actual.tRevParMinor,
+      b: budget.tRevParMinor,
+      p: priorYear.tRevParMinor,
+      isBps: false
+    },
+    {
+      code: "TOTAL_REVENUE",
+      a: actual.totalRevenueMinor,
+      b: budget.totalRevenueMinor,
+      p: priorYear.totalRevenueMinor,
+      isBps: false
+    },
     { code: "GOP", a: actual.gopMinor, b: budget.gopMinor, p: priorYear.gopMinor, isBps: false },
-    { code: "GOPPAR", a: actual.gopParMinor, b: budget.gopParMinor, p: priorYear.gopParMinor, isBps: false },
-    { code: "NET_PROFIT", a: actual.netProfitMinor, b: budget.netProfitMinor, p: priorYear.netProfitMinor, isBps: false }
+    {
+      code: "GOPPAR",
+      a: actual.gopParMinor,
+      b: budget.gopParMinor,
+      p: priorYear.gopParMinor,
+      isBps: false
+    },
+    {
+      code: "NET_PROFIT",
+      a: actual.netProfitMinor,
+      b: budget.netProfitMinor,
+      p: priorYear.netProfitMinor,
+      isBps: false
+    }
   ];
 
   const metrics: KpiComparisonMetric[] = defs.map((d) => ({
@@ -188,7 +218,8 @@ export function computeNetProfitBridge(params: {
       deltaMinor: totalRevenueMinor,
       runningTotalMinor: totalRevenueMinor,
       isSubtotal: false,
-      includedDescriptionTr: "Oda konaklama, F&B restoran/bar ve spa/diğer işletme gelirleri toplamı",
+      includedDescriptionTr:
+        "Oda konaklama, F&B restoran/bar ve spa/diğer işletme gelirleri toplamı",
       includedDescriptionEn: "Rooms, F&B dining/bar, and spa/other operating revenues",
       accountCodes: collectCodes(revSections),
       sourceJournalEntryIds: collectEntries(revSections),
@@ -201,7 +232,8 @@ export function computeNetProfitBridge(params: {
       deltaMinor: -departmentalExpenseMinor,
       runningTotalMinor: totalRevenueMinor - departmentalExpenseMinor,
       isSubtotal: false,
-      includedDescriptionTr: "Oda temizlik/çamaşır/malzeme, F&B hammadde maliyeti ve departman personel giderleri",
+      includedDescriptionTr:
+        "Oda temizlik/çamaşır/malzeme, F&B hammadde maliyeti ve departman personel giderleri",
       includedDescriptionEn: "Rooms housekeeping/supplies, F&B COGS, and departmental payroll",
       accountCodes: collectCodes(deptExpSections),
       sourceJournalEntryIds: collectEntries(deptExpSections),
@@ -214,8 +246,10 @@ export function computeNetProfitBridge(params: {
       deltaMinor: -undistributedExpenseMinor,
       runningTotalMinor: gopMinor,
       isSubtotal: false,
-      includedDescriptionTr: "Genel yönetim, satış/pazarlama, teknik bakım ve enerji/abonelik giderleri",
-      includedDescriptionEn: "Admin & general, sales/marketing, property maintenance, and utilities",
+      includedDescriptionTr:
+        "Genel yönetim, satış/pazarlama, teknik bakım ve enerji/abonelik giderleri",
+      includedDescriptionEn:
+        "Admin & general, sales/marketing, property maintenance, and utilities",
       accountCodes: collectCodes(undistSections),
       sourceJournalEntryIds: collectEntries(undistSections),
       currency
@@ -227,10 +261,16 @@ export function computeNetProfitBridge(params: {
       deltaMinor: gopMinor,
       runningTotalMinor: gopMinor,
       isSubtotal: true,
-      includedDescriptionTr: "USALI Departman Kârları toplamı eksi Dağıtılmamış Giderler (Finans raporuyla birebir)",
-      includedDescriptionEn: "Total Departmental Profit minus Undistributed Expenses (matches Finance USALI 1:1)",
+      includedDescriptionTr:
+        "USALI Departman Kârları toplamı eksi Dağıtılmamış Giderler (Finans raporuyla birebir)",
+      includedDescriptionEn:
+        "Total Departmental Profit minus Undistributed Expenses (matches Finance USALI 1:1)",
       accountCodes: collectCodes([...revSections, ...deptExpSections, ...undistSections]),
-      sourceJournalEntryIds: collectEntries([...revSections, ...deptExpSections, ...undistSections]),
+      sourceJournalEntryIds: collectEntries([
+        ...revSections,
+        ...deptExpSections,
+        ...undistSections
+      ]),
       currency
     },
     {
@@ -366,9 +406,7 @@ export function classifyDataFinality(params: {
   const lockedPeriodIds = new Set(
     params.periods.filter((p) => p.status === "LOCKED").map((p) => p.id)
   );
-  const openPeriodCodes = params.periods
-    .filter((p) => p.status === "OPEN")
-    .map((p) => p.code);
+  const openPeriodCodes = params.periods.filter((p) => p.status === "OPEN").map((p) => p.code);
 
   const finalizedEntries: JournalEntry[] = [];
   const estimatedEntries: JournalEntry[] = [];
@@ -405,9 +443,7 @@ export function classifyDataFinality(params: {
       ? finalizedUsali.gopMinor - totalNonOp
       : finalizedUsali.gopMinor;
   const estimatedNetProfitMinor =
-    estimatedEntries.length > 0
-      ? estimatedUsali.gopMinor - totalNonOp
-      : 0;
+    estimatedEntries.length > 0 ? estimatedUsali.gopMinor - totalNonOp : 0;
 
   return {
     status: isPeriodClosed ? "FINALIZED" : "ESTIMATED",
@@ -430,7 +466,11 @@ export function classifyDataFinality(params: {
   };
 }
 
-function resolveLeakSeverity(impactMinor: number, eventCount: number, thresholdCount: number): LeakSeverity {
+function resolveLeakSeverity(
+  impactMinor: number,
+  eventCount: number,
+  thresholdCount: number
+): LeakSeverity {
   if (impactMinor >= 1_500_000 || eventCount >= thresholdCount * 3) return "CRITICAL";
   if (impactMinor >= 500_000 || eventCount >= thresholdCount * 2) return "HIGH";
   if (impactMinor >= 100_000 || eventCount >= thresholdCount) return "MEDIUM";
@@ -492,14 +532,10 @@ export function resolveFxRateScaled(
   toCurrency: CurrencyCode
 ): number {
   if (fromCurrency === toCurrency) return 10_000;
-  const direct = rates.find(
-    (r) => r.fromCurrency === fromCurrency && r.toCurrency === toCurrency
-  );
+  const direct = rates.find((r) => r.fromCurrency === fromCurrency && r.toCurrency === toCurrency);
   if (direct) return direct.rateScaled10000;
 
-  const inverse = rates.find(
-    (r) => r.fromCurrency === toCurrency && r.toCurrency === fromCurrency
-  );
+  const inverse = rates.find((r) => r.fromCurrency === toCurrency && r.toCurrency === fromCurrency);
   if (inverse && inverse.rateScaled10000 > 0) {
     return Math.round(100_000_000 / inverse.rateScaled10000);
   }
@@ -515,11 +551,7 @@ export function buildMultiPropertyComparison(params: {
   readonly fxRates: readonly DashboardFxRate[];
 }): readonly MultiPropertyComparisonRow[] {
   return params.properties.map((p) => {
-    const rate = resolveFxRateScaled(
-      params.fxRates,
-      p.kpis.currency,
-      params.reportingCurrency
-    );
+    const rate = resolveFxRateScaled(params.fxRates, p.kpis.currency, params.reportingCurrency);
     const conv = (val: number) =>
       convertMoneyMinor(val, p.kpis.currency, params.reportingCurrency, rate);
 

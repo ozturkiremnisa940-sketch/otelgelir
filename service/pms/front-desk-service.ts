@@ -5,7 +5,10 @@ import {
   maskDocumentNumber
 } from "@/domain/pms/front-desk";
 import { hasRoomAssignmentOverlap } from "@/domain/pms/inventory";
-import { buildReservationChangeRecord, canTransitionReservationStatus } from "@/domain/pms/reservation";
+import {
+  buildReservationChangeRecord,
+  canTransitionReservationStatus
+} from "@/domain/pms/reservation";
 import type {
   CheckInIdentityInfo,
   FolioBalanceSummary,
@@ -174,179 +177,186 @@ export class InMemoryFrontDeskService {
       idempotencyKey,
       params,
       () =>
-        this.inventoryService.getMutex().runExclusive(
-          `${params.tenantId}:${params.propertyId}:room:${params.roomId}`,
-          async () => {
-            const current = this.reservationService.findReservationInternal(
-              params.tenantId,
-              params.propertyId,
-              params.reservationId
-            );
-            if (!current) {
-              throw new Error("Rezervasyon bulunamadı.");
-            }
-            assertExpectedVersion("Reservation", current, params.expectedVersion);
-
-            if (!canTransitionReservationStatus(current.status, "CHECKED_IN")) {
-              throw new Error(`Check-in için geçersiz durum: ${current.status}`);
-            }
-
-            const room = this.inventoryService.findRoomInternal(
-              params.tenantId,
-              params.propertyId,
-              params.roomId
-            );
-            if (!room) {
-              throw new Error("Atanacak fiziksel oda bulunamadı.");
-            }
-            assertRoomReadyForCheckIn(room);
-
-            const allReservations = this.reservationService.listReservationsInternal(
-              params.tenantId,
-              params.propertyId
-            );
-            if (
-              hasRoomAssignmentOverlap(
-                {
-                  reservationId: current.id,
-                  assignedRoomId: room.id,
-                  checkInDate: current.checkInDate,
-                  checkOutDate: current.checkOutDate
-                },
-                allReservations
-              )
-            ) {
-              throw new Error(`Oda ${room.roomNumber} seçili tarihlerde başka bir rezervasyona atanmış.`);
-            }
-
-            const guest = this.guestService.getGuest(
-              subject,
-              params.tenantId,
-              params.propertyId,
-              current.guestId
-            );
-            if (!guest) {
-              throw new Error("Misafir profili bulunamadı.");
-            }
-
-            const maskedId = maskDocumentNumber(params.identity.idNumberMasked);
-            const depositCollected = params.depositCollectedMinor ?? 0;
-            const totalDepositPaid = current.deposit.paidMinor + depositCollected;
-            if (depositCollected > 0) {
-              this.folioGateway.recordPayment({
-                tenantId: params.tenantId,
-                propertyId: params.propertyId,
-                reservationId: current.id,
-                amountMinor: depositCollected,
-                currency: current.currency,
-                description: "Check-in depozito tahsilatı",
-                idempotencyKey: `checkin-deposit:${current.id}:${idempotencyKey}`
-              });
-            }
-
-            let earlyFeeMinor = 0;
-            if (params.earlyCheckIn && (params.earlyCheckInFeeBps ?? 0) > 0) {
-              const firstNightBase = current.nightlyRates[0]?.baseRateMinor ?? 0;
-              earlyFeeMinor = computeEarlyOrLateFeeMinor(
-                firstNightBase,
-                params.earlyCheckInFeeBps ?? 0,
-                current.currency
+        this.inventoryService
+          .getMutex()
+          .runExclusive(
+            `${params.tenantId}:${params.propertyId}:room:${params.roomId}`,
+            async () => {
+              const current = this.reservationService.findReservationInternal(
+                params.tenantId,
+                params.propertyId,
+                params.reservationId
               );
-              if (earlyFeeMinor > 0) {
-                this.folioGateway.postCharge({
+              if (!current) {
+                throw new Error("Rezervasyon bulunamadı.");
+              }
+              assertExpectedVersion("Reservation", current, params.expectedVersion);
+
+              if (!canTransitionReservationStatus(current.status, "CHECKED_IN")) {
+                throw new Error(`Check-in için geçersiz durum: ${current.status}`);
+              }
+
+              const room = this.inventoryService.findRoomInternal(
+                params.tenantId,
+                params.propertyId,
+                params.roomId
+              );
+              if (!room) {
+                throw new Error("Atanacak fiziksel oda bulunamadı.");
+              }
+              assertRoomReadyForCheckIn(room);
+
+              const allReservations = this.reservationService.listReservationsInternal(
+                params.tenantId,
+                params.propertyId
+              );
+              if (
+                hasRoomAssignmentOverlap(
+                  {
+                    reservationId: current.id,
+                    assignedRoomId: room.id,
+                    checkInDate: current.checkInDate,
+                    checkOutDate: current.checkOutDate
+                  },
+                  allReservations
+                )
+              ) {
+                throw new Error(
+                  `Oda ${room.roomNumber} seçili tarihlerde başka bir rezervasyona atanmış.`
+                );
+              }
+
+              const guest = this.guestService.getGuest(
+                subject,
+                params.tenantId,
+                params.propertyId,
+                current.guestId
+              );
+              if (!guest) {
+                throw new Error("Misafir profili bulunamadı.");
+              }
+
+              const maskedId = maskDocumentNumber(params.identity.idNumberMasked);
+              const depositCollected = params.depositCollectedMinor ?? 0;
+              const totalDepositPaid = current.deposit.paidMinor + depositCollected;
+              if (depositCollected > 0) {
+                this.folioGateway.recordPayment({
                   tenantId: params.tenantId,
                   propertyId: params.propertyId,
                   reservationId: current.id,
-                  amountMinor: earlyFeeMinor,
+                  amountMinor: depositCollected,
                   currency: current.currency,
-                  description: "Erken giriş (Early Check-in) ücreti",
-                  idempotencyKey: `early-checkin:${current.id}`
+                  description: "Check-in depozito tahsilatı",
+                  idempotencyKey: `checkin-deposit:${current.id}:${idempotencyKey}`
                 });
               }
-            }
 
-            const now = new Date();
-            const updated: Reservation = {
-              ...current,
-              status: "CHECKED_IN",
-              assignedRoomId: room.id,
-              assignedRoomNumber: room.roomNumber,
-              deposit: {
-                ...current.deposit,
-                paidMinor: totalDepositPaid,
-                status:
-                  totalDepositPaid >= current.deposit.requiredMinor
-                    ? "PAID"
-                    : current.deposit.status,
-                paidAt: depositCollected > 0 ? now : current.deposit.paidAt
-              },
-              version: current.version + 1,
-              updatedAt: now
-            };
+              let earlyFeeMinor = 0;
+              if (params.earlyCheckIn && (params.earlyCheckInFeeBps ?? 0) > 0) {
+                const firstNightBase = current.nightlyRates[0]?.baseRateMinor ?? 0;
+                earlyFeeMinor = computeEarlyOrLateFeeMinor(
+                  firstNightBase,
+                  params.earlyCheckInFeeBps ?? 0,
+                  current.currency
+                );
+                if (earlyFeeMinor > 0) {
+                  this.folioGateway.postCharge({
+                    tenantId: params.tenantId,
+                    propertyId: params.propertyId,
+                    reservationId: current.id,
+                    amountMinor: earlyFeeMinor,
+                    currency: current.currency,
+                    description: "Erken giriş (Early Check-in) ücreti",
+                    idempotencyKey: `early-checkin:${current.id}`
+                  });
+                }
+              }
 
-            const change = buildReservationChangeRecord({
-              id: crypto.randomUUID(),
-              tenantId: params.tenantId,
-              propertyId: params.propertyId,
-              reservationId: current.id,
-              changeType: "STATUS_CHANGED",
-              businessDate: params.businessDate,
-              previousStatus: current.status,
-              newStatus: "CHECKED_IN",
-              previousNights: current.nights,
-              newNights: current.nights,
-              previousAmountMinor: current.totalAmountMinor,
-              newAmountMinor: current.totalAmountMinor,
-              actorUserId: subject.userId,
-              reason: params.earlyCheckIn ? "Erken check-in" : "Standart check-in",
-              changedAt: now
-            });
-            this.reservationService.applyReservationUpdateInternal(
-              params.tenantId,
-              params.propertyId,
-              updated,
-              change
-            );
+              const now = new Date();
+              const updated: Reservation = {
+                ...current,
+                status: "CHECKED_IN",
+                assignedRoomId: room.id,
+                assignedRoomNumber: room.roomNumber,
+                deposit: {
+                  ...current.deposit,
+                  paidMinor: totalDepositPaid,
+                  status:
+                    totalDepositPaid >= current.deposit.requiredMinor
+                      ? "PAID"
+                      : current.deposit.status,
+                  paidAt: depositCollected > 0 ? now : current.deposit.paidAt
+                },
+                version: current.version + 1,
+                updatedAt: now
+              };
 
-            const kbsSubmission = this.kbsService.submitInternal(
-              subject.userId,
-              {
+              const change = buildReservationChangeRecord({
+                id: crypto.randomUUID(),
                 tenantId: params.tenantId,
                 propertyId: params.propertyId,
-                propertyCode: params.propertyCode,
-                reservation: updated,
-                guest,
-                roomNumber: room.roomNumber,
-                submissionType: "CHECK_IN",
-                identity: { ...params.identity, idNumberMasked: maskedId }
-              },
-              meta
-            );
+                reservationId: current.id,
+                changeType: "STATUS_CHANGED",
+                businessDate: params.businessDate,
+                previousStatus: current.status,
+                newStatus: "CHECKED_IN",
+                previousNights: current.nights,
+                newNights: current.nights,
+                previousAmountMinor: current.totalAmountMinor,
+                newAmountMinor: current.totalAmountMinor,
+                actorUserId: subject.userId,
+                reason: params.earlyCheckIn ? "Erken check-in" : "Standart check-in",
+                changedAt: now
+              });
+              this.reservationService.applyReservationUpdateInternal(
+                params.tenantId,
+                params.propertyId,
+                updated,
+                change
+              );
 
-            this.auditStore.append(crypto.randomUUID(), {
-              tenantId: params.tenantId,
-              propertyId: params.propertyId,
-              actorUserId: subject.userId,
-              actorType: "USER",
-              action: "pms.frontdesk.checked_in",
-              resourceType: "reservation",
-              resourceId: updated.id,
-              ipAddress: meta.ipAddress,
-              userAgent: meta.userAgent,
-              beforeState: { status: current.status, assignedRoomNumber: current.assignedRoomNumber },
-              afterState: {
-                status: updated.status,
-                assignedRoomNumber: updated.assignedRoomNumber,
-                earlyCheckIn: Boolean(params.earlyCheckIn),
-                earlyFeeMinor,
-                idNumberMasked: maskedId
-              },
-              createdAt: now
-            });
+              const kbsSubmission = this.kbsService.submitInternal(
+                subject.userId,
+                {
+                  tenantId: params.tenantId,
+                  propertyId: params.propertyId,
+                  propertyCode: params.propertyCode,
+                  reservation: updated,
+                  guest,
+                  roomNumber: room.roomNumber,
+                  submissionType: "CHECK_IN",
+                  identity: { ...params.identity, idNumberMasked: maskedId }
+                },
+                meta
+              );
 
-            return { reservation: updated, kbsSubmission };
-          }
-        )
+              this.auditStore.append(crypto.randomUUID(), {
+                tenantId: params.tenantId,
+                propertyId: params.propertyId,
+                actorUserId: subject.userId,
+                actorType: "USER",
+                action: "pms.frontdesk.checked_in",
+                resourceType: "reservation",
+                resourceId: updated.id,
+                ipAddress: meta.ipAddress,
+                userAgent: meta.userAgent,
+                beforeState: {
+                  status: current.status,
+                  assignedRoomNumber: current.assignedRoomNumber
+                },
+                afterState: {
+                  status: updated.status,
+                  assignedRoomNumber: updated.assignedRoomNumber,
+                  earlyCheckIn: Boolean(params.earlyCheckIn),
+                  earlyFeeMinor,
+                  idNumberMasked: maskedId
+                },
+                createdAt: now
+              });
+
+              return { reservation: updated, kbsSubmission };
+            }
+          )
     );
   }
 
@@ -629,7 +639,9 @@ export class InMemoryFrontDeskService {
     assertExpectedVersion("Reservation", current, params.expectedVersion);
 
     if (current.status !== "CHECKED_IN") {
-      throw new Error("Oda değiştirme yalnızca içerideki (CHECKED_IN) misafirler için yapılabilir.");
+      throw new Error(
+        "Oda değiştirme yalnızca içerideki (CHECKED_IN) misafirler için yapılabilir."
+      );
     }
 
     const targetRoom = this.inventoryService.findRoomInternal(

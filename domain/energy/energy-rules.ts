@@ -120,9 +120,7 @@ export function interpolateMissingReadings(
     byDate.set(r.businessDate, r);
   }
 
-  const sortedExisting = [...readings].sort((a, b) =>
-    a.businessDate.localeCompare(b.businessDate)
-  );
+  const sortedExisting = [...readings].sort((a, b) => a.businessDate.localeCompare(b.businessDate));
   if (sortedExisting.length === 0) return [];
 
   const result: MeterReading[] = [];

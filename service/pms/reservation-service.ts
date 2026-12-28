@@ -93,11 +93,7 @@ export class InMemoryReservationService {
     }
   }
 
-  listReservations(
-    subject: AuthSubject,
-    tenantId: UUID,
-    propertyId: UUID
-  ): readonly Reservation[] {
+  listReservations(subject: AuthSubject, tenantId: UUID, propertyId: UUID): readonly Reservation[] {
     assertCan(subject, PERMISSIONS.PMS_RESERVATION_READ, { tenantId, propertyId });
     return (this.reservationsByTenant.get(tenantId) ?? []).filter(
       (r) => r.propertyId === propertyId
@@ -203,9 +199,7 @@ export class InMemoryReservationService {
 
           const ratePlan = (this.ratePlansByTenant.get(input.tenantId) ?? []).find(
             (rp) =>
-              rp.propertyId === input.propertyId &&
-              rp.code === input.ratePlanCode &&
-              rp.isActive
+              rp.propertyId === input.propertyId && rp.code === input.ratePlanCode && rp.isActive
           );
           if (!ratePlan) {
             throw new Error(`Fiyat planı bulunamadı: ${input.ratePlanCode}`);
@@ -287,7 +281,8 @@ export class InMemoryReservationService {
             tenantId: input.tenantId,
             propertyId: input.propertyId,
             confirmationCode:
-              input.confirmationCode ?? `RES-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
+              input.confirmationCode ??
+              `RES-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
             status,
             channel: input.channel,
             segment: input.segment,
@@ -685,10 +680,16 @@ export class InMemoryReservationService {
   }
 
   listReservationsInternal(tenantId: UUID, propertyId: UUID): readonly Reservation[] {
-    return (this.reservationsByTenant.get(tenantId) ?? []).filter((r) => r.propertyId === propertyId);
+    return (this.reservationsByTenant.get(tenantId) ?? []).filter(
+      (r) => r.propertyId === propertyId
+    );
   }
 
-  findReservationInternal(tenantId: UUID, propertyId: UUID, reservationId: UUID): Reservation | null {
+  findReservationInternal(
+    tenantId: UUID,
+    propertyId: UUID,
+    reservationId: UUID
+  ): Reservation | null {
     return (
       (this.reservationsByTenant.get(tenantId) ?? []).find(
         (r) => r.id === reservationId && r.propertyId === propertyId

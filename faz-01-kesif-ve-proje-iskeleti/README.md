@@ -5,6 +5,7 @@
 **Amaç:** Kod başlamadan belirsizlikleri kapatmak ve çalışan boş bir proje kurmak.
 
 ### Ürün kararları
+
 - [x] `docs/GLOSSARY.md`: folio, gece denetimi, ADR, RevPAR, TRevPAR, GOP, GOPPAR, pickup, pace, LOS, no-show
 - [x] KPI formüllerini sabitle:
   - OCC = satılan oda / satılabilir oda
@@ -18,6 +19,7 @@
 - [x] Dış bağımlılık listesi: channel manager, OTA, e-Fatura entegratörü, ödeme, KBS, sayaç, hava verisi. Erişim yoksa **simülatör adaptörü** yazılacak
 
 ### Teknik kurulum
+
 - [x] Depo, klasör yapısı, `AGENTS.md`, `docs/STATE.md`, `docs/DECISIONS.md`
 - [x] Docker Compose ile PostgreSQL, `.env.example`, secrets repoya girmez
 - [ ] Lint, format, tip kontrolü, test ve CI hattı (yapılandırıldı; yerel Node.js kurulumu sonrası çalıştırılacak)
@@ -27,6 +29,7 @@
 **Kabul:** Temiz bir makinede tek komutla açılıyor, CI yeşil, formüller yazılı.
 
 ## Bu fazın "bitti" kontrolü
+
 - [ ] Kabul kriteri gösterilebiliyor (Node.js ve Docker kurulumu sonrası doğrulanacak)
 - [ ] Tenant izolasyonu ve yetki testleri geçiyor (Faz 2 kapsamı)
 - [ ] Kritik işlemler audit log'da (Faz 2 kapsamı)

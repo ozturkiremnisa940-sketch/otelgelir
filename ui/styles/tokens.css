@@ -70,7 +70,8 @@
   --gradient-signature: linear-gradient(135deg, #2563eb, #ec4899, #f97316);
 
   /* Tipografi */
-  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
   --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Odak ve erişilebilirlik */

@@ -89,7 +89,10 @@ export function NewReservationWizard({
   const [error, setError] = useState<string | null>(null);
 
   const matchingRooms = useMemo(
-    () => rooms.filter((r) => r.roomTypeCode === roomTypeCode && r.status !== "OOO" && r.status !== "OOS"),
+    () =>
+      rooms.filter(
+        (r) => r.roomTypeCode === roomTypeCode && r.status !== "OOO" && r.status !== "OOS"
+      ),
     [rooms, roomTypeCode]
   );
 
@@ -188,11 +191,28 @@ export function NewReservationWizard({
     >
       <div
         className="ui-card"
-        style={{ width: "min(640px, 100%)", maxHeight: "90vh", overflowY: "auto", padding: "1.25rem" }}
+        style={{
+          width: "min(640px, 100%)",
+          maxHeight: "90vh",
+          overflowY: "auto",
+          padding: "1.25rem"
+        }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "1rem"
+          }}
+        >
           <h2 style={{ margin: 0, fontSize: "1.15rem" }}>{labels.title}</h2>
-          <button type="button" className="ui-btn ui-btn-ghost" onClick={onClose} style={{ minHeight: "44px" }}>
+          <button
+            type="button"
+            className="ui-btn ui-btn-ghost"
+            onClick={onClose}
+            style={{ minHeight: "44px" }}
+          >
             ✕
           </button>
         </div>
@@ -204,13 +224,22 @@ export function NewReservationWizard({
         </div>
 
         {error && (
-          <div role="alert" style={{ color: "var(--color-danger)", marginBottom: "0.75rem", fontSize: "0.875rem" }}>
+          <div
+            role="alert"
+            style={{ color: "var(--color-danger)", marginBottom: "0.75rem", fontSize: "0.875rem" }}
+          >
             {error}
           </div>
         )}
 
         {step === 1 && (
-          <div style={{ display: "grid", gap: "0.75rem", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+          <div
+            style={{
+              display: "grid",
+              gap: "0.75rem",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))"
+            }}
+          >
             <label>
               <div>Giriş Tarihi</div>
               <input
@@ -263,7 +292,11 @@ export function NewReservationWizard({
             </label>
             <label>
               <div>Kanal</div>
-              <select className="ui-input" value={channel} onChange={(e) => setChannel(e.target.value as SalesChannel)}>
+              <select
+                className="ui-input"
+                value={channel}
+                onChange={(e) => setChannel(e.target.value as SalesChannel)}
+              >
                 <option value="DIRECT">DIRECT</option>
                 <option value="BOOKING_COM">BOOKING_COM</option>
                 <option value="EXPEDIA">EXPEDIA</option>
@@ -274,7 +307,11 @@ export function NewReservationWizard({
             </label>
             <label>
               <div>Segment</div>
-              <select className="ui-input" value={segment} onChange={(e) => setSegment(e.target.value as MarketSegment)}>
+              <select
+                className="ui-input"
+                value={segment}
+                onChange={(e) => setSegment(e.target.value as MarketSegment)}
+              >
                 <option value="LEISURE">LEISURE</option>
                 <option value="CORPORATE">CORPORATE</option>
                 <option value="GROUP">GROUP</option>
@@ -311,7 +348,9 @@ export function NewReservationWizard({
             <div style={{ display: "flex", gap: "0.5rem" }}>
               <button
                 type="button"
-                className={guestMode === "EXISTING" ? "ui-btn ui-btn-primary" : "ui-btn ui-btn-ghost"}
+                className={
+                  guestMode === "EXISTING" ? "ui-btn ui-btn-primary" : "ui-btn ui-btn-ghost"
+                }
                 onClick={() => setGuestMode("EXISTING")}
               >
                 Kayıtlı Misafir
@@ -413,7 +452,10 @@ export function NewReservationWizard({
             </div>
 
             {pricingPreview && (
-              <div className="ui-card" style={{ padding: "0.75rem", backgroundColor: "var(--color-bg)" }}>
+              <div
+                className="ui-card"
+                style={{ padding: "0.75rem", backgroundColor: "var(--color-bg)" }}
+              >
                 <div style={{ fontWeight: 600, marginBottom: "0.5rem" }}>
                   Gecelik Fiyat Dökümü ({pricingPreview.nights} Gece)
                 </div>
@@ -421,7 +463,12 @@ export function NewReservationWizard({
                   <div
                     key={nr.businessDate}
                     className="tabular-nums"
-                    style={{ display: "flex", justifyContent: "space-between", fontSize: "0.875rem", padding: "0.15rem 0" }}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      fontSize: "0.875rem",
+                      padding: "0.15rem 0"
+                    }}
                   >
                     <span>{nr.businessDate}</span>
                     <span>
@@ -443,7 +490,13 @@ export function NewReservationWizard({
                   }}
                 >
                   <span>Toplam Tutar</span>
-                  <span>{formatMoneyMinor(pricingPreview.totalAmountMinor, pricingPreview.currency, locale)}</span>
+                  <span>
+                    {formatMoneyMinor(
+                      pricingPreview.totalAmountMinor,
+                      pricingPreview.currency,
+                      locale
+                    )}
+                  </span>
                 </div>
               </div>
             )}
@@ -462,7 +515,12 @@ export function NewReservationWizard({
           </button>
 
           {step < 3 ? (
-            <button type="button" className="ui-btn ui-btn-primary" onClick={handleNext} style={{ minHeight: "44px" }}>
+            <button
+              type="button"
+              className="ui-btn ui-btn-primary"
+              onClick={handleNext}
+              style={{ minHeight: "44px" }}
+            >
               {labels.next}
             </button>
           ) : (

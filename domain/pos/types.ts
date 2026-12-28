@@ -2,13 +2,7 @@ import type { BusinessDate } from "@/domain/shared/business-date";
 import type { CurrencyCode, RoundingMode } from "@/domain/shared/money";
 import type { UUID } from "@/domain/shared/types";
 
-export type OutletType =
-  | "RESTAURANT"
-  | "BAR"
-  | "MINIBAR"
-  | "TRANSFER"
-  | "SPA"
-  | "EXTRA_SERVICE";
+export type OutletType = "RESTAURANT" | "BAR" | "MINIBAR" | "TRANSFER" | "SPA" | "EXTRA_SERVICE";
 
 export interface TaxGroup {
   readonly code: string;
@@ -155,12 +149,7 @@ export interface FolioWindow {
   readonly taxId?: string;
 }
 
-export type FolioEntryType =
-  | "CHARGE"
-  | "PAYMENT"
-  | "REVERSAL"
-  | "TRANSFER_IN"
-  | "TRANSFER_OUT";
+export type FolioEntryType = "CHARGE" | "PAYMENT" | "REVERSAL" | "TRANSFER_IN" | "TRANSFER_OUT";
 
 export type FolioSourceModule = "PMS" | "POS" | "NIGHT_AUDIT";
 

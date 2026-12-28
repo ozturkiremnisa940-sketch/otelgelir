@@ -1,0 +1,10 @@
+node_modules/
+.next/
+ui/.next/
+ui/out/
+out/
+dist/
+coverage/
+android/
+*.tsbuildinfo
+package-lock.json

@@ -51,7 +51,9 @@ export function validateDoubleEntryLines(lines: readonly JournalLineInput[]): {
 
   for (const line of lines) {
     if (line.currency !== currency) {
-      throw new Error(`Yevmiye satırları aynı para biriminde olmalıdır: ${line.currency} != ${currency}`);
+      throw new Error(
+        `Yevmiye satırları aynı para biriminde olmalıdır: ${line.currency} != ${currency}`
+      );
     }
     if (!Number.isSafeInteger(line.debitMinor) || !Number.isSafeInteger(line.creditMinor)) {
       throw new Error("Yevmiye tutarları tamsayı (minor unit) olmalıdır.");
@@ -63,7 +65,9 @@ export function validateDoubleEntryLines(lines: readonly JournalLineInput[]): {
       throw new Error("Tek bir yevmiye satırında hem borç hem alacak sıfırdan büyük olamaz.");
     }
     if (line.debitMinor === 0 && line.creditMinor === 0) {
-      throw new Error("Yevmiye satırında borç veya alacak tutarından biri sıfırdan büyük olmalıdır.");
+      throw new Error(
+        "Yevmiye satırında borç veya alacak tutarından biri sıfırdan büyük olmalıdır."
+      );
     }
     totalDebit += line.debitMinor;
     totalCredit += line.creditMinor;
@@ -85,10 +89,7 @@ export function computeTrialBalance(
   currency: CurrencyCode = "TRY"
 ): TrialBalanceReport {
   const accountMap = new Map(accounts.map((a) => [a.code, a]));
-  const accAgg = new Map<
-    string,
-    { debit: number; credit: number; entryIds: Set<UUID> }
-  >();
+  const accAgg = new Map<string, { debit: number; credit: number; entryIds: Set<UUID> }>();
 
   for (const entry of entries) {
     if (entry.currency !== currency) continue;
@@ -320,8 +321,7 @@ export function computeUsaliStatement(
   const fbProfitMinor = getAmt("FB_REVENUE") - getAmt("FB_EXPENSE");
   const otherOperatingProfitMinor =
     getAmt("OTHER_OPERATING_REVENUE") - getAmt("OTHER_OPERATING_EXPENSE");
-  const totalDepartmentalProfitMinor =
-    roomsProfitMinor + fbProfitMinor + otherOperatingProfitMinor;
+  const totalDepartmentalProfitMinor = roomsProfitMinor + fbProfitMinor + otherOperatingProfitMinor;
 
   const totalUndistributedExpensesMinor =
     getAmt("UNDISTRIBUTED_ADMIN") +
@@ -389,9 +389,7 @@ export function buildEDefterExportPackage(
   const periodEntries = entries.filter((e) => e.currency === currency);
   const trialBalance = computeTrialBalance(accounts, periodEntries, currency);
   if (!trialBalance.isBalanced) {
-    throw new Error(
-      `e-Defter üretilemedi: ${periodCode} dönemi mizanı dengede değil.`
-    );
+    throw new Error(`e-Defter üretilemedi: ${periodCode} dönemi mizanı dengede değil.`);
   }
 
   const linesXml = periodEntries

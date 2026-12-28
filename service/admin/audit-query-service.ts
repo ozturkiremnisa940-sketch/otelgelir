@@ -18,9 +18,18 @@ export interface AuditFieldDiff {
   readonly afterValue: unknown;
 }
 
-export function diffAuditStates(beforeState: unknown, afterState: unknown): readonly AuditFieldDiff[] {
-  const beforeObj = (beforeState && typeof beforeState === "object" ? beforeState : {}) as Record<string, unknown>;
-  const afterObj = (afterState && typeof afterState === "object" ? afterState : {}) as Record<string, unknown>;
+export function diffAuditStates(
+  beforeState: unknown,
+  afterState: unknown
+): readonly AuditFieldDiff[] {
+  const beforeObj = (beforeState && typeof beforeState === "object" ? beforeState : {}) as Record<
+    string,
+    unknown
+  >;
+  const afterObj = (afterState && typeof afterState === "object" ? afterState : {}) as Record<
+    string,
+    unknown
+  >;
   const keys = Array.from(new Set([...Object.keys(beforeObj), ...Object.keys(afterObj)])).sort();
 
   return keys
@@ -50,7 +59,8 @@ export function queryAuditLogs(
     if (filter.fromDate && entry.createdAt < filter.fromDate) return false;
     if (filter.toDate && entry.createdAt > filter.toDate) return false;
     if (q) {
-      const haystack = `${entry.action} ${entry.resourceType} ${entry.resourceId} ${entry.reason ?? ""}`.toLowerCase();
+      const haystack =
+        `${entry.action} ${entry.resourceType} ${entry.resourceId} ${entry.reason ?? ""}`.toLowerCase();
       if (!haystack.includes(q)) return false;
     }
     return true;
@@ -64,7 +74,8 @@ export function exportAuditLogsCsv(
   filter: AuditQueryFilter = {}
 ): string {
   const rows = queryAuditLogs(subject, tenantId, store, filter);
-  const header = "id,createdAt,actorType,actorUserId,action,resourceType,resourceId,reason,entryHash";
+  const header =
+    "id,createdAt,actorType,actorUserId,action,resourceType,resourceId,reason,entryHash";
   const lines = rows.map((r) =>
     [
       r.id,

@@ -13,6 +13,7 @@
 - [x] Yatırım getirisi hesaplayıcısı (varsayımlar açıkça yazılı)
 
 ### 7 dakikalık sunum senaryosu
+
 1. Genel müdür ekranı: "Ciro yüksek, peki kâr nerede?"
 2. Telefondan yeni rezervasyon, takvimde anında görünür
 3. Doluluk artar, RMS öneri verir, "neden?" açılır, onaylanır
@@ -23,6 +24,7 @@
 8. Başka otelin kullanıcısı bu verileri göremez
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

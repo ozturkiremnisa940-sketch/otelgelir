@@ -44,7 +44,9 @@ export default function ExecutiveDashboardPage() {
   const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const [timeframe, setTimeframe] = useState<DashboardTimeframe>("MTD");
   const [reportingCurrency, setReportingCurrency] = useState<CurrencyCode>("TRY");
-  const [viewState, setViewState] = useState<"ready" | "loading" | "empty" | "error" | "unauthorized">("ready");
+  const [viewState, setViewState] = useState<
+    "ready" | "loading" | "empty" | "error" | "unauthorized"
+  >("ready");
   const [selectedStep, setSelectedStep] = useState<NetProfitBridgeStep | null>(null);
   const [fxRates, setFxRates] = useState<DashboardFxRate[]>(() => [...PHASE13_DEMO_DATA.fxRates]);
   const [schedules, setSchedules] = useState<ExecutiveEmailSchedule[]>(() => [
@@ -129,10 +131,7 @@ export default function ExecutiveDashboardPage() {
     []
   );
 
-  const leakRadar = useMemo(
-    () => evaluateLeakRadar(PHASE13_DEMO_DATA.leakSignals, "TRY"),
-    []
-  );
+  const leakRadar = useMemo(() => evaluateLeakRadar(PHASE13_DEMO_DATA.leakSignals, "TRY"), []);
 
   const multiPropertyRows = useMemo(() => {
     const inputs = PHASE13_DEMO_DATA.multiPropertySnapshots.map((s) => ({
@@ -256,7 +255,11 @@ export default function ExecutiveDashboardPage() {
             <button
               type="button"
               className="ui-btn"
-              style={{ backgroundColor: "rgba(255,255,255,0.92)", color: "#0b1026", borderColor: "transparent" }}
+              style={{
+                backgroundColor: "rgba(255,255,255,0.92)",
+                color: "#0b1026",
+                borderColor: "transparent"
+              }}
               onClick={() => handleExport("EXCEL")}
             >
               {t.dashboard.actions.exportExcel}
@@ -284,12 +287,17 @@ export default function ExecutiveDashboardPage() {
                 {locale === "tr" ? finality.warningTr : finality.warningEn}
               </p>
             </div>
-            <div style={{ display: "flex", gap: "0.75rem", fontSize: "0.85rem" }} className="tabular-nums">
+            <div
+              style={{ display: "flex", gap: "0.75rem", fontSize: "0.85rem" }}
+              className="tabular-nums"
+            >
               <span>
-                {t.dashboard.finality.finalized}: <strong>{money(finality.finalizedRevenueMinor)}</strong>
+                {t.dashboard.finality.finalized}:{" "}
+                <strong>{money(finality.finalizedRevenueMinor)}</strong>
               </span>
               <span>
-                {t.dashboard.finality.estimated}: <strong>{money(finality.estimatedRevenueMinor)}</strong>
+                {t.dashboard.finality.estimated}:{" "}
+                <strong>{money(finality.estimatedRevenueMinor)}</strong>
               </span>
             </div>
           </section>
@@ -298,9 +306,19 @@ export default function ExecutiveDashboardPage() {
         {/* Filtre & Görünüm Durumu Şeridi */}
         <section
           className="ui-card"
-          style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "0.75rem", alignItems: "center" }}
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            gap: "0.75rem",
+            alignItems: "center"
+          }}
         >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }} role="group" aria-label="Dönem Seçimi">
+          <div
+            style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}
+            role="group"
+            aria-label="Dönem Seçimi"
+          >
             {(["TODAY", "MTD", "YTD"] as const).map((tf) => (
               <button
                 key={tf}
@@ -356,8 +374,13 @@ export default function ExecutiveDashboardPage() {
         )}
 
         {viewState === "error" && (
-          <div className="ui-card" role="alert" style={{ borderColor: "var(--status-danger-text)" }}>
-            <strong>Veri yüklenemedi:</strong> Finans mutabakat servisine geçici olarak ulaşılamıyor.
+          <div
+            className="ui-card"
+            role="alert"
+            style={{ borderColor: "var(--status-danger-text)" }}
+          >
+            <strong>Veri yüklenemedi:</strong> Finans mutabakat servisine geçici olarak
+            ulaşılamıyor.
           </div>
         )}
 
@@ -371,19 +394,25 @@ export default function ExecutiveDashboardPage() {
         {viewState === "ready" && (
           <>
             {/* Sekmeler */}
-            <nav style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }} role="tablist" aria-label="Dashboard Sekmeleri">
-              {(["overview", "bridge", "leakRadar", "multiProperty", "exports"] as const).map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab}
-                  className={`ui-btn ${activeTab === tab ? "ui-btn-primary" : "ui-btn-ghost"}`}
-                  onClick={() => setActiveTab(tab)}
-                >
-                  {t.dashboard.tabs[tab]}
-                </button>
-              ))}
+            <nav
+              style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}
+              role="tablist"
+              aria-label="Dashboard Sekmeleri"
+            >
+              {(["overview", "bridge", "leakRadar", "multiProperty", "exports"] as const).map(
+                (tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab}
+                    className={`ui-btn ${activeTab === tab ? "ui-btn-primary" : "ui-btn-ghost"}`}
+                    onClick={() => setActiveTab(tab)}
+                  >
+                    {t.dashboard.tabs[tab]}
+                  </button>
+                )
+              )}
             </nav>
 
             {/* 6 Ana Otel KPI'ı (Telefonda Tek Bakışta) */}
@@ -460,11 +489,25 @@ export default function ExecutiveDashboardPage() {
                     <tbody className="tabular-nums">
                       {comparison.metrics.map((m) => (
                         <tr key={m.metricCode}>
-                          <td><strong>{m.metricCode}</strong></td>
-                          <td align="right">{m.isBpsMetric ? formatBps(m.actualValue, locale) : money(m.actualValue)}</td>
-                          <td align="right">{m.isBpsMetric ? formatBps(m.budgetValue, locale) : money(m.budgetValue)}</td>
+                          <td>
+                            <strong>{m.metricCode}</strong>
+                          </td>
+                          <td align="right">
+                            {m.isBpsMetric
+                              ? formatBps(m.actualValue, locale)
+                              : money(m.actualValue)}
+                          </td>
+                          <td align="right">
+                            {m.isBpsMetric
+                              ? formatBps(m.budgetValue, locale)
+                              : money(m.budgetValue)}
+                          </td>
                           <td align="right">{formatBps(m.vsBudgetBps, locale)}</td>
-                          <td align="right">{m.isBpsMetric ? formatBps(m.priorYearValue, locale) : money(m.priorYearValue)}</td>
+                          <td align="right">
+                            {m.isBpsMetric
+                              ? formatBps(m.priorYearValue, locale)
+                              : money(m.priorYearValue)}
+                          </td>
                           <td align="right">{formatBps(m.vsPriorYearBps, locale)}</td>
                         </tr>
                       ))}
@@ -506,7 +549,9 @@ export default function ExecutiveDashboardPage() {
                           <td>{locale === "tr" ? s.labelTr : s.labelEn}</td>
                           <td align="right">{money(s.deltaMinor)}</td>
                           <td align="right">{money(s.runningTotalMinor)}</td>
-                          <td>{locale === "tr" ? s.includedDescriptionTr : s.includedDescriptionEn}</td>
+                          <td>
+                            {locale === "tr" ? s.includedDescriptionTr : s.includedDescriptionEn}
+                          </td>
                           <td>
                             <button
                               type="button"
@@ -527,7 +572,14 @@ export default function ExecutiveDashboardPage() {
             {/* SEKME 3: KAÇAK RADARI */}
             {activeTab === "leakRadar" && (
               <section className="ui-card" style={{ display: "grid", gap: "0.75rem" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "0.5rem"
+                  }}
+                >
                   <h2 style={{ margin: 0, fontSize: "1.05rem" }}>Kaçak Radarı</h2>
                   <strong className="tabular-nums">
                     Toplam Risk: {money(leakRadar.totalEstimatedImpactMinor)}
@@ -537,17 +589,33 @@ export default function ExecutiveDashboardPage() {
                   <div
                     key={alert.id}
                     className="ui-card"
-                    style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      flexWrap: "wrap",
+                      gap: "0.75rem",
+                      alignItems: "center"
+                    }}
                   >
                     <div>
                       <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
                         <StatusBadge
-                          tone={alert.severity === "CRITICAL" || alert.severity === "HIGH" ? "danger" : "warning"}
+                          tone={
+                            alert.severity === "CRITICAL" || alert.severity === "HIGH"
+                              ? "danger"
+                              : "warning"
+                          }
                           label={alert.severity}
                         />
                         <strong>{locale === "tr" ? alert.titleTr : alert.titleEn}</strong>
                       </div>
-                      <p style={{ margin: "0.35rem 0 0 0", fontSize: "0.88rem", color: "var(--text-secondary)" }}>
+                      <p
+                        style={{
+                          margin: "0.35rem 0 0 0",
+                          fontSize: "0.88rem",
+                          color: "var(--text-secondary)"
+                        }}
+                      >
                         {locale === "tr" ? alert.descriptionTr : alert.descriptionEn}
                       </p>
                     </div>
@@ -564,8 +632,18 @@ export default function ExecutiveDashboardPage() {
 
             {/* SEKME 4: ÇOKLU TESİS & DÖVİZ */}
             {activeTab === "multiProperty" && (
-              <section className="ui-card" style={{ overflowX: "auto", display: "grid", gap: "0.75rem" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
+              <section
+                className="ui-card"
+                style={{ overflowX: "auto", display: "grid", gap: "0.75rem" }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "0.5rem"
+                  }}
+                >
                   <h2 style={{ margin: 0, fontSize: "1.05rem" }}>
                     Çoklu Tesis Karşılaştırma ({reportingCurrency})
                   </h2>
@@ -576,7 +654,11 @@ export default function ExecutiveDashboardPage() {
                       setFxRates((prev) =>
                         prev.map((r) =>
                           r.fromCurrency === "EUR"
-                            ? { ...r, rateScaled10000: r.rateScaled10000 + 1000, version: r.version + 1 }
+                            ? {
+                                ...r,
+                                rateScaled10000: r.rateScaled10000 + 1000,
+                                version: r.version + 1
+                              }
                             : r
                         )
                       );
@@ -602,7 +684,9 @@ export default function ExecutiveDashboardPage() {
                   <tbody className="tabular-nums">
                     {multiPropertyRows.map((row) => (
                       <tr key={row.propertyId}>
-                        <td><strong>{row.propertyName}</strong> ({row.propertyCode})</td>
+                        <td>
+                          <strong>{row.propertyName}</strong> ({row.propertyCode})
+                        </td>
                         <td>{row.originalCurrency}</td>
                         <td align="right">{formatBps(row.occBps, locale)}</td>
                         <td align="right">{money(row.adrMinor, reportingCurrency)}</td>
@@ -626,7 +710,9 @@ export default function ExecutiveDashboardPage() {
             {activeTab === "exports" && (
               <div style={{ display: "grid", gap: "1rem" }}>
                 <section className="ui-card" style={{ display: "grid", gap: "0.75rem" }}>
-                  <h2 style={{ margin: 0, fontSize: "1.05rem" }}>Zamanlanmış Yönetici E-Postaları</h2>
+                  <h2 style={{ margin: 0, fontSize: "1.05rem" }}>
+                    Zamanlanmış Yönetici E-Postaları
+                  </h2>
                   <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                     <input
                       type="email"
@@ -635,7 +721,11 @@ export default function ExecutiveDashboardPage() {
                       placeholder="yonetici@otel.com"
                       style={{ minHeight: "40px", padding: "0 0.75rem", flex: "1 1 220px" }}
                     />
-                    <button type="button" className="ui-btn ui-btn-primary" onClick={handleAddSchedule}>
+                    <button
+                      type="button"
+                      className="ui-btn ui-btn-primary"
+                      onClick={handleAddSchedule}
+                    >
                       {t.dashboard.actions.createSchedule}
                     </button>
                   </div>
@@ -643,7 +733,13 @@ export default function ExecutiveDashboardPage() {
                     <div
                       key={s.id}
                       className="ui-card"
-                      style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        flexWrap: "wrap",
+                        gap: "0.5rem",
+                        alignItems: "center"
+                      }}
                     >
                       <div>
                         <strong>{s.recipientEmails.join(", ")}</strong>
@@ -665,7 +761,14 @@ export default function ExecutiveDashboardPage() {
                 {exportPreview && (
                   <section className="ui-card">
                     <h3 style={{ marginTop: 0 }}>Son Dışa Aktarma Önizlemesi</h3>
-                    <pre style={{ whiteSpace: "pre-wrap", fontSize: "0.8rem", maxHeight: "240px", overflow: "auto" }}>
+                    <pre
+                      style={{
+                        whiteSpace: "pre-wrap",
+                        fontSize: "0.8rem",
+                        maxHeight: "240px",
+                        overflow: "auto"
+                      }}
+                    >
                       {exportPreview}
                     </pre>
                   </section>
@@ -678,17 +781,25 @@ export default function ExecutiveDashboardPage() {
         <SidePanel
           open={selectedStep !== null}
           onClose={() => setSelectedStep(null)}
-          title={selectedStep ? (locale === "tr" ? selectedStep.labelTr : selectedStep.labelEn) : ""}
+          title={
+            selectedStep ? (locale === "tr" ? selectedStep.labelTr : selectedStep.labelEn) : ""
+          }
         >
           {selectedStep && (
             <div style={{ display: "grid", gap: "0.75rem" }}>
-              <p>{locale === "tr" ? selectedStep.includedDescriptionTr : selectedStep.includedDescriptionEn}</p>
+              <p>
+                {locale === "tr"
+                  ? selectedStep.includedDescriptionTr
+                  : selectedStep.includedDescriptionEn}
+              </p>
               <div className="tabular-nums">
                 <strong>Tutar:</strong> {money(selectedStep.deltaMinor)}
               </div>
               <div>
                 <strong>Hesap Kodları:</strong>{" "}
-                {selectedStep.accountCodes.length > 0 ? selectedStep.accountCodes.join(", ") : "Ara Toplam"}
+                {selectedStep.accountCodes.length > 0
+                  ? selectedStep.accountCodes.join(", ")
+                  : "Ara Toplam"}
               </div>
               <div>
                 <strong>Kaynak Yevmiye Fişleri:</strong>

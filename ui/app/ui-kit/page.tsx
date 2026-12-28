@@ -38,14 +38,22 @@ export default function UiKitPage() {
     const q = search.trim().toLowerCase();
     return PHASE3_DEMO_DATA.reservations.filter((r) => {
       const matchesSearch =
-        !q || r.guestName.toLowerCase().includes(q) || r.code.toLowerCase().includes(q) || r.roomNumber.includes(q);
+        !q ||
+        r.guestName.toLowerCase().includes(q) ||
+        r.code.toLowerCase().includes(q) ||
+        r.roomNumber.includes(q);
       const matchesStatus = !statusFilter || r.status === statusFilter;
       return matchesSearch && matchesStatus;
     });
   }, [search, statusFilter]);
 
   const columns: readonly TableColumn<DemoReservationRow>[] = [
-    { key: "code", header: "Kod", sortValue: (r) => r.code, render: (r) => <strong>{r.code}</strong> },
+    {
+      key: "code",
+      header: "Kod",
+      sortValue: (r) => r.code,
+      render: (r) => <strong>{r.code}</strong>
+    },
     { key: "guest", header: "Misafir", sortValue: (r) => r.guestName, render: (r) => r.guestName },
     { key: "room", header: "Oda", sortValue: (r) => r.roomNumber, render: (r) => r.roomNumber },
     {
@@ -58,7 +66,9 @@ export default function UiKitPage() {
     {
       key: "status",
       header: "Durum",
-      render: (r) => <StatusBadge tone={r.status === "BALANCE_DUE" ? "danger" : "success"} label={r.status} />
+      render: (r) => (
+        <StatusBadge tone={r.status === "BALANCE_DUE" ? "danger" : "success"} label={r.status} />
+      )
     }
   ];
 
@@ -73,15 +83,20 @@ export default function UiKitPage() {
             borderColor: "transparent"
           }}
         >
-          <h1 style={{ margin: "0 0 0.35rem 0", fontSize: "1.5rem" }}>OtelOS UI Kit Vitrini (/ui-kit)</h1>
+          <h1 style={{ margin: "0 0 0.35rem 0", fontSize: "1.5rem" }}>
+            OtelOS UI Kit Vitrini (/ui-kit)
+          </h1>
           <p style={{ margin: 0, opacity: 0.92 }}>
-            Faz 3 tasarım sistemi: renk tokenları, açık/koyu tema, 11 çekirdek bileşen, 4 grafik tipi ve WCAG 2.2 AA erişilebilirlik.
+            Faz 3 tasarım sistemi: renk tokenları, açık/koyu tema, 11 çekirdek bileşen, 4 grafik
+            tipi ve WCAG 2.2 AA erişilebilirlik.
           </p>
         </section>
 
         {/* 1. Renk Tokenları & Durum Rozetleri */}
         <section className="ui-card">
-          <h2 style={{ fontSize: "1.1rem", marginBottom: "0.75rem" }}>1. Tasarım Renkleri ve Durum Rozetleri</h2>
+          <h2 style={{ fontSize: "1.1rem", marginBottom: "0.75rem" }}>
+            1. Tasarım Renkleri ve Durum Rozetleri
+          </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.625rem", marginBottom: "1rem" }}>
             <StatusBadge tone="success" label="Temiz / Onaylı" />
             <StatusBadge tone="warning" label="Bakım Bekliyor" />
@@ -90,16 +105,28 @@ export default function UiKitPage() {
             <StatusBadge tone="neutral" label="Taslak" />
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.625rem" }}>
-            <button type="button" className="ui-btn ui-btn-primary" onClick={() => setPanelOpen(true)}>
+            <button
+              type="button"
+              className="ui-btn ui-btn-primary"
+              onClick={() => setPanelOpen(true)}
+            >
               Yan Paneli Aç
             </button>
-            <button type="button" className="ui-btn ui-btn-energy" onClick={() => setConfirmOpen(true)}>
+            <button
+              type="button"
+              className="ui-btn ui-btn-energy"
+              onClick={() => setConfirmOpen(true)}
+            >
               Onay Penceresi
             </button>
             <button type="button" className="ui-btn" onClick={() => setReasonOpen(true)}>
               Gerekçe Penceresi
             </button>
-            <button type="button" className="ui-btn" onClick={() => notify("Örnek bildirim tetiklendi", "success")}>
+            <button
+              type="button"
+              className="ui-btn"
+              onClick={() => notify("Örnek bildirim tetiklendi", "success")}
+            >
               Bildirim Göster
             </button>
             <button type="button" className="ui-btn" onClick={() => setShowSkeleton((s) => !s)}>
@@ -130,14 +157,28 @@ export default function UiKitPage() {
               formula="Oda Geliri / Satılan Oda"
               locale={locale}
             />
-            <KpiCard title="Doluluk (OCC)" value="%83.3" delta="+4.2%" deltaDirection="up" locale={locale} />
-            <KpiCard title="F&B Maliyet" value="%28.4" delta="-0.9%" deltaDirection="down" locale={locale} />
+            <KpiCard
+              title="Doluluk (OCC)"
+              value="%83.3"
+              delta="+4.2%"
+              deltaDirection="up"
+              locale={locale}
+            />
+            <KpiCard
+              title="F&B Maliyet"
+              value="%28.4"
+              delta="-0.9%"
+              deltaDirection="down"
+              locale={locale}
+            />
           </div>
         </section>
 
         {/* 3. Filtre Çubuğu & Veri Tablosu */}
         <section className="ui-card">
-          <h2 style={{ fontSize: "1.1rem", marginBottom: "0.75rem" }}>3. Filtre Çubuğu ve Veri Tablosu</h2>
+          <h2 style={{ fontSize: "1.1rem", marginBottom: "0.75rem" }}>
+            3. Filtre Çubuğu ve Veri Tablosu
+          </h2>
           <FilterBar
             search={search}
             onSearchChange={setSearch}
@@ -173,7 +214,9 @@ export default function UiKitPage() {
 
         {/* 4. Grafik Teması (4 Tip) */}
         <section>
-          <h2 style={{ fontSize: "1.1rem", marginBottom: "0.75rem" }}>4. Grafik Teması (Çizgi, Sütun, Şelale, Isı Haritası)</h2>
+          <h2 style={{ fontSize: "1.1rem", marginBottom: "0.75rem" }}>
+            4. Grafik Teması (Çizgi, Sütun, Şelale, Isı Haritası)
+          </h2>
           <div className="ui-grid-2">
             <LineChart
               title="Çizgi Grafik — Doluluk (%)"
@@ -243,14 +286,22 @@ export default function UiKitPage() {
           </div>
 
           <div style={{ display: "grid", gap: "1rem" }}>
-            <EmptyState title="Örnek Boş Durum" description="Filtrelere uygun kayıt bulunamadığında gösterilir." />
+            <EmptyState
+              title="Örnek Boş Durum"
+              description="Filtrelere uygun kayıt bulunamadığında gösterilir."
+            />
             <Skeleton variant="card" />
             <StateView status="unauthorized" locale={locale} />
           </div>
         </section>
       </div>
 
-      <SidePanel open={panelOpen} title="Örnek Sağ Detay Paneli" onClose={() => setPanelOpen(false)} locale={locale}>
+      <SidePanel
+        open={panelOpen}
+        title="Örnek Sağ Detay Paneli"
+        onClose={() => setPanelOpen(false)}
+        locale={locale}
+      >
         <p>Sayfa değiştirmeden rezervasyon veya folio işlemini buradan tamamlayabilirsiniz.</p>
       </SidePanel>
 

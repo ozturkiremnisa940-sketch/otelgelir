@@ -6,12 +6,14 @@
 **Bağımlılık:** Faz 4
 
 ### Envanter
+
 - [x] Oda tipi, fiziksel oda, özellik, kat, bölge
 - [x] Tarih bazlı: fiziksel, bakım/kapalı, satılabilir, satılan, overbooking limiti
 - [x] Aynı odaya çakışan atamayı veritabanı kısıtıyla engelle
 - [x] Eşzamanlı rezervasyonda envanter kilidi
 
 ### Rezervasyon
+
 - [x] Durumlar: opsiyonlu, onaylı, konaklıyor, çıkış yaptı, iptal, no-show
 - [x] Kanal, segment, oda tipi, LOS, kişi sayısı, fiyat planı, gecelik fiyat dökümü
 - [x] İptal ve no-show politikası, depozito
@@ -20,6 +22,7 @@
 - [x] Rezervasyon değişiklik geçmişi (pickup hesabı bunu kullanacak)
 
 ### Arayüz
+
 - [x] Tape chart: sürükle-bırak taşıma, uzatma, sürüklemenin klavye alternatifi
 - [x] 3 adımda yeni rezervasyon
 - [x] Geliş, gidiş, içeride listeleri
@@ -27,6 +30,7 @@
 **Kabul:** 100 eşzamanlı istekte satış sınırı hiç aşılmıyor.
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

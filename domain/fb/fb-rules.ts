@@ -158,7 +158,9 @@ export function allocateLotsFefo(
 
   const sorted = [...lots]
     .filter((l) => l.remainingBaseQty > 0)
-    .sort((a, b) => a.expiryDate.localeCompare(b.expiryDate) || a.receivedAt.localeCompare(b.receivedAt));
+    .sort(
+      (a, b) => a.expiryDate.localeCompare(b.expiryDate) || a.receivedAt.localeCompare(b.receivedAt)
+    );
 
   let remaining = requiredBaseQty;
   const allocations: FefoAllocationResult[] = [];

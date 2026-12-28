@@ -18,6 +18,7 @@
 **Kabul:** Kritik açık yok; restore tatbikatı süresiyle birlikte raporlandı.
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

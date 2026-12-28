@@ -233,7 +233,10 @@ export class InMemoryEnergyService {
           m.code === row.meterCode
       );
       if (!meter) {
-        errors.push({ rowNumber: row.rowNumber, message: `Sayaç kodu bulunamadı: ${row.meterCode}` });
+        errors.push({
+          rowNumber: row.rowNumber,
+          message: `Sayaç kodu bulunamadı: ${row.meterCode}`
+        });
         continue;
       }
       await this.recordReading(subject, {
@@ -437,7 +440,11 @@ export class InMemoryEnergyService {
     assertCan(subject, PERMISSIONS.ENERGY_ANOMALY_VERIFY, { propertyId: input.propertyId });
 
     const existing = this.anomalyTasks.get(input.taskId);
-    if (!existing || existing.tenantId !== input.tenantId || existing.propertyId !== input.propertyId) {
+    if (
+      !existing ||
+      existing.tenantId !== input.tenantId ||
+      existing.propertyId !== input.propertyId
+    ) {
       throw new Error("Anomali doğrulama görevi bulunamadı");
     }
     assertExpectedVersion(existing.version, input.expectedVersion, "energy_anomaly_task");
@@ -698,13 +705,19 @@ export class InMemoryEnergyService {
     assertCan(subject, PERMISSIONS.ENERGY_PLAN_APPROVE, { propertyId: input.propertyId });
 
     const existing = this.floorClosures.get(input.recommendationId);
-    if (!existing || existing.tenantId !== input.tenantId || existing.propertyId !== input.propertyId) {
+    if (
+      !existing ||
+      existing.tenantId !== input.tenantId ||
+      existing.propertyId !== input.propertyId
+    ) {
       throw new Error("Kat kapatma önerisi bulunamadı");
     }
     assertExpectedVersion(existing.version, input.expectedVersion, "energy_floor_closure");
 
     if (input.decision === "APPROVED" && !existing.canCloseSafely) {
-      throw new Error("Katta mevcut rezervasyon bulunduğu veya eşik aşıldığı için kapatma onaylanamaz");
+      throw new Error(
+        "Katta mevcut rezervasyon bulunduğu veya eşik aşıldığı için kapatma onaylanamaz"
+      );
     }
 
     const updated: FloorClosureRecommendation = {

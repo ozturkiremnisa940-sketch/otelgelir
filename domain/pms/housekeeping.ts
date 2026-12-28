@@ -5,7 +5,10 @@ import type {
   PhysicalRoomStatus
 } from "@/domain/pms/types";
 
-const ALLOWED_HK_TASK_TRANSITIONS: Record<HousekeepingTaskStatus, readonly HousekeepingTaskStatus[]> = {
+const ALLOWED_HK_TASK_TRANSITIONS: Record<
+  HousekeepingTaskStatus,
+  readonly HousekeepingTaskStatus[]
+> = {
   PENDING: ["IN_PROGRESS", "COMPLETED", "CANCELLED"],
   IN_PROGRESS: ["COMPLETED", "CANCELLED"],
   COMPLETED: ["INSPECTED", "PENDING"],

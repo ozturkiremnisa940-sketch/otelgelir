@@ -28,7 +28,9 @@ export function CommandPalette({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const scoped = items.filter((item) => item.kind === "page" || item.propertyId === activePropertyId);
+    const scoped = items.filter(
+      (item) => item.kind === "page" || item.propertyId === activePropertyId
+    );
     if (!q) return scoped;
     return scoped.filter(
       (item) => item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q)
@@ -89,7 +91,9 @@ export function CommandPalette({
           boxShadow: "var(--shadow-lg)"
         }}
       >
-        <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginBottom: "0.75rem" }}>
+        <div
+          style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginBottom: "0.75rem" }}
+        >
           <input
             type="search"
             autoFocus
@@ -151,7 +155,9 @@ export function CommandPalette({
                   >
                     <div>
                       <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>{item.title}</div>
-                      <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>{item.subtitle}</div>
+                      <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+                        {item.subtitle}
+                      </div>
                     </div>
                     <StatusBadge tone="info" label={t.groups[item.kind]} />
                   </button>

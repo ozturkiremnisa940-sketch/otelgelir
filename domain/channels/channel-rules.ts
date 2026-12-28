@@ -49,10 +49,7 @@ export function computeHmacSignature(
   return hmacSha256Hex(secret, canonical);
 }
 
-export function verifyHmacSignature(
-  payload: InboundReservationPayload,
-  secret: string
-): boolean {
+export function verifyHmacSignature(payload: InboundReservationPayload, secret: string): boolean {
   if (!payload.signature || payload.signature.length === 0) {
     return false;
   }
@@ -61,9 +58,7 @@ export function verifyHmacSignature(
   return constantTimeEqual(signature, expected);
 }
 
-export function computePayloadHash(
-  payload: Omit<InboundReservationPayload, "signature">
-): string {
+export function computePayloadHash(payload: Omit<InboundReservationPayload, "signature">): string {
   return sha256Hex(buildInboundCanonicalString(payload));
 }
 
@@ -95,9 +90,7 @@ export function validateMappingCompleteness(
   requiredPairs: readonly { roomTypeCode: string; ratePlanCode: string }[]
 ): { readonly valid: boolean; readonly missingPairs: readonly string[] } {
   const activeSet = new Set(
-    mappings
-      .filter((m) => m.isActive)
-      .map((m) => `${m.pmsRoomTypeCode}::${m.pmsRatePlanCode}`)
+    mappings.filter((m) => m.isActive).map((m) => `${m.pmsRoomTypeCode}::${m.pmsRatePlanCode}`)
   );
   const missingPairs: string[] = [];
   for (const pair of requiredPairs) {
@@ -165,7 +158,11 @@ export function evaluateInboundMessageOrder(
  */
 export function calculateChannelNetRevenue(
   reservations: readonly ChannelReservationRecord[],
-  channelConfigs: readonly { channelCode: ChannelNetRevenueSummary["channelCode"]; channelName: string; commissionBps: number }[],
+  channelConfigs: readonly {
+    channelCode: ChannelNetRevenueSummary["channelCode"];
+    channelName: string;
+    commissionBps: number;
+  }[],
   currency: CurrencyCode = "TRY"
 ): ChannelNetRevenueSummary[] {
   const activeReservations = reservations.filter((r) => r.status !== "CANCELLED");

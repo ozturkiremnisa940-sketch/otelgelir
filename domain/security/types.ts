@@ -85,7 +85,12 @@ export interface SloMeasurement {
 export interface AlertRule {
   readonly id: string;
   readonly name: string;
-  readonly metric: "API_P95_MS" | "AVAILABILITY_PCT" | "ERROR_RATE_PCT" | "BACKUP_RPO_MIN" | "FAILED_LOGINS";
+  readonly metric:
+    | "API_P95_MS"
+    | "AVAILABILITY_PCT"
+    | "ERROR_RATE_PCT"
+    | "BACKUP_RPO_MIN"
+    | "FAILED_LOGINS";
   readonly threshold: number;
   readonly comparator: "GT" | "LT";
   readonly severity: "WARN" | "CRITICAL";

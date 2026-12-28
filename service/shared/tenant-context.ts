@@ -24,7 +24,11 @@ export interface MembershipLookupResult {
 
 export interface ContextResolverStore {
   findSessionByTokenHash(tokenHash: string): Promise<SessionLookupResult | null>;
-  findMembership(tenantId: UUID, userId: UUID, propertyId: UUID): Promise<MembershipLookupResult | null>;
+  findMembership(
+    tenantId: UUID,
+    userId: UUID,
+    propertyId: UUID
+  ): Promise<MembershipLookupResult | null>;
 }
 
 /**
@@ -110,7 +114,11 @@ export function buildTenantCacheKey(tenantId: UUID, propertyId: UUID | null, key
   return `otel:${scope}:${key}`;
 }
 
-export function buildTenantStoragePath(tenantId: UUID, propertyId: UUID, relativePath: string): string {
+export function buildTenantStoragePath(
+  tenantId: UUID,
+  propertyId: UUID,
+  relativePath: string
+): string {
   const sanitized = relativePath.replace(/\.\./g, "").replace(/^\/+/, "");
   return `tenants/${tenantId}/properties/${propertyId}/${sanitized}`;
 }

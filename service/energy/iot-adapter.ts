@@ -60,7 +60,10 @@ export class SimulatedEnergyIoTAdapter implements EnergyIoTAdapter {
       );
     }
 
-    const indexIncrement = Math.max(1, Math.round(expectedDelta / Math.max(1, input.meter.multiplier)));
+    const indexIncrement = Math.max(
+      1,
+      Math.round(expectedDelta / Math.max(1, input.meter.multiplier))
+    );
     const rawIndex = input.previousIndex + indexIncrement;
 
     return {

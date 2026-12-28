@@ -236,7 +236,12 @@ describe("Faz 11 — RMS Gelir Yönetimi", () => {
     // Onaydan önce yeni rezervasyonlar geldi ve doluluk arttı
     service.recordDailySnapshot(
       mgr,
-      buildSnapshot({ businessDate: "2026-12-29", soldRooms: 95, netPickup3h: 7, currentRateMinor: 400_000 })
+      buildSnapshot({
+        businessDate: "2026-12-29",
+        soldRooms: 95,
+        netPickup3h: 7,
+        currentRateMinor: 400_000
+      })
     );
 
     const outcome = await service.approveAndPublishRecommendation(mgr, {
@@ -266,8 +271,18 @@ describe("Faz 11 — RMS Gelir Yönetimi", () => {
       currentOtbRooms: 70,
       sellableRooms: 100,
       historicalPoints: [
-        { businessDate: "2026-12-20", actualFinalSoldRooms: 80, otbAtSameLeadTime: 70, historicalPickupToArrival: 10 },
-        { businessDate: "2026-12-21", actualFinalSoldRooms: 82, otbAtSameLeadTime: 72, historicalPickupToArrival: 10 }
+        {
+          businessDate: "2026-12-20",
+          actualFinalSoldRooms: 80,
+          otbAtSameLeadTime: 70,
+          historicalPickupToArrival: 10
+        },
+        {
+          businessDate: "2026-12-21",
+          actualFinalSoldRooms: 82,
+          otbAtSameLeadTime: 72,
+          historicalPickupToArrival: 10
+        }
       ]
     });
     expect(forecast.forecastedFinalSoldRooms).toBe(80);
@@ -280,7 +295,10 @@ describe("Faz 11 — RMS Gelir Yönetimi", () => {
   });
 
   it("yetkisiz kullanıcı fiyat onaylayamaz ve rakip kaynağı izinsiz olamaz; tesis izolasyonu korunur", () => {
-    const service = new InMemoryRmsService(new InMemoryAuditStore(), new InMemoryIdempotencyStore());
+    const service = new InMemoryRmsService(
+      new InMemoryAuditStore(),
+      new InMemoryIdempotencyStore()
+    );
     const frontDesk = createFrontDeskSubject();
     const mgrProp2 = createManagerSubject(PROP_A2);
 
@@ -299,12 +317,8 @@ describe("Faz 11 — RMS Gelir Yönetimi", () => {
       })
     ).toThrow();
 
-    expect(() =>
-      service.listRecommendations(frontDesk, TENANT_A, PROP_A1)
-    ).toThrow();
+    expect(() => service.listRecommendations(frontDesk, TENANT_A, PROP_A1)).toThrow();
 
-    expect(() =>
-      service.listRecommendations(mgrProp2, TENANT_A, PROP_A1)
-    ).toThrow();
+    expect(() => service.listRecommendations(mgrProp2, TENANT_A, PROP_A1)).toThrow();
   });
 });

@@ -1,6 +1,7 @@
 # Proje Kuralları
 
 ### Teknoloji
+
 - Modüler monolit: Next.js (App Router) + TypeScript strict
 - PostgreSQL + Row Level Security, Drizzle ORM
 - Tailwind + shadcn/ui, TanStack Table/Query, Recharts
@@ -10,6 +11,7 @@
 - Paketlerin güncel kararlı sürümünü kullan, sürümleri kilitle
 
 ### Klasör yapısı
+
 - `domain/<modül>/`: saf iş kuralları ve tipler
 - `service/<modül>/`: API, yetki, veritabanı
 - `ui/`: Next.js arayüzü
@@ -20,6 +22,7 @@
 Modüller birbirinin tablosuna doğrudan yazmaz; servis veya olay (outbox) kullanır.
 
 ### Değişmez kurallar
+
 1. Her iş tablosunda `tenant_id`, tesise ait tabloda `property_id` vardır. RLS zorunludur.
 2. Yetki her zaman sunucuda kontrol edilir. Buton gizlemek yetki sayılmaz.
 3. Para: minor unit (kuruş) tamsayı + para birimi. Float yasak.

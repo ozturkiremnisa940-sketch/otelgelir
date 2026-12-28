@@ -117,7 +117,8 @@ export default function FbCostPage() {
           openingBaseQty: b.quantityBase,
           purchasesBaseQty: 0,
           closingBaseQty: countedQtyByItem[b.stockItemId] ?? b.quantityBase,
-          theoreticalConsumptionBaseQty: b.stockItemId === PHASE8_DEMO_DATA.stockItems[0]!.id ? 200 : 0,
+          theoreticalConsumptionBaseQty:
+            b.stockItemId === PHASE8_DEMO_DATA.stockItems[0]!.id ? 200 : 0,
           totalPoolValueMinor: b.totalValueMinor,
           totalPoolBaseQty: b.quantityBase,
           thresholdBps: 500,
@@ -237,14 +238,14 @@ export default function FbCostPage() {
             value={String(variances.filter((v) => v.thresholdExceeded).length)}
             delta="Teorik vs Fiili"
           />
-          <KpiCard
-            label="Negatif Stok Politikası"
-            value={negativePolicy}
-            delta="Tesis ayarı"
-          />
+          <KpiCard label="Negatif Stok Politikası" value={negativePolicy} delta="Tesis ayarı" />
         </div>
 
-        <div role="tablist" aria-label={t.fbCost.title} style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+        <div
+          role="tablist"
+          aria-label={t.fbCost.title}
+          style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}
+        >
           {(
             [
               ["recipes", t.fbCost.tabs.recipes],
@@ -283,9 +284,12 @@ export default function FbCostPage() {
           <>
             {activeTab === "recipes" && (
               <div className="ui-card" style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}>
-                <h2 style={{ margin: 0, fontSize: "1.1rem" }}>Reçete & Alt Reçete Versiyon Maliyeti</h2>
+                <h2 style={{ margin: 0, fontSize: "1.1rem" }}>
+                  Reçete & Alt Reçete Versiyon Maliyeti
+                </h2>
                 <p style={{ margin: 0, color: "var(--color-text-muted)" }}>
-                  Satış anındaki aktif versiyonla maliyetlenir; ana malzeme tükendiğinde öncelik sırasına göre alternatif malzemeye geçilir.
+                  Satış anındaki aktif versiyonla maliyetlenir; ana malzeme tükendiğinde öncelik
+                  sırasına göre alternatif malzemeye geçilir.
                 </p>
                 <div style={{ overflowX: "auto" }}>
                   <table className="ui-table" style={{ width: "100%" }}>
@@ -321,7 +325,14 @@ export default function FbCostPage() {
 
             {activeTab === "stock" && (
               <div className="ui-card" style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "0.5rem"
+                  }}
+                >
                   <h2 style={{ margin: 0, fontSize: "1.1rem" }}>Depo Stokları & FEFO Lot Takibi</h2>
                   <select
                     aria-label="Negatif stok politikası"
@@ -399,8 +410,17 @@ export default function FbCostPage() {
 
             {activeTab === "count" && (
               <div className="ui-card" style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
-                  <h2 style={{ margin: 0, fontSize: "1.1rem" }}>Mobil Sayım & Teorik–Fiili Sapma</h2>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "0.5rem"
+                  }}
+                >
+                  <h2 style={{ margin: 0, fontSize: "1.1rem" }}>
+                    Mobil Sayım & Teorik–Fiili Sapma
+                  </h2>
                   <button
                     type="button"
                     className="ui-btn"
@@ -468,7 +488,9 @@ export default function FbCostPage() {
 
             {activeTab === "menuMatrix" && (
               <div className="ui-card" style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}>
-                <h2 style={{ margin: 0, fontSize: "1.1rem" }}>Menü Mühendisliği Matrisi (Kârlılık × Popülerlik)</h2>
+                <h2 style={{ margin: 0, fontSize: "1.1rem" }}>
+                  Menü Mühendisliği Matrisi (Kârlılık × Popülerlik)
+                </h2>
                 <div style={{ overflowX: "auto" }}>
                   <table className="ui-table" style={{ width: "100%" }}>
                     <thead>

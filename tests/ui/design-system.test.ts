@@ -21,8 +21,18 @@ describe("Faz 3 — Tasarım Sistemi, i18n ve Biçimlendirme", () => {
     expect(en.shell.nav.uiKit).toBeTruthy();
     expect(tr.commandPalette.groups.reservation).toBeTruthy();
     expect(en.commandPalette.groups.reservation).toBeTruthy();
-    expect(Object.keys(tr.roles)).toEqual(["FRONT_DESK", "POS_CASHIER", "ACCOUNTANT", "PROPERTY_MANAGER"]);
-    expect(Object.keys(en.roles)).toEqual(["FRONT_DESK", "POS_CASHIER", "ACCOUNTANT", "PROPERTY_MANAGER"]);
+    expect(Object.keys(tr.roles)).toEqual([
+      "FRONT_DESK",
+      "POS_CASHIER",
+      "ACCOUNTANT",
+      "PROPERTY_MANAGER"
+    ]);
+    expect(Object.keys(en.roles)).toEqual([
+      "FRONT_DESK",
+      "POS_CASHIER",
+      "ACCOUNTANT",
+      "PROPERTY_MANAGER"
+    ]);
   });
 
   it("minor unit para, iş günü ve saat dilimi biçimlendiricileri doğru çalışır", () => {
@@ -35,7 +45,9 @@ describe("Faz 3 — Tasarım Sistemi, i18n ve Biçimlendirme", () => {
 
     const bDate = parseBusinessDate(PHASE3_DEMO_DATA.activeBusinessDate);
     expect(formatBusinessDate(bDate, "tr")).toContain("2026");
-    expect(formatDateTimeInTimeZone("2026-12-27T12:00:00Z", "Europe/Istanbul", "tr")).toContain("15:00");
+    expect(formatDateTimeInTimeZone("2026-12-27T12:00:00Z", "Europe/Istanbul", "tr")).toContain(
+      "15:00"
+    );
     expect(formatBpsPercent(1000, "tr")).toContain("10");
   });
 

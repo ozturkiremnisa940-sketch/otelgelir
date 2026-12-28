@@ -34,19 +34,40 @@ export function RoleMatrixTab({ locale }: RoleMatrixTabProps) {
     }
 
     return (
-      <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "0.2rem" }}>
+      <div
+        style={{
+          display: "inline-flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "0.2rem"
+        }}
+      >
         <StatusBadge tone="success" label="✓" />
         {tags.length > 0 && (
-          <span style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>{tags.join(" · ")}</span>
+          <span style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>
+            {tags.join(" · ")}
+          </span>
         )}
       </div>
     );
   };
 
   return (
-    <section aria-label={locale === "tr" ? "Görsel Rol-İzin Matrisi" : "Visual Role-Permission Matrix"}>
-      <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem", alignItems: "center" }}>
-        <span style={{ fontSize: "0.875rem", color: "var(--text-secondary)" }}>Modül Filtresi:</span>
+    <section
+      aria-label={locale === "tr" ? "Görsel Rol-İzin Matrisi" : "Visual Role-Permission Matrix"}
+    >
+      <div
+        style={{
+          display: "flex",
+          gap: "0.5rem",
+          flexWrap: "wrap",
+          marginBottom: "1rem",
+          alignItems: "center"
+        }}
+      >
+        <span style={{ fontSize: "0.875rem", color: "var(--text-secondary)" }}>
+          Modül Filtresi:
+        </span>
         <button
           type="button"
           className={`ui-btn ${moduleFilter === "ALL" ? "ui-btn-primary" : ""}`}

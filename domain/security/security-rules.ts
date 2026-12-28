@@ -70,10 +70,18 @@ export function evaluateSecurityPosture(
   readonly blockedPentestCount: number;
   readonly acceptancePassed: boolean;
 } {
-  const openCriticalThreats = threats.filter((t) => t.status === "OPEN" && t.severity === "CRITICAL").length;
-  const openHighThreats = threats.filter((t) => t.status === "OPEN" && t.severity === "HIGH").length;
-  const openCriticalPentest = pentestFindings.filter((f) => f.status === "OPEN" && f.severity === "CRITICAL").length;
-  const openHighPentest = pentestFindings.filter((f) => f.status === "OPEN" && f.severity === "HIGH").length;
+  const openCriticalThreats = threats.filter(
+    (t) => t.status === "OPEN" && t.severity === "CRITICAL"
+  ).length;
+  const openHighThreats = threats.filter(
+    (t) => t.status === "OPEN" && t.severity === "HIGH"
+  ).length;
+  const openCriticalPentest = pentestFindings.filter(
+    (f) => f.status === "OPEN" && f.severity === "CRITICAL"
+  ).length;
+  const openHighPentest = pentestFindings.filter(
+    (f) => f.status === "OPEN" && f.severity === "HIGH"
+  ).length;
 
   const openCriticalCount = openCriticalThreats + openCriticalPentest;
   const openHighCount = openHighThreats + openHighPentest;
@@ -82,7 +90,9 @@ export function evaluateSecurityPosture(
     openCriticalCount,
     openHighCount,
     mitigatedThreatCount: threats.filter((t) => t.status === "MITIGATED").length,
-    blockedPentestCount: pentestFindings.filter((f) => f.status === "BLOCKED" || f.status === "REMEDIATED").length,
+    blockedPentestCount: pentestFindings.filter(
+      (f) => f.status === "BLOCKED" || f.status === "REMEDIATED"
+    ).length,
     acceptancePassed: openCriticalCount === 0 && openHighCount === 0
   };
 }
@@ -93,7 +103,11 @@ const SECRET_PATTERNS: ReadonlyArray<{
   readonly severity: "HIGH" | "CRITICAL";
 }> = [
   { name: "AWS Access Key", regex: /AKIA[0-9A-Z]{16}/g, severity: "CRITICAL" },
-  { name: "Private Key Header", regex: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g, severity: "CRITICAL" },
+  {
+    name: "Private Key Header",
+    regex: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g,
+    severity: "CRITICAL"
+  },
   {
     name: "Postgres Credential URI",
     regex: /postgres(?:ql)?:\/\/[^:\s]+:[^@\s]{6,}@/gi,
@@ -101,7 +115,8 @@ const SECRET_PATTERNS: ReadonlyArray<{
   },
   {
     name: "Hardcoded Secret Assignment",
-    regex: /(?:AUTH_SECRET|API_SECRET|JWT_SECRET|HMAC_SECRET)\s*[:=]\s*["'](?![\s*<])[^"']{12,}["']/gi,
+    regex:
+      /(?:AUTH_SECRET|API_SECRET|JWT_SECRET|HMAC_SECRET)\s*[:=]\s*["'](?![\s*<])[^"']{12,}["']/gi,
     severity: "HIGH"
   }
 ];
@@ -159,7 +174,10 @@ export function evaluateSloCompliance(
 
   const sorted = [...latenciesMs].sort((a, b) => a - b);
   const percentile = (p: number) => {
-    const index = Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));
+    const index = Math.min(
+      sorted.length - 1,
+      Math.max(0, Math.ceil((p / 100) * sorted.length) - 1)
+    );
     return sorted[index] ?? 0;
   };
 
@@ -167,7 +185,9 @@ export function evaluateSloCompliance(
   const p95Ms = percentile(95);
   const p99Ms = percentile(99);
   const boundedFailed = Math.min(totalRequests, Math.max(0, failedRequests));
-  const availabilityPct = Number((((totalRequests - boundedFailed) / totalRequests) * 100).toFixed(3));
+  const availabilityPct = Number(
+    (((totalRequests - boundedFailed) / totalRequests) * 100).toFixed(3)
+  );
   const compliant = p95Ms < target.maxApiP95Ms && availabilityPct >= target.minAvailabilityPct;
 
   return {
@@ -194,8 +214,7 @@ export function evaluateAlerts(
   for (const rule of rules) {
     const value = observations[rule.metric];
     if (value === undefined) continue;
-    const triggered =
-      rule.comparator === "GT" ? value > rule.threshold : value < rule.threshold;
+    const triggered = rule.comparator === "GT" ? value > rule.threshold : value < rule.threshold;
     if (triggered) {
       events.push({
         ruleId: rule.id,
@@ -270,7 +289,11 @@ export function evaluateDataRetentionStatus(
   const baseline = record.lastPurgedAtUtc ?? record.nextReviewAtUtc;
   const baselineMs = Date.parse(baseline);
   const refMs = Date.parse(referenceUtc);
-  if (!Number.isNaN(baselineMs) && !Number.isNaN(refMs) && refMs >= Date.parse(record.nextReviewAtUtc)) {
+  if (
+    !Number.isNaN(baselineMs) &&
+    !Number.isNaN(refMs) &&
+    refMs >= Date.parse(record.nextReviewAtUtc)
+  ) {
     return "DUE_FOR_PURGE";
   }
   return "ACTIVE_RETENTION";

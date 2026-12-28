@@ -82,7 +82,11 @@ export function AppShell({
         {t.skipToContent}
       </a>
 
-      <aside className="app-sidebar" data-collapsed={collapsed ? "true" : "false"} aria-label="Ana Menü">
+      <aside
+        className="app-sidebar"
+        data-collapsed={collapsed ? "true" : "false"}
+        aria-label="Ana Menü"
+      >
         <div className="app-sidebar-brand">
           <Link href="/" className="app-sidebar-logo">
             <span className="app-sidebar-badge" aria-hidden="true">
@@ -124,7 +128,11 @@ export function AppShell({
       <div className="app-main-column">
         <header className="app-topbar">
           <div className="app-topbar-group">
-            <label htmlFor="property-switcher" className="sr-only" style={{ position: "absolute", left: "-9999px" }}>
+            <label
+              htmlFor="property-switcher"
+              className="sr-only"
+              style={{ position: "absolute", left: "-9999px" }}
+            >
               {t.shell.propertySwitcher}
             </label>
             <select
@@ -184,7 +192,11 @@ export function AppShell({
 
       {/* Mobil Alt Menü (<= 640px) */}
       <nav className="mobile-bottom-nav" aria-label="Mobil Gezinme">
-        <Link href="/" className="mobile-bottom-link" aria-current={pathname === "/" ? "page" : undefined}>
+        <Link
+          href="/"
+          className="mobile-bottom-link"
+          aria-current={pathname === "/" ? "page" : undefined}
+        >
           <span aria-hidden="true">⌂</span>
           <span>{t.shell.nav.home}</span>
         </Link>

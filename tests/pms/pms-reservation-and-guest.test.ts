@@ -10,7 +10,10 @@ import { InMemoryInventoryService } from "@/service/pms/inventory-service";
 import { InMemoryReservationService } from "@/service/pms/reservation-service";
 import { InMemoryIdempotencyStore } from "@/service/shared/idempotency";
 
-function makeSubject(role: keyof typeof ROLE_TEMPLATES = "TENANT_ADMIN", tenantId = PHASE2_SEED.tenants[0]!.id): AuthSubject {
+function makeSubject(
+  role: keyof typeof ROLE_TEMPLATES = "TENANT_ADMIN",
+  tenantId = PHASE2_SEED.tenants[0]!.id
+): AuthSubject {
   return {
     userId: PHASE4_DEMO_DATA.users[0]!.userId,
     tenantId,
@@ -129,7 +132,9 @@ describe("Faz 5 Rezervasyon, Misafir, Pickup, Yetki ve Audit Log", () => {
 
     // Farklı kiracı okuyamaz
     const otherTenant = makeSubject("TENANT_ADMIN", PHASE2_SEED.tenants[1]!.id);
-    expect(() => guestSvc.listGuests(otherTenant, admin.tenantId, admin.propertyId!)).toThrow(/Yetkisiz/);
+    expect(() => guestSvc.listGuests(otherTenant, admin.tenantId, admin.propertyId!)).toThrow(
+      /Yetkisiz/
+    );
 
     // Housekeeping personeli rezervasyon oluşturamaz / okuyamaz
     const hk = makeSubject("HOUSEKEEPING");

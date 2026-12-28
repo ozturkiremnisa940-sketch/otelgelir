@@ -52,33 +52,55 @@ export function LineChart({
 
   return (
     <figure className="ui-card" style={{ margin: 0 }}>
-      <figcaption style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.75rem" }}>{title}</figcaption>
+      <figcaption style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.75rem" }}>
+        {title}
+      </figcaption>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={title}
         style={{ width: "100%", height: "auto", display: "block" }}
       >
-        <line x1={padX} y1={height - padY} x2={width - padX} y2={height - padY} stroke="var(--border-subtle)" />
-        <polyline fill="none" stroke={CHART_PALETTE.primary} strokeWidth="3" strokeLinecap="round" points={polyline} />
+        <line
+          x1={padX}
+          y1={height - padY}
+          x2={width - padX}
+          y2={height - padY}
+          stroke="var(--border-subtle)"
+        />
+        <polyline
+          fill="none"
+          stroke={CHART_PALETTE.primary}
+          strokeWidth="3"
+          strokeLinecap="round"
+          points={polyline}
+        />
         {points.map((p) => (
           <g key={p.label}>
             <circle cx={p.x} cy={p.y} r="4.5" fill={CHART_PALETTE.vivid} />
-            <text
-              x={p.x}
-              y={height - 4}
-              textAnchor="middle"
-              fontSize="10"
-              fill="var(--text-muted)"
-            >
+            <text x={p.x} y={height - 4} textAnchor="middle" fontSize="10" fill="var(--text-muted)">
               {p.label}
             </text>
           </g>
         ))}
       </svg>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.78rem", color: "var(--text-secondary)", marginTop: "0.35rem" }}>
-        <span className="tabular-nums">Min: {min}{unit}</span>
-        <span className="tabular-nums">Maks: {max}{unit}</span>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          fontSize: "0.78rem",
+          color: "var(--text-secondary)",
+          marginTop: "0.35rem"
+        }}
+      >
+        <span className="tabular-nums">
+          Min: {min}
+          {unit}
+        </span>
+        <span className="tabular-nums">
+          Maks: {max}
+          {unit}
+        </span>
       </div>
     </figure>
   );
@@ -103,7 +125,9 @@ export function BarChart({
 
   return (
     <figure className="ui-card" style={{ margin: 0 }}>
-      <figcaption style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.75rem" }}>{title}</figcaption>
+      <figcaption style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.75rem" }}>
+        {title}
+      </figcaption>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
@@ -118,10 +142,23 @@ export function BarChart({
           return (
             <g key={d.label}>
               <rect x={x} y={y} width={barWidth} height={barHeight} rx="4" fill={fill} />
-              <text x={x + barWidth / 2} y={y - 4} textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">
-                {d.value}{unit}
+              <text
+                x={x + barWidth / 2}
+                y={y - 4}
+                textAnchor="middle"
+                fontSize="9.5"
+                fill="var(--text-secondary)"
+              >
+                {d.value}
+                {unit}
               </text>
-              <text x={x + barWidth / 2} y={height - 6} textAnchor="middle" fontSize="10" fill="var(--text-muted)">
+              <text
+                x={x + barWidth / 2}
+                y={height - 6}
+                textAnchor="middle"
+                fontSize="10"
+                fill="var(--text-muted)"
+              >
                 {d.label}
               </text>
             </g>
@@ -164,7 +201,9 @@ export function WaterfallChart({
 
   return (
     <figure className="ui-card" style={{ margin: 0 }}>
-      <figcaption style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.75rem" }}>{title}</figcaption>
+      <figcaption style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.75rem" }}>
+        {title}
+      </figcaption>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
@@ -185,10 +224,22 @@ export function WaterfallChart({
           return (
             <g key={c.label}>
               <rect x={x} y={top} width={barW} height={h} rx="4" fill={fill} />
-              <text x={x + barW / 2} y={top - 4} textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">
+              <text
+                x={x + barW / 2}
+                y={top - 4}
+                textAnchor="middle"
+                fontSize="9.5"
+                fill="var(--text-secondary)"
+              >
                 {c.delta >= 0 && !c.isTotal ? `+${c.delta}` : c.delta}
               </text>
-              <text x={x + barW / 2} y={height - 6} textAnchor="middle" fontSize="9.5" fill="var(--text-muted)">
+              <text
+                x={x + barW / 2}
+                y={height - 6}
+                textAnchor="middle"
+                fontSize="9.5"
+                fill="var(--text-muted)"
+              >
                 {c.label}
               </text>
             </g>
@@ -230,7 +281,9 @@ export function HeatmapChart({
 
   return (
     <figure className="ui-card" style={{ margin: 0 }}>
-      <figcaption style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.75rem" }}>{title}</figcaption>
+      <figcaption style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.75rem" }}>
+        {title}
+      </figcaption>
       <div style={{ overflowX: "auto" }}>
         <table className="ui-table" aria-label={title}>
           <thead>

@@ -4,11 +4,11 @@
 
 Uygulama `APP_ENV` değişkeni üzerinden üç ayrı çalışma profiline ayrılır (`service/shared/env.ts`):
 
-| Ortam | `APP_ENV` | Veritabanı | Dış Entegrasyonlar | Güvenlik Kuralı |
-|---|---|---|---|---|
-| **Geliştirme (`dev`)** | `development` | Yerel Docker PostgreSQL | Simülatör adaptörleri | Varsayılan yerel `.env` izinli |
-| **Ön-Yayın (`staging`)** | `staging` | İzole Staging PostgreSQL | Sandbox / Simülatör | `DATABASE_URL` ve güçlü `AUTH_SECRET` zorunlu |
-| **Üretim (`prod`)** | `production` | Yönetilen Prod PostgreSQL | Canlı sağlayıcılar | `DATABASE_URL` ve güçlü `AUTH_SECRET` zorunlu; kişisel veri loglanmaz |
+| Ortam                    | `APP_ENV`     | Veritabanı                | Dış Entegrasyonlar    | Güvenlik Kuralı                                                       |
+| ------------------------ | ------------- | ------------------------- | --------------------- | --------------------------------------------------------------------- |
+| **Geliştirme (`dev`)**   | `development` | Yerel Docker PostgreSQL   | Simülatör adaptörleri | Varsayılan yerel `.env` izinli                                        |
+| **Ön-Yayın (`staging`)** | `staging`     | İzole Staging PostgreSQL  | Sandbox / Simülatör   | `DATABASE_URL` ve güçlü `AUTH_SECRET` zorunlu                         |
+| **Üretim (`prod`)**      | `production`  | Yönetilen Prod PostgreSQL | Canlı sağlayıcılar    | `DATABASE_URL` ve güçlü `AUTH_SECRET` zorunlu; kişisel veri loglanmaz |
 
 > Secrets (`.env`, `.env.local`, `.env.production`) `.gitignore` ile engellenmiştir ve asla repoya girmez.
 

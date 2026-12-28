@@ -330,16 +330,20 @@ export const ROLE_ONBOARDING_GUIDES: readonly RoleOnboardingGuide[] = [
         stepNumber: 1,
         titleTr: "Net Kâr Köprüsünü İncele",
         titleEn: "Inspect Net Profit Bridge",
-        descriptionTr: "Sabah açılışında bugünkü ciro, GOP ve kaçak radarı uyarılarını tek ekranda görün.",
-        descriptionEn: "Review daily revenue, GOP and leak radar alerts in one view at morning standup.",
+        descriptionTr:
+          "Sabah açılışında bugünkü ciro, GOP ve kaçak radarı uyarılarını tek ekranda görün.",
+        descriptionEn:
+          "Review daily revenue, GOP and leak radar alerts in one view at morning standup.",
         targetRoute: "/dashboard"
       },
       {
         stepNumber: 2,
         titleTr: "Bekleyen Onayları Karara Bağla",
         titleEn: "Resolve Pending Approvals",
-        descriptionTr: "Fiyat değişikliği, iade ve stok sapma onaylarını 2 tıkla onaylayın veya reddedin.",
-        descriptionEn: "Approve or reject rate overrides, refunds and variance requests in 2 clicks.",
+        descriptionTr:
+          "Fiyat değişikliği, iade ve stok sapma onaylarını 2 tıkla onaylayın veya reddedin.",
+        descriptionEn:
+          "Approve or reject rate overrides, refunds and variance requests in 2 clicks.",
         targetRoute: "/admin"
       },
       {
@@ -372,7 +376,8 @@ export const ROLE_ONBOARDING_GUIDES: readonly RoleOnboardingGuide[] = [
         stepNumber: 1,
         titleTr: "Geliş/Gidiş ve Oda Takvimi",
         titleEn: "Arrivals/Departures & Tape Chart",
-        descriptionTr: "Bugün gelecek misafirleri filtreleyin, oda atamasını sürükle-bırak veya klavyeyle yapın.",
+        descriptionTr:
+          "Bugün gelecek misafirleri filtreleyin, oda atamasını sürükle-bırak veya klavyeyle yapın.",
         descriptionEn: "Filter today's arrivals and assign rooms via drag-and-drop or keyboard.",
         targetRoute: "/pms"
       },
@@ -430,7 +435,8 @@ export const ROLE_ONBOARDING_GUIDES: readonly RoleOnboardingGuide[] = [
         stepNumber: 3,
         titleTr: "Kör Sayım ve Sapma Takibi",
         titleEn: "Blind Count & Variance Tracking",
-        descriptionTr: "Depo sayımını sistem miktarını görmeden girin; farklar otomatik raporlanır.",
+        descriptionTr:
+          "Depo sayımını sistem miktarını görmeden girin; farklar otomatik raporlanır.",
         descriptionEn: "Enter physical count without seeing system stock; variances auto-report.",
         targetRoute: "/fb-cost"
       }
@@ -456,7 +462,8 @@ export const ROLE_ONBOARDING_GUIDES: readonly RoleOnboardingGuide[] = [
         stepNumber: 1,
         titleTr: "Mobil Görev Listesi",
         titleEn: "Mobile Task Board",
-        descriptionTr: "Öncelikli çıkış (checkout) odalarını üstte görün ve tek dokunuşla 'Temiz' işaretleyin.",
+        descriptionTr:
+          "Öncelikli çıkış (checkout) odalarını üstte görün ve tek dokunuşla 'Temiz' işaretleyin.",
         descriptionEn: "See priority checkout rooms at top and mark 'Clean' in one tap.",
         targetRoute: "/front-desk"
       },
@@ -528,7 +535,8 @@ export const ROLE_ONBOARDING_GUIDES: readonly RoleOnboardingGuide[] = [
         stepNumber: 2,
         titleTr: "Güvenlik ve Yedekleme Tatbikatı",
         titleEn: "Security & Restore Drill",
-        descriptionTr: "MFA zorunluluğunu, anahtar döndürmeyi ve RPO/RTO tatbikat raporunu doğrulayın.",
+        descriptionTr:
+          "MFA zorunluluğunu, anahtar döndürmeyi ve RPO/RTO tatbikat raporunu doğrulayın.",
         descriptionEn: "Verify MFA enforcement, key rotation and RPO/RTO drill reports.",
         targetRoute: "/security"
       }
@@ -595,7 +603,9 @@ export function calculateRoi(inputs: RoiInputs): RoiResult {
   // RMS yalnızca KURUMSAL pakette %6, PRO'da kanal fiyat uyumu ile %2, TEMEL'de %0
   const revparUpliftBps =
     inputs.selectedPackage === "KURUMSAL" ? 600 : inputs.selectedPackage === "PRO" ? 200 : 0;
-  const monthlyRmsRevParGainMinor = Math.round((monthlyRoomRevenueMinor * revparUpliftBps) / 10_000);
+  const monthlyRmsRevParGainMinor = Math.round(
+    (monthlyRoomRevenueMinor * revparUpliftBps) / 10_000
+  );
 
   // F&B fire tasarrufu: PRO ve KURUMSAL'da mevcut firenin %35'i kurtarılır
   const hasFb = inputs.selectedPackage === "PRO" || inputs.selectedPackage === "KURUMSAL";
@@ -663,8 +673,7 @@ export function comparePilotMeasurement(
     revparChangeMinor: current.revparMinor - baseline.revparMinor,
     closeDurationSavedMinutes:
       baseline.monthCloseDurationMinutes - current.monthCloseDurationMinutes,
-    parallelRunReadyForCutover:
-      current.parallelRunMatchRateBps >= 9950 && current.rollbackPlanReady
+    parallelRunReadyForCutover: current.parallelRunMatchRateBps >= 9950 && current.rollbackPlanReady
   };
 }
 
@@ -723,7 +732,5 @@ export function generateTwelveMonthDemoSeries(
 }
 
 export function getRoleGuide(roleCode: OnboardingRoleCode): RoleOnboardingGuide {
-  return (
-    ROLE_ONBOARDING_GUIDES.find((g) => g.roleCode === roleCode) ?? ROLE_ONBOARDING_GUIDES[0]!
-  );
+  return ROLE_ONBOARDING_GUIDES.find((g) => g.roleCode === roleCode) ?? ROLE_ONBOARDING_GUIDES[0]!;
 }

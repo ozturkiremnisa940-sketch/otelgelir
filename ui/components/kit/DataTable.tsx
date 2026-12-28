@@ -84,14 +84,20 @@ export function DataTable<T>({
               {columns.map((col) => {
                 const isSorted = sortKey === col.key;
                 return (
-                  <th key={col.key} scope="col" style={col.numeric ? { textAlign: "right" } : undefined}>
+                  <th
+                    key={col.key}
+                    scope="col"
+                    style={col.numeric ? { textAlign: "right" } : undefined}
+                  >
                     {col.sortValue ? (
                       <button
                         type="button"
                         className="ui-btn ui-btn-ghost"
                         style={{ padding: "0.25rem 0.4rem", minHeight: "36px", fontWeight: 700 }}
                         onClick={() => toggleSort(col.key)}
-                        aria-sort={isSorted ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
+                        aria-sort={
+                          isSorted ? (sortDir === "asc" ? "ascending" : "descending") : "none"
+                        }
                       >
                         {col.header} {isSorted ? (sortDir === "asc" ? "↑" : "↓") : "↕"}
                       </button>
@@ -139,7 +145,10 @@ export function DataTable<T>({
             flexWrap: "wrap"
           }}
         >
-          <span className="tabular-nums" style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
+          <span
+            className="tabular-nums"
+            style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}
+          >
             {t.components.pageInfo} {safePage + 1} / {totalPages}
           </span>
           <div style={{ display: "flex", gap: "0.5rem" }}>

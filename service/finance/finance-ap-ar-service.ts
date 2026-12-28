@@ -281,7 +281,11 @@ export class InMemoryFinanceApArService {
     this.assertScope(subject, input.tenantId, input.propertyId);
 
     const existing = this.paymentOrders.get(input.paymentOrderId);
-    if (!existing || existing.tenantId !== input.tenantId || existing.propertyId !== input.propertyId) {
+    if (
+      !existing ||
+      existing.tenantId !== input.tenantId ||
+      existing.propertyId !== input.propertyId
+    ) {
       throw new Error("Ödeme emri bulunamadı");
     }
 

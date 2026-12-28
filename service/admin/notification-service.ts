@@ -1,4 +1,8 @@
-import type { NotificationChannel, NotificationItem, NotificationPriority } from "@/domain/admin/types";
+import type {
+  NotificationChannel,
+  NotificationItem,
+  NotificationPriority
+} from "@/domain/admin/types";
 import { assertCan, type AuthSubject } from "@/domain/rbac/can";
 import { PERMISSIONS } from "@/domain/rbac/permissions";
 import type { UUID } from "@/domain/shared/types";
@@ -76,7 +80,12 @@ export class InMemoryNotificationService {
     });
   }
 
-  markAsRead(subject: AuthSubject, tenantId: UUID, notificationId: UUID, now = new Date()): NotificationItem {
+  markAsRead(
+    subject: AuthSubject,
+    tenantId: UUID,
+    notificationId: UUID,
+    now = new Date()
+  ): NotificationItem {
     assertCan(subject, PERMISSIONS.ADMIN_NOTIFICATION_READ, { tenantId });
 
     const list = this.itemsByTenant.get(tenantId) ?? [];

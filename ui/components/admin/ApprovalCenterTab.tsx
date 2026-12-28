@@ -5,7 +5,15 @@ import { APPROVAL_TYPE_LABELS } from "@/domain/admin/approval";
 import type { ApprovalRequest, ApprovalStatus, ApprovalType } from "@/domain/admin/types";
 import { formatMoney } from "@/ui/i18n/format";
 import { getMessages, type Locale } from "@/ui/i18n/messages";
-import { DataTable, FilterBar, ReasonDialog, StatusBadge, useToast, type BadgeTone, type TableColumn } from "@/ui/components/kit";
+import {
+  DataTable,
+  FilterBar,
+  ReasonDialog,
+  StatusBadge,
+  useToast,
+  type BadgeTone,
+  type TableColumn
+} from "@/ui/components/kit";
 
 interface ApprovalCenterTabProps {
   readonly approvals: readonly ApprovalRequest[];
@@ -36,14 +44,20 @@ export function ApprovalCenterTab({
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [typeFilter, setTypeFilter] = useState<string>("ALL");
-  const [decisionTarget, setDecisionTarget] = useState<{ req: ApprovalRequest; decision: "APPROVE" | "REJECT" } | null>(null);
+  const [decisionTarget, setDecisionTarget] = useState<{
+    req: ApprovalRequest;
+    decision: "APPROVE" | "REJECT";
+  } | null>(null);
 
   const filtered = approvals.filter((a) => {
     if (statusFilter !== "ALL" && a.status !== statusFilter) return false;
     if (typeFilter !== "ALL" && a.type !== typeFilter) return false;
     if (search.trim()) {
       const q = search.toLowerCase();
-      if (!`${a.title} ${a.description} ${a.requesterName} ${a.resourceId}`.toLowerCase().includes(q)) return false;
+      if (
+        !`${a.title} ${a.description} ${a.requesterName} ${a.resourceId}`.toLowerCase().includes(q)
+      )
+        return false;
     }
     return true;
   });
@@ -75,7 +89,9 @@ export function ApprovalCenterTab({
       sortValue: (r) => r.amountMinor ?? 0,
       render: (r) =>
         r.amountMinor !== null ? (
-          <span className="tabular-nums">{formatMoney({ amountMinor: r.amountMinor, currency: r.currency }, locale)}</span>
+          <span className="tabular-nums">
+            {formatMoney({ amountMinor: r.amountMinor, currency: r.currency }, locale)}
+          </span>
         ) : (
           "—"
         )
@@ -134,7 +150,11 @@ export function ApprovalCenterTab({
             </button>
           );
         }
-        return <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>{r.decisionReason ?? "—"}</span>;
+        return (
+          <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+            {r.decisionReason ?? "—"}
+          </span>
+        );
       }
     }
   ];
@@ -142,7 +162,16 @@ export function ApprovalCenterTab({
   return (
     <section aria-label={t.tabs.approvals}>
       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "0.75rem" }}>
-        {(["ALL", "PRICE_CHANGE", "FOLIO_OVERRIDE", "REFUND", "INVENTORY_VARIANCE", "PAYMENT"] as const).map((tp) => (
+        {(
+          [
+            "ALL",
+            "PRICE_CHANGE",
+            "FOLIO_OVERRIDE",
+            "REFUND",
+            "INVENTORY_VARIANCE",
+            "PAYMENT"
+          ] as const
+        ).map((tp) => (
           <button
             key={tp}
             type="button"

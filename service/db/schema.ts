@@ -524,9 +524,7 @@ export const outboxEvents = pgTable(
     attempts: integer("attempts").notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
   },
-  (t) => [
-    index("idx_outbox_tenant_unpublished").on(t.tenantId, t.publishedAt, t.createdAt)
-  ]
+  (t) => [index("idx_outbox_tenant_unpublished").on(t.tenantId, t.publishedAt, t.createdAt)]
 );
 
 /**
@@ -662,7 +660,9 @@ export const tenantSubscriptions = pgTable(
       .notNull()
       .references(() => tenants.id, { onDelete: "restrict" }),
     plan: text("plan").notNull().default("PRO"),
-    enabledModules: jsonb("enabled_modules").notNull().default(["pms", "pos", "finance", "dashboard", "admin"]),
+    enabledModules: jsonb("enabled_modules")
+      .notNull()
+      .default(["pms", "pos", "finance", "dashboard", "admin"]),
     isActive: boolean("is_active").notNull().default(true),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
     version: integer("version").notNull().default(1)
@@ -952,7 +952,12 @@ export const reservations = pgTable(
       name: "fk_reservations_tenant_property"
     }),
     uniqueIndex("uq_reservations_tenant_confirmation").on(t.tenantId, t.confirmationCode),
-    index("idx_reservations_tenant_prop_dates").on(t.tenantId, t.propertyId, t.checkInDate, t.checkOutDate)
+    index("idx_reservations_tenant_prop_dates").on(
+      t.tenantId,
+      t.propertyId,
+      t.checkInDate,
+      t.checkOutDate
+    )
   ]
 );
 
@@ -1612,7 +1617,12 @@ export const fbWarehouseBalances = pgTable(
       foreignColumns: [properties.tenantId, properties.id],
       name: "fk_fb_warehouse_balances_tenant_property"
     }),
-    uniqueIndex("uq_fb_warehouse_balance").on(t.tenantId, t.propertyId, t.warehouseId, t.stockItemId)
+    uniqueIndex("uq_fb_warehouse_balance").on(
+      t.tenantId,
+      t.propertyId,
+      t.warehouseId,
+      t.stockItemId
+    )
   ]
 );
 
@@ -1638,7 +1648,13 @@ export const fbStockLots = pgTable(
       foreignColumns: [properties.tenantId, properties.id],
       name: "fk_fb_stock_lots_tenant_property"
     }),
-    index("idx_fb_stock_lots_fefo").on(t.tenantId, t.propertyId, t.warehouseId, t.stockItemId, t.expiryDate)
+    index("idx_fb_stock_lots_fefo").on(
+      t.tenantId,
+      t.propertyId,
+      t.warehouseId,
+      t.stockItemId,
+      t.expiryDate
+    )
   ]
 );
 
@@ -2209,7 +2225,13 @@ export const finBudgetLines = pgTable(
       foreignColumns: [properties.tenantId, properties.id],
       name: "fk_fin_budget_tenant_property"
     }),
-    uniqueIndex("uq_fin_budget_line").on(t.tenantId, t.propertyId, t.periodId, t.costCenterId, t.accountCode)
+    uniqueIndex("uq_fin_budget_line").on(
+      t.tenantId,
+      t.propertyId,
+      t.periodId,
+      t.costCenterId,
+      t.accountCode
+    )
   ]
 );
 
@@ -3152,7 +3174,9 @@ export const securityIncidents = pgTable(
     severity: text("severity").notNull(),
     status: text("status").notNull(),
     detectedAtUtc: timestamp("detected_at_utc", { withTimezone: true }).notNull(),
-    kvkkBreachNotificationRequired: boolean("kvkk_breach_notification_required").notNull().default(false),
+    kvkkBreachNotificationRequired: boolean("kvkk_breach_notification_required")
+      .notNull()
+      .default(false),
     kvkkDeadlineUtc: timestamp("kvkk_deadline_utc", { withTimezone: true }),
     kvkkNotifiedAtUtc: timestamp("kvkk_notified_at_utc", { withTimezone: true }),
     containmentNotes: text("containment_notes").notNull().default(""),

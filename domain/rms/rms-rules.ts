@@ -343,8 +343,9 @@ export function evaluatePriceRecommendation(params: {
   // 2. Öncelikli tek kural seçimi (toplanmaz!)
   const sortedRules = [...rules].sort((a, b) => a.priority - b.priority);
   const matchedRule =
-    sortedRules.find((r) => matchesRule(r, daysToArrival, kpi.occupancyBps, snapshot.netPickup3h)) ??
-    null;
+    sortedRules.find((r) =>
+      matchesRule(r, daysToArrival, kpi.occupancyBps, snapshot.netPickup3h)
+    ) ?? null;
 
   if (!matchedRule) {
     const clampedNoRule = Math.min(
@@ -392,7 +393,9 @@ export function evaluatePriceRecommendation(params: {
   }
 
   // Ham yeni fiyat + adım (step) hizalama
-  const rawTargetRate = Math.round((snapshot.currentRateMinor * (10_000 + appliedChangeBps)) / 10_000);
+  const rawTargetRate = Math.round(
+    (snapshot.currentRateMinor * (10_000 + appliedChangeBps)) / 10_000
+  );
   const step = Math.max(1, guardrails.stepIncrementMinor);
   const steppedRate = Math.round(rawTargetRate / step) * step;
 
@@ -406,8 +409,7 @@ export function evaluatePriceRecommendation(params: {
   const finalRate = Math.min(effectiveMaxRateMinor, Math.max(effectiveMinRateMinor, roundedRate));
 
   const remainingRooms = Math.max(0, snapshot.sellableRooms - snapshot.soldRooms);
-  const estimatedDailyRevenueImpactMinor =
-    (finalRate - snapshot.currentRateMinor) * remainingRooms;
+  const estimatedDailyRevenueImpactMinor = (finalRate - snapshot.currentRateMinor) * remainingRooms;
 
   return {
     recommendedRateMinor: finalRate,

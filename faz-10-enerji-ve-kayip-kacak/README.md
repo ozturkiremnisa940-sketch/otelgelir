@@ -18,6 +18,7 @@
 **Kabul:** Simüle su kaçağı yakalanıyor ve görev açılıyor; yüksek dolulukta yanlış alarm üretmiyor.
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

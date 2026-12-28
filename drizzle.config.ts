@@ -5,7 +5,8 @@ export default defineConfig({
   out: "./service/db/migrations",
   dialect: "postgresql",
   dbCredentials: {
-    url: process.env.DATABASE_URL ?? "postgresql://otel:otel_dev_password@localhost:5432/otel_platform"
+    url:
+      process.env.DATABASE_URL ?? "postgresql://otel:otel_dev_password@localhost:5432/otel_platform"
   },
   strict: true,
   verbose: true

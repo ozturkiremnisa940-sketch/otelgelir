@@ -1,7 +1,4 @@
-import type {
-  OutboundSyncPayload,
-  ReconciliationSnapshotState
-} from "@/domain/channels/types";
+import type { OutboundSyncPayload, ReconciliationSnapshotState } from "@/domain/channels/types";
 import type { BusinessDate } from "@/domain/shared/business-date";
 import type { CurrencyCode } from "@/domain/shared/money";
 
@@ -26,7 +23,11 @@ export interface ChannelAdapter {
     ratePlanCode: string,
     businessDate: BusinessDate
   ): Promise<ReconciliationSnapshotState | null>;
-  healthCheck(): Promise<{ readonly ok: boolean; readonly latencyMs: number; readonly message: string }>;
+  healthCheck(): Promise<{
+    readonly ok: boolean;
+    readonly latencyMs: number;
+    readonly message: string;
+  }>;
 }
 
 /**

@@ -136,7 +136,11 @@ describe("Faz 15: Pilot, Demo ve Pazarlama", () => {
 
   it("pilot başlangıç ölçümü, paralel çalışma mutabakatı, geri dönüş planı ve rol rehberi çalışır", async () => {
     const audit = new InMemoryAuditStore();
-    const service = new InMemoryPilotDemoService(audit, new InMemoryIdempotencyStore(), PHASE15_DEMO_DATA);
+    const service = new InMemoryPilotDemoService(
+      audit,
+      new InMemoryIdempotencyStore(),
+      PHASE15_DEMO_DATA
+    );
 
     const deltaResult = service.getPilotDelta(managerActorA, propA1);
     expect(deltaResult).not.toBeNull();
@@ -175,7 +179,11 @@ describe("Faz 15: Pilot, Demo ve Pazarlama", () => {
 
   it("pilot geri bildirimi ve demo talebi audit log'a yazılır ve kiracılar arası izole edilir", async () => {
     const audit = new InMemoryAuditStore();
-    const service = new InMemoryPilotDemoService(audit, new InMemoryIdempotencyStore(), PHASE15_DEMO_DATA);
+    const service = new InMemoryPilotDemoService(
+      audit,
+      new InMemoryIdempotencyStore(),
+      PHASE15_DEMO_DATA
+    );
 
     const lead = await service.createDemoLead(adminActorA, {
       propertyId: propA1,

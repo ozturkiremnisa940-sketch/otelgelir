@@ -8,7 +8,11 @@ import { InMemoryApprovalService } from "@/service/admin/approval-service";
 import { InMemoryNotificationService } from "@/service/admin/notification-service";
 import { InMemoryPropertySetupService } from "@/service/admin/property-setup-service";
 import { InMemoryPlatformService } from "@/service/admin/platform-service";
-import { diffAuditStates, exportAuditLogsCsv, queryAuditLogs } from "@/service/admin/audit-query-service";
+import {
+  diffAuditStates,
+  exportAuditLogsCsv,
+  queryAuditLogs
+} from "@/service/admin/audit-query-service";
 
 function makeSubject(overrides: Partial<AuthSubject> = {}): AuthSubject {
   const tenantId = PHASE2_SEED.tenants[0]!.id;
@@ -88,7 +92,12 @@ describe("Faz 4 Servisler: Yetki, Tenant İzolasyonu ve Audit Log", () => {
         frontDesk,
         admin.tenantId,
         PHASE4_DEMO_DATA.approvals[0]!.id,
-        { approverUserId: frontDesk.userId, approverName: "Mehmet", decision: "APPROVE", reason: "Yetkisiz deneme" },
+        {
+          approverUserId: frontDesk.userId,
+          approverName: "Mehmet",
+          decision: "APPROVE",
+          reason: "Yetkisiz deneme"
+        },
         META
       )
     ).toThrow(/Yetkisiz/);
@@ -98,7 +107,12 @@ describe("Faz 4 Servisler: Yetki, Tenant İzolasyonu ve Audit Log", () => {
       admin,
       admin.tenantId,
       PHASE4_DEMO_DATA.approvals[0]!.id,
-      { approverUserId: admin.userId, approverName: "Ayşe Yılmaz", decision: "APPROVE", reason: "Yılbaşı fiyatı uygun." },
+      {
+        approverUserId: admin.userId,
+        approverName: "Ayşe Yılmaz",
+        decision: "APPROVE",
+        reason: "Yılbaşı fiyatı uygun."
+      },
       META
     );
     expect(approved.status).toBe("APPROVED");
@@ -107,10 +121,16 @@ describe("Faz 4 Servisler: Yetki, Tenant İzolasyonu ve Audit Log", () => {
     expect(applied.status).toBe("APPLIED");
 
     // Audit sorgu, diff ve CSV
-    const found = queryAuditLogs(admin, admin.tenantId, audit, { action: "admin.approval.approved" });
+    const found = queryAuditLogs(admin, admin.tenantId, audit, {
+      action: "admin.approval.approved"
+    });
     expect(found.length).toBe(1);
     const diffs = diffAuditStates(found[0]!.beforeState, found[0]!.afterState);
-    expect(diffs.some((d) => d.field === "status" && d.beforeValue === "PENDING" && d.afterValue === "APPROVED")).toBe(true);
+    expect(
+      diffs.some(
+        (d) => d.field === "status" && d.beforeValue === "PENDING" && d.afterValue === "APPROVED"
+      )
+    ).toBe(true);
 
     const csv = exportAuditLogsCsv(admin, admin.tenantId, audit);
     expect(csv).toContain("admin.approval.approved");
@@ -137,7 +157,11 @@ describe("Faz 4 Servisler: Yetki, Tenant İzolasyonu ve Audit Log", () => {
       admin,
       admin.tenantId,
       admin.propertyId!,
-      { propertyId: "11000000-0000-4000-8000-000000000055", propertyCode: "BOD-YAS", propertyName: "Anadolu Bodrum" },
+      {
+        propertyId: "11000000-0000-4000-8000-000000000055",
+        propertyCode: "BOD-YAS",
+        propertyName: "Anadolu Bodrum"
+      },
       META
     );
     expect(cloned.propertyCode).toBe("BOD-YAS");
@@ -154,7 +178,10 @@ describe("Faz 4 Servisler: Yetki, Tenant İzolasyonu ve Audit Log", () => {
 
     const platformSvc = new InMemoryPlatformService(audit);
     platformSvc.seed(PHASE4_DEMO_DATA.platformSubscriptions);
-    const platformActor = { platformAdminId: "99000000-0000-4000-8000-000000000001", isPlatformAdmin: true as const };
+    const platformActor = {
+      platformAdminId: "99000000-0000-4000-8000-000000000001",
+      isPlatformAdmin: true as const
+    };
 
     const newTenant = platformSvc.createTenant(
       platformActor,

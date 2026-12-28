@@ -30,7 +30,12 @@ export function RoleHome() {
   const [reasonOpen, setReasonOpen] = useState(false);
 
   const columns: readonly TableColumn<DemoReservationRow>[] = [
-    { key: "code", header: "Kod", sortValue: (r) => r.code, render: (r) => <strong>{r.code}</strong> },
+    {
+      key: "code",
+      header: "Kod",
+      sortValue: (r) => r.code,
+      render: (r) => <strong>{r.code}</strong>
+    },
     { key: "guest", header: "Misafir", sortValue: (r) => r.guestName, render: (r) => r.guestName },
     { key: "room", header: "Oda", sortValue: (r) => r.roomNumber, render: (r) => r.roomNumber },
     {
@@ -80,7 +85,11 @@ export function RoleHome() {
           </p>
         </div>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }} role="tablist" aria-label="Rol Yerleşimi">
+        <div
+          style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}
+          role="tablist"
+          aria-label="Rol Yerleşimi"
+        >
           {(["FRONT_DESK", "POS_CASHIER", "ACCOUNTANT", "PROPERTY_MANAGER"] as const).map((r) => (
             <button
               key={r}
@@ -114,9 +123,27 @@ export function RoleHome() {
             featured
             locale={locale}
           />
-          <KpiCard title="Bugün Giriş" value="14" delta="3 VIP" deltaDirection="up" locale={locale} />
-          <KpiCard title="Bugün Çıkış" value="11" delta="2 Bakiye" deltaDirection="down" locale={locale} />
-          <KpiCard title="Temiz / Hazır Oda" value="44 / 60" delta="6 Kirli" deltaDirection="flat" locale={locale} />
+          <KpiCard
+            title="Bugün Giriş"
+            value="14"
+            delta="3 VIP"
+            deltaDirection="up"
+            locale={locale}
+          />
+          <KpiCard
+            title="Bugün Çıkış"
+            value="11"
+            delta="2 Bakiye"
+            deltaDirection="down"
+            locale={locale}
+          />
+          <KpiCard
+            title="Temiz / Hazır Oda"
+            value="44 / 60"
+            delta="6 Kirli"
+            deltaDirection="flat"
+            locale={locale}
+          />
         </section>
       )}
 
@@ -131,9 +158,25 @@ export function RoleHome() {
             featured
             locale={locale}
           />
-          <KpiCard title="Günlük F&B Ciro" value={formatCurrencyForLocale(createMoney(4820000, "TRY"), locale)} locale={locale} />
-          <KpiCard title="Teorik–Fiili Sapma" value="%1.8" delta="Eşik %2.5" deltaDirection="up" locale={locale} />
-          <KpiCard title="Bekleyen Mutfak Fişi" value="7" delta="Ort. 11 dk" deltaDirection="flat" locale={locale} />
+          <KpiCard
+            title="Günlük F&B Ciro"
+            value={formatCurrencyForLocale(createMoney(4820000, "TRY"), locale)}
+            locale={locale}
+          />
+          <KpiCard
+            title="Teorik–Fiili Sapma"
+            value="%1.8"
+            delta="Eşik %2.5"
+            deltaDirection="up"
+            locale={locale}
+          />
+          <KpiCard
+            title="Bekleyen Mutfak Fişi"
+            value="7"
+            delta="Ort. 11 dk"
+            deltaDirection="flat"
+            locale={locale}
+          />
         </section>
       )}
 
@@ -147,9 +190,25 @@ export function RoleHome() {
             featured
             locale={locale}
           />
-          <KpiCard title="Açık Folio Bakiyesi" value={formatCurrencyForLocale(createMoney(610000, "TRY"), locale)} locale={locale} />
-          <KpiCard title="Mutabakat Durumu" value="3 / 3" delta="Tamam" deltaDirection="up" locale={locale} />
-          <KpiCard title="Gece Denetimi" value="Hazır" delta="00:00 bekleniyor" deltaDirection="flat" locale={locale} />
+          <KpiCard
+            title="Açık Folio Bakiyesi"
+            value={formatCurrencyForLocale(createMoney(610000, "TRY"), locale)}
+            locale={locale}
+          />
+          <KpiCard
+            title="Mutabakat Durumu"
+            value="3 / 3"
+            delta="Tamam"
+            deltaDirection="up"
+            locale={locale}
+          />
+          <KpiCard
+            title="Gece Denetimi"
+            value="Hazır"
+            delta="00:00 bekleniyor"
+            deltaDirection="flat"
+            locale={locale}
+          />
         </section>
       )}
 
@@ -173,17 +232,41 @@ export function RoleHome() {
             formula="Oda Geliri / Satılan Oda"
             locale={locale}
           />
-          <KpiCard title="Doluluk (OCC)" value="%83.3" delta="+4.2%" deltaDirection="up" locale={locale} />
-          <KpiCard title="F&B Maliyet Oranı" value="%28.4" delta="-0.9%" deltaDirection="up" locale={locale} />
+          <KpiCard
+            title="Doluluk (OCC)"
+            value="%83.3"
+            delta="+4.2%"
+            deltaDirection="up"
+            locale={locale}
+          />
+          <KpiCard
+            title="F&B Maliyet Oranı"
+            value="%28.4"
+            delta="-0.9%"
+            deltaDirection="up"
+            locale={locale}
+          />
         </section>
       )}
 
       {/* Rol Bazlı Ana Çalışma Alanı */}
       <div className="ui-grid-2">
         <section className="ui-card">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem", gap: "0.5rem" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: "0.75rem",
+              gap: "0.5rem"
+            }}
+          >
             <h2 style={{ margin: 0, fontSize: "1.05rem" }}>Aktif Operasyon Listesi</h2>
-            <button type="button" className="ui-btn ui-btn-energy" onClick={() => setReasonOpen(true)}>
+            <button
+              type="button"
+              className="ui-btn ui-btn-energy"
+              onClick={() => setReasonOpen(true)}
+            >
               Gerekçeli İşlem Testi
             </button>
           </div>
@@ -280,7 +363,9 @@ export function RoleHome() {
       <SidePanel
         open={selectedRes !== null}
         title={selectedRes ? `${selectedRes.code} — ${selectedRes.guestName}` : ""}
-        subtitle={selectedRes ? `Oda ${selectedRes.roomNumber} • ${selectedRes.nights} gece` : undefined}
+        subtitle={
+          selectedRes ? `Oda ${selectedRes.roomNumber} • ${selectedRes.nights} gece` : undefined
+        }
         onClose={() => setSelectedRes(null)}
         locale={locale}
       >
@@ -288,7 +373,13 @@ export function RoleHome() {
           <div style={{ display: "grid", gap: "0.75rem" }}>
             <StatusBadge tone="info" label={selectedRes.status} />
             <p className="tabular-nums" style={{ margin: 0 }}>
-              Bakiye: <strong>{formatCurrencyForLocale(createMoney(selectedRes.balanceMinor, selectedRes.currency), locale)}</strong>
+              Bakiye:{" "}
+              <strong>
+                {formatCurrencyForLocale(
+                  createMoney(selectedRes.balanceMinor, selectedRes.currency),
+                  locale
+                )}
+              </strong>
             </p>
             <button
               type="button"

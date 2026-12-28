@@ -81,8 +81,10 @@ export function previewCsvImport(kind: CsvImportKind, csvText: string): CsvImpor
 
       if (!roomNumber) errors.push("Oda numarası zorunludur.");
       if (!roomTypeCode) errors.push("Oda tipi kodu zorunludur.");
-      if (!Number.isInteger(floorNum) || floorNum < 0) errors.push("Kat bilgisi 0 veya pozitif tamsayı olmalıdır.");
-      if (roomNumber && seenKeys.has(roomNumber)) errors.push(`Tekrar eden oda numarası: ${roomNumber}`);
+      if (!Number.isInteger(floorNum) || floorNum < 0)
+        errors.push("Kat bilgisi 0 veya pozitif tamsayı olmalıdır.");
+      if (roomNumber && seenKeys.has(roomNumber))
+        errors.push(`Tekrar eden oda numarası: ${roomNumber}`);
       if (roomNumber) seenKeys.add(roomNumber);
 
       if (errors.length === 0) {
@@ -114,11 +116,13 @@ export function previewCsvImport(kind: CsvImportKind, csvText: string): CsvImpor
 
       if (!accountCode) errors.push("Cari kodu zorunludur.");
       if (!name) errors.push("Cari ünvanı zorunludur.");
-      if (!taxNumber || taxNumber.length < 10) errors.push("Vergi/TC kimlik numarası en az 10 hane olmalıdır.");
+      if (!taxNumber || taxNumber.length < 10)
+        errors.push("Vergi/TC kimlik numarası en az 10 hane olmalıdır.");
       if (!Number.isInteger(creditLimitMinor) || creditLimitMinor < 0) {
         errors.push("Kredi limiti (kuruş) negatif olmayan tamsayı olmalıdır.");
       }
-      if (accountCode && seenKeys.has(accountCode)) errors.push(`Tekrar eden cari kodu: ${accountCode}`);
+      if (accountCode && seenKeys.has(accountCode))
+        errors.push(`Tekrar eden cari kodu: ${accountCode}`);
       if (accountCode) seenKeys.add(accountCode);
 
       if (errors.length === 0) {

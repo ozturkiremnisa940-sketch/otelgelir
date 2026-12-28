@@ -104,14 +104,19 @@ export class InMemoryApprovalService {
       propertyId: current.propertyId,
       actorUserId: subject.userId,
       actorType: "USER",
-      action: decision.decision === "APPROVE" ? "admin.approval.approved" : "admin.approval.rejected",
+      action:
+        decision.decision === "APPROVE" ? "admin.approval.approved" : "admin.approval.rejected",
       resourceType: "approval_request",
       resourceId: requestId,
       reason: decision.reason,
       ipAddress: meta.ipAddress,
       userAgent: meta.userAgent,
       beforeState: { status: current.status, version: current.version },
-      afterState: { status: next.status, version: next.version, approverUserId: next.approverUserId },
+      afterState: {
+        status: next.status,
+        version: next.version,
+        approverUserId: next.approverUserId
+      },
       createdAt: next.decidedAt ?? new Date()
     });
 

@@ -389,7 +389,10 @@ export class InMemoryExecutiveDashboardService {
       readonly snapshot: ExecutiveDashboardSnapshotInput;
       readonly idempotencyKey: string;
     }
-  ): Promise<{ readonly schedule: ExecutiveEmailSchedule; readonly delivery: ExecutiveEmailDelivery }> {
+  ): Promise<{
+    readonly schedule: ExecutiveEmailSchedule;
+    readonly delivery: ExecutiveEmailDelivery;
+  }> {
     this.assertScope(subject, input.tenantId, input.propertyId);
     assertCan(subject, PERMISSIONS.DASHBOARD_SCHEDULE_MANAGE, { propertyId: input.propertyId });
 
@@ -403,7 +406,11 @@ export class InMemoryExecutiveDashboardService {
       },
       async () => {
         const schedule = this.schedules.get(input.scheduleId);
-        if (!schedule || schedule.tenantId !== input.tenantId || schedule.propertyId !== input.propertyId) {
+        if (
+          !schedule ||
+          schedule.tenantId !== input.tenantId ||
+          schedule.propertyId !== input.propertyId
+        ) {
           throw new Error("Zamanlanmış rapor bulunamadı.");
         }
         assertExpectedVersion(schedule.version, input.expectedVersion);

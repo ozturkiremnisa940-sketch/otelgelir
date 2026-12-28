@@ -91,7 +91,10 @@ export class InMemorySecretsManager {
     return found;
   }
 
-  rotateKey(keyAlias: string, nowUtc: string): {
+  rotateKey(
+    keyAlias: string,
+    nowUtc: string
+  ): {
     readonly previousVersion: number;
     readonly newMaterial: ManagedSecretMaterial;
   } {

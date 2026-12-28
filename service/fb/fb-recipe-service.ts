@@ -129,7 +129,11 @@ export class InMemoryFbRecipeService {
     assertCan(subject, PERMISSIONS.FB_RECIPE_MANAGE, { propertyId: input.propertyId });
 
     const existing = this.recipes.get(input.recipeId);
-    if (!existing || existing.tenantId !== input.tenantId || existing.propertyId !== input.propertyId) {
+    if (
+      !existing ||
+      existing.tenantId !== input.tenantId ||
+      existing.propertyId !== input.propertyId
+    ) {
       throw new Error(`Reçete bulunamadı: ${input.recipeId}`);
     }
 

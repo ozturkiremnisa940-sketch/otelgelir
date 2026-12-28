@@ -20,6 +20,7 @@
 **Kabul:** Folio toplamı her zaman hareketlerin toplamına eşit; kayıt silme yolu yok.
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

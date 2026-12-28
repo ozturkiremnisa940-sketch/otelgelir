@@ -78,7 +78,9 @@ describe("Faz 6 — Ön Büro Uçtan Uca (Rezervasyon -> Check-in -> Oda Değiş
     const guest = PHASE5_DEMO_DATA.guests.find((g) => g.propertyId === ctx.propertyId)!;
     const cleanRooms = ctx.inventoryService
       .listRooms(ctx.frontDeskUser, ctx.tenantId, ctx.propertyId)
-      .filter((r) => r.roomTypeCode === "STD" && (r.status === "CLEAN" || r.status === "INSPECTED"));
+      .filter(
+        (r) => r.roomTypeCode === "STD" && (r.status === "CLEAN" || r.status === "INSPECTED")
+      );
     expect(cleanRooms.length).toBeGreaterThanOrEqual(2);
 
     const room1 = cleanRooms[0]!;

@@ -6,12 +6,7 @@ import {
 } from "@/domain/shared/money";
 import type { BusinessDate } from "@/domain/shared/business-date";
 import type { UUID } from "@/domain/shared/types";
-import type {
-  FolioEntry,
-  KitchenTicketStatus,
-  PosOrderItem,
-  TaxGroup
-} from "@/domain/pos/types";
+import type { FolioEntry, KitchenTicketStatus, PosOrderItem, TaxGroup } from "@/domain/pos/types";
 
 /**
  * Tek bir POS satırının (birim fiyat + seçenekler) adet, indirim ve vergi dahil tutarını hesaplar.

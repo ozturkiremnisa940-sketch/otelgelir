@@ -59,9 +59,7 @@ export default function PosPage() {
   const [isAuthorized] = useState(true);
 
   const [selectedOutletId, setSelectedOutletId] = useState(PHASE7_DEMO_DATA.outlets[0]!.id);
-  const [selectedTableId, setSelectedTableId] = useState<string>(
-    PHASE7_DEMO_DATA.tables[0]!.id
-  );
+  const [selectedTableId, setSelectedTableId] = useState<string>(PHASE7_DEMO_DATA.tables[0]!.id);
   const [cart, setCart] = useState<CartLine[]>([
     {
       id: "cart-init-1",
@@ -221,9 +219,7 @@ export default function PosPage() {
     setCart((prev) => {
       const existing = prev.find((l) => l.menuItemId === item.id);
       if (existing) {
-        return prev.map((l) =>
-          l.menuItemId === item.id ? { ...l, quantity: l.quantity + 1 } : l
-        );
+        return prev.map((l) => (l.menuItemId === item.id ? { ...l, quantity: l.quantity + 1 } : l));
       }
       return [
         ...prev,
@@ -521,7 +517,11 @@ export default function PosPage() {
         />
       </div>
 
-      <div role="tablist" aria-label="POS Sekmeleri" style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+      <div
+        role="tablist"
+        aria-label="POS Sekmeleri"
+        style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}
+      >
         {(["terminal", "kitchen", "folio", "shift"] as const).map((tabKey) => (
           <button
             key={tabKey}
@@ -550,7 +550,13 @@ export default function PosPage() {
           onAction={() => setHasError(false)}
         />
       ) : activeTab === "terminal" ? (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1rem" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            gap: "1rem"
+          }}
+        >
           <div className="ui-card" style={{ padding: "1rem" }}>
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}>
               {outlets.map((o) => (
@@ -567,7 +573,9 @@ export default function PosPage() {
             </div>
 
             {tables.length > 0 && (
-              <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+              <div
+                style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}
+              >
                 {tables.map((tbl) => (
                   <button
                     key={tbl.id}
@@ -585,7 +593,13 @@ export default function PosPage() {
             {menuItems.length === 0 ? (
               <EmptyState title={t.pos.empty} description="Bu satış noktasında henüz ürün yok." />
             ) : (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: "0.75rem" }}>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
+                  gap: "0.75rem"
+                }}
+              >
                 {menuItems.map((item) => (
                   <button
                     key={item.id}
@@ -603,7 +617,10 @@ export default function PosPage() {
                     onClick={() => addToCart(item)}
                   >
                     <strong>{item.name}</strong>
-                    <span className="tabular-nums" style={{ color: "var(--brand-energy-text)", fontWeight: 700 }}>
+                    <span
+                      className="tabular-nums"
+                      style={{ color: "var(--brand-energy-text)", fontWeight: 700 }}
+                    >
                       {formatMoneyMinor(item.priceMinor, item.currency, locale)}
                     </span>
                   </button>
@@ -642,21 +659,42 @@ export default function PosPage() {
                 <div style={{ marginTop: "0.75rem", display: "grid", gap: "0.25rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
                     <span>Ara Toplam</span>
-                    <span className="tabular-nums">{formatMoneyMinor(cartSummary.subtotal, "TRY", locale)}</span>
+                    <span className="tabular-nums">
+                      {formatMoneyMinor(cartSummary.subtotal, "TRY", locale)}
+                    </span>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
                     <span>Vergi (KDV)</span>
-                    <span className="tabular-nums">{formatMoneyMinor(cartSummary.tax, "TRY", locale)}</span>
+                    <span className="tabular-nums">
+                      {formatMoneyMinor(cartSummary.tax, "TRY", locale)}
+                    </span>
                   </div>
                   {discountMinor > 0 && (
-                    <div style={{ display: "flex", justifyContent: "space-between", color: "var(--brand-accent-text)" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        color: "var(--brand-accent-text)"
+                      }}
+                    >
                       <span>İndirim ({discountReason})</span>
-                      <span className="tabular-nums">-{formatMoneyMinor(discountMinor, "TRY", locale)}</span>
+                      <span className="tabular-nums">
+                        -{formatMoneyMinor(discountMinor, "TRY", locale)}
+                      </span>
                     </div>
                   )}
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "1.15rem", fontWeight: 700 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      fontSize: "1.15rem",
+                      fontWeight: 700
+                    }}
+                  >
                     <span>Genel Toplam</span>
-                    <span className="tabular-nums">{formatMoneyMinor(cartSummary.netTotal, "TRY", locale)}</span>
+                    <span className="tabular-nums">
+                      {formatMoneyMinor(cartSummary.netTotal, "TRY", locale)}
+                    </span>
                   </div>
                 </div>
 
@@ -720,13 +758,31 @@ export default function PosPage() {
           {kitchenTickets.length === 0 ? (
             <EmptyState title={t.pos.empty} description="Bekleyen mutfak fişi yok." />
           ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "0.75rem" }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+                gap: "0.75rem"
+              }}
+            >
               {kitchenTickets.map((ticket) => (
                 <div key={ticket.id} className="ui-card" style={{ padding: "0.85rem" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.5rem" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      marginBottom: "0.5rem"
+                    }}
+                  >
                     <strong>Masa {ticket.tableNumber}</strong>
                     <StatusBadge
-                      tone={ticket.status === "READY" ? "success" : ticket.status === "NEW" ? "warning" : "info"}
+                      tone={
+                        ticket.status === "READY"
+                          ? "success"
+                          : ticket.status === "NEW"
+                            ? "warning"
+                            : "info"
+                      }
                       label={ticket.status}
                     />
                   </div>
@@ -764,7 +820,15 @@ export default function PosPage() {
         </div>
       ) : activeTab === "folio" ? (
         <div className="ui-card" style={{ padding: "1rem" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1rem" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: "0.75rem",
+              marginBottom: "1rem"
+            }}
+          >
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
               {folioWindows.map((win) => (
                 <button
@@ -788,7 +852,15 @@ export default function PosPage() {
             </button>
           </div>
 
-          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "flex-end", marginBottom: "1rem" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "0.5rem",
+              flexWrap: "wrap",
+              alignItems: "flex-end",
+              marginBottom: "1rem"
+            }}
+          >
             <label>
               <small>Tahsilat Tutarı (Kuruş)</small>
               <input
@@ -839,7 +911,13 @@ export default function PosPage() {
                     <td>{entry.businessDate}</td>
                     <td>
                       <StatusBadge
-                        tone={entry.entryType === "REVERSAL" ? "warning" : entry.signedAmountMinor >= 0 ? "info" : "success"}
+                        tone={
+                          entry.entryType === "REVERSAL"
+                            ? "warning"
+                            : entry.signedAmountMinor >= 0
+                              ? "info"
+                              : "success"
+                        }
                         label={entry.entryType}
                       />
                     </td>
@@ -867,7 +945,13 @@ export default function PosPage() {
       ) : (
         <div className="ui-card" style={{ padding: "1rem", display: "grid", gap: "1rem" }}>
           <h2 style={{ margin: 0 }}>{t.pos.tabs.shift}</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: "0.75rem"
+            }}
+          >
             <div>
               <small className="muted">Açılış Avansı</small>
               <div className="tabular-nums" style={{ fontWeight: 700 }}>
@@ -888,7 +972,9 @@ export default function PosPage() {
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end" }}>
+          <div
+            style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end" }}
+          >
             <label>
               <small>Sayılan Kasa (Kuruş)</small>
               <input
@@ -925,7 +1011,8 @@ export default function PosPage() {
                 notify("Çevrimdışı bekleyen satışlar idempotent olarak eşitlendi.", "success");
               }}
             >
-              {t.pos.actions.syncOffline} ({offlineQueue.filter((q) => q.status === "PENDING").length})
+              {t.pos.actions.syncOffline} (
+              {offlineQueue.filter((q) => q.status === "PENDING").length})
             </button>
           </div>
         </div>

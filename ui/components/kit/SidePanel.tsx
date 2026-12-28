@@ -15,7 +15,14 @@ interface SidePanelProps {
 /**
  * Sağdan açılan detay paneli: sayfa değiştirmeden işlem yapmayı sağlar (docs/TASARIM.md).
  */
-export function SidePanel({ open, title, subtitle, onClose, children, locale = "tr" }: SidePanelProps) {
+export function SidePanel({
+  open,
+  title,
+  subtitle,
+  onClose,
+  children,
+  locale = "tr"
+}: SidePanelProps) {
   const t = getMessages(locale).components;
 
   useEffect(() => {
@@ -69,7 +76,13 @@ export function SidePanel({ open, title, subtitle, onClose, children, locale = "
           <div>
             <h2 style={{ margin: 0, fontSize: "1.125rem" }}>{title}</h2>
             {subtitle && (
-              <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.85rem", color: "var(--text-secondary)" }}>
+              <p
+                style={{
+                  margin: "0.25rem 0 0 0",
+                  fontSize: "0.85rem",
+                  color: "var(--text-secondary)"
+                }}
+              >
                 {subtitle}
               </p>
             )}

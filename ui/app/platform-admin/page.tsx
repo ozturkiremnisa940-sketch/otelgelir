@@ -1,7 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type { PlatformModuleCode, SubscriptionPlan, TenantSubscription } from "@/domain/admin/types";
+import type {
+  PlatformModuleCode,
+  SubscriptionPlan,
+  TenantSubscription
+} from "@/domain/admin/types";
 import { PHASE4_DEMO_DATA } from "@/data/seed";
 import { getMessages } from "@/ui/i18n/messages";
 import { AppShell } from "@/ui/components/shell/AppShell";
@@ -29,7 +33,9 @@ export default function PlatformAdminPage() {
   const [authorized] = useState(true);
   const [tab, setTab] = useState<"tenants" | "support">("tenants");
 
-  const [tenants, setTenants] = useState<readonly TenantSubscription[]>(PHASE4_DEMO_DATA.platformSubscriptions);
+  const [tenants, setTenants] = useState<readonly TenantSubscription[]>(
+    PHASE4_DEMO_DATA.platformSubscriptions
+  );
   const [newName, setNewName] = useState("");
   const [newSlug, setNewSlug] = useState("");
   const [newPlan, setNewPlan] = useState<SubscriptionPlan>("PRO");
@@ -74,14 +80,21 @@ export default function PlatformAdminPage() {
         const nextModules = exists
           ? ten.enabledModules.filter((m) => m !== mod)
           : [...ten.enabledModules, mod];
-        return { ...ten, enabledModules: nextModules, version: ten.version + 1, updatedAt: new Date() };
+        return {
+          ...ten,
+          enabledModules: nextModules,
+          version: ten.version + 1,
+          updatedAt: new Date()
+        };
       })
     );
   };
 
   const updatePlan = (tenantId: string, plan: SubscriptionPlan) => {
     setTenants((prev) =>
-      prev.map((ten) => (ten.tenantId === tenantId ? { ...ten, plan, version: ten.version + 1 } : ten))
+      prev.map((ten) =>
+        ten.tenantId === tenantId ? { ...ten, plan, version: ten.version + 1 } : ten
+      )
     );
     notify(`Paket '${plan}' olarak güncellendi.`, "info");
   };
@@ -89,10 +102,14 @@ export default function PlatformAdminPage() {
   return (
     <AppShell>
       <div style={{ display: "grid", gap: "1rem" }}>
-        <header className="ui-card" style={{ padding: "1.25rem", borderTop: "4px solid var(--color-primary)" }}>
+        <header
+          className="ui-card"
+          style={{ padding: "1.25rem", borderTop: "4px solid var(--color-primary)" }}
+        >
           <h1 style={{ margin: 0, fontSize: "1.4rem" }}>Platform Yönetici Paneli (SaaS)</h1>
           <p style={{ margin: "0.25rem 0 0 0", color: "var(--text-secondary)" }}>
-            Kiracı açma, paket ve modül yetkilendirme, kullanım metrikleri ve gerekçeli destek erişimi.
+            Kiracı açma, paket ve modül yetkilendirme, kullanım metrikleri ve gerekçeli destek
+            erişimi.
           </p>
         </header>
 
@@ -115,18 +132,44 @@ export default function PlatformAdminPage() {
 
         {tab === "tenants" && (
           <div style={{ display: "grid", gap: "1rem" }}>
-            <form onSubmit={handleCreateTenant} className="ui-card" style={{ padding: "1rem", display: "flex", gap: "0.625rem", flexWrap: "wrap", alignItems: "flex-end" }}>
+            <form
+              onSubmit={handleCreateTenant}
+              className="ui-card"
+              style={{
+                padding: "1rem",
+                display: "flex",
+                gap: "0.625rem",
+                flexWrap: "wrap",
+                alignItems: "flex-end"
+              }}
+            >
               <label style={{ display: "grid", gap: "0.25rem", flex: "1 1 200px" }}>
                 <span>{t.tenantName}</span>
-                <input className="ui-input" required value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Örn. Kapadokya Taş Oteller" />
+                <input
+                  className="ui-input"
+                  required
+                  value={newName}
+                  onChange={(e) => setNewName(e.target.value)}
+                  placeholder="Örn. Kapadokya Taş Oteller"
+                />
               </label>
               <label style={{ display: "grid", gap: "0.25rem", flex: "1 1 160px" }}>
                 <span>{t.tenantSlug}</span>
-                <input className="ui-input" required value={newSlug} onChange={(e) => setNewSlug(e.target.value)} placeholder="kapadokya-hotels" />
+                <input
+                  className="ui-input"
+                  required
+                  value={newSlug}
+                  onChange={(e) => setNewSlug(e.target.value)}
+                  placeholder="kapadokya-hotels"
+                />
               </label>
               <label style={{ display: "grid", gap: "0.25rem" }}>
                 <span>{t.plan}</span>
-                <select className="ui-select" value={newPlan} onChange={(e) => setNewPlan(e.target.value as SubscriptionPlan)}>
+                <select
+                  className="ui-select"
+                  value={newPlan}
+                  onChange={(e) => setNewPlan(e.target.value as SubscriptionPlan)}
+                >
                   <option value="STARTER">STARTER</option>
                   <option value="PRO">PRO</option>
                   <option value="ENTERPRISE">ENTERPRISE</option>
@@ -138,8 +181,20 @@ export default function PlatformAdminPage() {
             </form>
 
             {tenants.map((ten) => (
-              <article key={ten.tenantId} className="ui-card" style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
+              <article
+                key={ten.tenantId}
+                className="ui-card"
+                style={{ padding: "1rem", display: "grid", gap: "0.75rem" }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: "0.75rem"
+                  }}
+                >
                   <div>
                     <h2 style={{ margin: 0, fontSize: "1.1rem" }}>{ten.tenantName}</h2>
                     <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
@@ -147,7 +202,10 @@ export default function PlatformAdminPage() {
                     </span>
                   </div>
                   <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-                    <StatusBadge tone="success" label={`${ten.usage.propertiesCount} Tesis · ${ten.usage.roomsCount} Oda · ${ten.usage.activeUsersCount} Kullanıcı · ${ten.usage.monthlyReservations} Rez/ay`} />
+                    <StatusBadge
+                      tone="success"
+                      label={`${ten.usage.propertiesCount} Tesis · ${ten.usage.roomsCount} Oda · ${ten.usage.activeUsersCount} Kullanıcı · ${ten.usage.monthlyReservations} Rez/ay`}
+                    />
                     <select
                       className="ui-select"
                       aria-label={`${ten.tenantName} ${t.plan}`}
@@ -192,7 +250,9 @@ export default function PlatformAdminPage() {
             style={{ maxWidth: "36rem", padding: "1.25rem", display: "grid", gap: "0.875rem" }}
           >
             <h2 style={{ margin: 0, fontSize: "1.1rem" }}>{t.title}</h2>
-            <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.875rem" }}>{t.subtitle}</p>
+            <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.875rem" }}>
+              {t.subtitle}
+            </p>
             <label style={{ display: "grid", gap: "0.25rem" }}>
               <span>{t.reasonLabel}</span>
               <textarea

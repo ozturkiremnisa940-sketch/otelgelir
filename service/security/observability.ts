@@ -106,7 +106,11 @@ export class ObservabilityCollector {
     return evaluateSloCompliance(endpointGroup, latencies, failed);
   }
 
-  evaluateSystemAlerts(endpointGroup: string, currentRpoMinutes: number, nowUtc: string): readonly AlertEvent[] {
+  evaluateSystemAlerts(
+    endpointGroup: string,
+    currentRpoMinutes: number,
+    nowUtc: string
+  ): readonly AlertEvent[] {
     const slo = this.getSloSummary(endpointGroup);
     return evaluateAlerts(
       DEFAULT_ALERT_RULES,

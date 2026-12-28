@@ -17,6 +17,7 @@
 **Kabul:** Dashboard rakamları finans raporlarıyla birebir aynı.
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

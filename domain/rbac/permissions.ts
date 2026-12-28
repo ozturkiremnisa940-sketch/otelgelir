@@ -180,8 +180,14 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.PMS_INVENTORY_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_GUEST_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_FRONT_DESK_CHECKIN, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.PMS_FRONT_DESK_CHECKOUT, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.PMS_HOUSEKEEPING_UPDATE, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.PMS_FRONT_DESK_CHECKOUT,
+        conditions: { requireSameProperty: true }
+      },
+      {
+        permission: PERMISSIONS.PMS_HOUSEKEEPING_UPDATE,
+        conditions: { requireSameProperty: true }
+      },
       { permission: PERMISSIONS.PMS_MAINTENANCE_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_LOST_FOUND_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_KBS_SUBMIT, conditions: { requireSameProperty: true } },
@@ -206,8 +212,14 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.ADMIN_APPROVAL_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.ADMIN_APPROVAL_CREATE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.ADMIN_APPROVAL_DECIDE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.ADMIN_NOTIFICATION_READ, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.ADMIN_NOTIFICATION_MANAGE, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.ADMIN_NOTIFICATION_READ,
+        conditions: { requireSameProperty: true }
+      },
+      {
+        permission: PERMISSIONS.ADMIN_NOTIFICATION_MANAGE,
+        conditions: { requireSameProperty: true }
+      },
       { permission: PERMISSIONS.ADMIN_IMPORT_EXECUTE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FB_STOCK_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FB_STOCK_WRITE, conditions: { requireSameProperty: true } },
@@ -219,8 +231,14 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.FINANCE_JOURNAL_WRITE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_PERIOD_LOCK, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_INVOICE_WRITE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.FINANCE_PAYMENT_APPROVE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.FINANCE_RECONCILE_MANAGE, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.FINANCE_PAYMENT_APPROVE,
+        conditions: { requireSameProperty: true }
+      },
+      {
+        permission: PERMISSIONS.FINANCE_RECONCILE_MANAGE,
+        conditions: { requireSameProperty: true }
+      },
       { permission: PERMISSIONS.FINANCE_USALI_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_TAX_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_EINVOICE_SEND, conditions: { requireSameProperty: true } },
@@ -238,14 +256,23 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
       { permission: PERMISSIONS.CHANNELS_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.CHANNELS_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.CHANNELS_SYNC_TRIGGER, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.CHANNELS_WEBHOOK_MANAGE, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.CHANNELS_WEBHOOK_MANAGE,
+        conditions: { requireSameProperty: true }
+      },
       { permission: PERMISSIONS.BOOKING_ENGINE_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.DASHBOARD_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.DASHBOARD_EXPORT, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.SECURITY_POSTURE_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.SECURITY_BACKUP_DRILL, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.SECURITY_INCIDENT_MANAGE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.DASHBOARD_SCHEDULE_MANAGE, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.SECURITY_INCIDENT_MANAGE,
+        conditions: { requireSameProperty: true }
+      },
+      {
+        permission: PERMISSIONS.DASHBOARD_SCHEDULE_MANAGE,
+        conditions: { requireSameProperty: true }
+      },
       { permission: PERMISSIONS.DASHBOARD_FX_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PILOT_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PILOT_BASELINE_MANAGE, conditions: { requireSameProperty: true } },
@@ -260,7 +287,10 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
     grants: [
       { permission: PERMISSIONS.AUTH_SHIFT_SWITCH, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.ADMIN_APPROVAL_CREATE, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.ADMIN_NOTIFICATION_READ, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.ADMIN_NOTIFICATION_READ,
+        conditions: { requireSameProperty: true }
+      },
       { permission: PERMISSIONS.PMS_RESERVATION_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_RESERVATION_WRITE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.PMS_GUEST_MANAGE, conditions: { requireSameProperty: true } },
@@ -380,7 +410,10 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
         conditions: { requireSameProperty: true, requireActiveShift: true }
       },
       { permission: PERMISSIONS.FB_STOCK_READ, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.FB_COUNT_MANAGE, conditions: { requireSameProperty: true, requireActiveShift: true } }
+      {
+        permission: PERMISSIONS.FB_COUNT_MANAGE,
+        conditions: { requireSameProperty: true, requireActiveShift: true }
+      }
     ]
   },
   ACCOUNTANT: {
@@ -391,8 +424,14 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
     grants: [
       { permission: PERMISSIONS.AUDIT_LOG_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.ADMIN_APPROVAL_READ, conditions: { requireSameProperty: true } },
-      { permission: PERMISSIONS.ADMIN_APPROVAL_DECIDE, conditions: { requireSameProperty: true, maxAmountMinor: 1_000_000 } },
-      { permission: PERMISSIONS.ADMIN_NOTIFICATION_READ, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.ADMIN_APPROVAL_DECIDE,
+        conditions: { requireSameProperty: true, maxAmountMinor: 1_000_000 }
+      },
+      {
+        permission: PERMISSIONS.ADMIN_NOTIFICATION_READ,
+        conditions: { requireSameProperty: true }
+      },
       { permission: PERMISSIONS.FINANCE_REPORT_READ, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_CLOSE_DAY, conditions: { requireSameProperty: true } },
       {
@@ -409,7 +448,10 @@ export const ROLE_TEMPLATES: Record<RoleTemplateCode, RoleTemplate> = {
         permission: PERMISSIONS.FINANCE_PAYMENT_APPROVE,
         conditions: { requireSameProperty: true, maxAmountMinor: 5_000_000 }
       },
-      { permission: PERMISSIONS.FINANCE_RECONCILE_MANAGE, conditions: { requireSameProperty: true } },
+      {
+        permission: PERMISSIONS.FINANCE_RECONCILE_MANAGE,
+        conditions: { requireSameProperty: true }
+      },
       { permission: PERMISSIONS.FINANCE_USALI_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_TAX_MANAGE, conditions: { requireSameProperty: true } },
       { permission: PERMISSIONS.FINANCE_EINVOICE_SEND, conditions: { requireSameProperty: true } },

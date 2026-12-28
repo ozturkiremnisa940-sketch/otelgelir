@@ -340,7 +340,10 @@ export class InMemoryRmsService {
         propertyId: existing.propertyId,
         operation: "rms.approve_recommendation",
         idempotencyKey: params.idempotencyKey,
-        payload: { recommendationId: params.recommendationId, expectedVersion: params.expectedVersion }
+        payload: {
+          recommendationId: params.recommendationId,
+          expectedVersion: params.expectedVersion
+        }
       },
       async () => {
         const current = this.recommendations.get(params.recommendationId)!;
@@ -389,7 +392,10 @@ export class InMemoryRmsService {
             action: "RMS_RECOMMENDATION_RECALCULATED",
             entityType: "PriceRecommendation",
             entityId: recalculated.id,
-            before: { recommendedRateMinor: current.recommendedRateMinor, hash: current.snapshotHash },
+            before: {
+              recommendedRateMinor: current.recommendedRateMinor,
+              hash: current.snapshotHash
+            },
             after: { recommendedRateMinor: recalculated.recommendedRateMinor, hash: latestHash }
           });
 
@@ -541,7 +547,11 @@ export class InMemoryRmsService {
     );
   }
 
-  listCompetitorRates(subject: AuthSubject, tenantId: UUID, propertyId: UUID): CompetitorRateEntry[] {
+  listCompetitorRates(
+    subject: AuthSubject,
+    tenantId: UUID,
+    propertyId: UUID
+  ): CompetitorRateEntry[] {
     this.assertScope(subject, tenantId, propertyId);
     assertCan(subject, PERMISSIONS.RMS_DATA_READ, { propertyId });
     return this.competitorRates.filter(
@@ -549,7 +559,11 @@ export class InMemoryRmsService {
     );
   }
 
-  listRecommendations(subject: AuthSubject, tenantId: UUID, propertyId: UUID): PriceRecommendation[] {
+  listRecommendations(
+    subject: AuthSubject,
+    tenantId: UUID,
+    propertyId: UUID
+  ): PriceRecommendation[] {
     this.assertScope(subject, tenantId, propertyId);
     assertCan(subject, PERMISSIONS.RMS_DATA_READ, { propertyId });
     return [...this.recommendations.values()].filter(

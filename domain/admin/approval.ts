@@ -84,11 +84,15 @@ export function decideApprovalRequest(
   const now = input.now ?? new Date();
 
   if (request.requesterUserId === input.approverUserId) {
-    throw new Error("SELF_APPROVAL_FORBIDDEN: Kullanıcı kendi oluşturduğu talebi onaylayamaz veya reddedemez.");
+    throw new Error(
+      "SELF_APPROVAL_FORBIDDEN: Kullanıcı kendi oluşturduğu talebi onaylayamaz veya reddedemez."
+    );
   }
 
   if (request.status !== "PENDING") {
-    throw new Error(`INVALID_APPROVAL_STATE: Talep '${request.status}' durumunda, karar verilemez.`);
+    throw new Error(
+      `INVALID_APPROVAL_STATE: Talep '${request.status}' durumunda, karar verilemez.`
+    );
   }
 
   if (now.getTime() > request.expiresAt.getTime()) {
@@ -115,7 +119,9 @@ export function applyApprovalRequest(request: ApprovalRequest, now = new Date())
     return request;
   }
   if (request.status !== "APPROVED") {
-    throw new Error(`INVALID_APPLY_STATE: Yalnızca 'APPROVED' talepler uygulanabilir (mevcut: ${request.status}).`);
+    throw new Error(
+      `INVALID_APPLY_STATE: Yalnızca 'APPROVED' talepler uygulanabilir (mevcut: ${request.status}).`
+    );
   }
   return {
     ...request,

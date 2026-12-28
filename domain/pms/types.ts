@@ -54,13 +54,7 @@ export type ReservationStatus =
   | "CANCELLED"
   | "NO_SHOW";
 
-export type SalesChannel =
-  | "DIRECT"
-  | "BOOKING_COM"
-  | "EXPEDIA"
-  | "CORPORATE"
-  | "AGENCY"
-  | "PHONE";
+export type SalesChannel = "DIRECT" | "BOOKING_COM" | "EXPEDIA" | "CORPORATE" | "AGENCY" | "PHONE";
 
 export type MarketSegment = "LEISURE" | "CORPORATE" | "GROUP" | "VIP" | "CREW";
 

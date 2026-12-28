@@ -88,7 +88,9 @@ export class InMemoryGuestService {
     const idx = list.findIndex((g) => g.id === guestId);
     if (idx === -1) return;
     const current = list[idx]!;
-    const existingIdx = current.stayHistory.findIndex((s) => s.reservationId === stay.reservationId);
+    const existingIdx = current.stayHistory.findIndex(
+      (s) => s.reservationId === stay.reservationId
+    );
     const nextHistory = [...current.stayHistory];
     if (existingIdx >= 0) {
       nextHistory[existingIdx] = stay;
@@ -113,7 +115,9 @@ export class InMemoryGuestService {
     assertCan(subject, PERMISSIONS.PMS_GUEST_MANAGE, { tenantId, propertyId });
 
     const list = this.guestsByTenant.get(tenantId) ?? [];
-    const primaryIdx = list.findIndex((g) => g.id === primaryGuestId && g.propertyId === propertyId);
+    const primaryIdx = list.findIndex(
+      (g) => g.id === primaryGuestId && g.propertyId === propertyId
+    );
     const dupIdx = list.findIndex((g) => g.id === duplicateGuestId && g.propertyId === propertyId);
 
     if (primaryIdx === -1 || dupIdx === -1) {

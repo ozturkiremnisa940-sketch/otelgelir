@@ -58,7 +58,11 @@ function evaluateAbacConditions(
   }
 
   if (conditions.requireSameDepartment) {
-    if (!subject.departmentId || !resource.departmentId || subject.departmentId !== resource.departmentId) {
+    if (
+      !subject.departmentId ||
+      !resource.departmentId ||
+      subject.departmentId !== resource.departmentId
+    ) {
       return { allowed: false, reason: "ABAC_DEPARTMENT_MISMATCH" };
     }
   }

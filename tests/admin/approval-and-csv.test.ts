@@ -6,7 +6,10 @@ import {
   expireOverdueApproval
 } from "@/domain/admin/approval";
 import { previewCsvImport } from "@/domain/admin/csv-import";
-import { clonePropertyTemplate, validatePropertyWizardConfig } from "@/domain/admin/property-wizard";
+import {
+  clonePropertyTemplate,
+  validatePropertyWizardConfig
+} from "@/domain/admin/property-wizard";
 import { PHASE4_DEMO_DATA } from "@/data/seed";
 
 describe("Faz 4 Domain: Onay Motoru, CSV İçe Aktarım ve Tesis Şablonu", () => {

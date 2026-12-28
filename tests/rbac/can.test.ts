@@ -10,7 +10,10 @@ const PROP_A2 = PHASE2_SEED.properties[1]!.id;
 const DEPT_FO = PHASE2_SEED.departments[0]!.id;
 const DEPT_HK = PHASE2_SEED.departments[1]!.id;
 
-function makeSubject(role: keyof typeof ROLE_TEMPLATES, overrides: Partial<AuthSubject> = {}): AuthSubject {
+function makeSubject(
+  role: keyof typeof ROLE_TEMPLATES,
+  overrides: Partial<AuthSubject> = {}
+): AuthSubject {
   return {
     userId: "u-1",
     tenantId: TENANT_A,
@@ -27,8 +30,12 @@ function makeSubject(role: keyof typeof ROLE_TEMPLATES, overrides: Partial<AuthS
 describe("RBAC + ABAC can() motoru", () => {
   it("rol-izin matrisi: FRONT_DESK check-in yapabilir ama gün sonu kapatamaz", () => {
     const fd = makeSubject("FRONT_DESK");
-    expect(can(fd, PERMISSIONS.PMS_FRONT_DESK_CHECKIN, { tenantId: TENANT_A, propertyId: PROP_A1 })).toBe(true);
-    expect(can(fd, PERMISSIONS.FINANCE_CLOSE_DAY, { tenantId: TENANT_A, propertyId: PROP_A1 })).toBe(false);
+    expect(
+      can(fd, PERMISSIONS.PMS_FRONT_DESK_CHECKIN, { tenantId: TENANT_A, propertyId: PROP_A1 })
+    ).toBe(true);
+    expect(
+      can(fd, PERMISSIONS.FINANCE_CLOSE_DAY, { tenantId: TENANT_A, propertyId: PROP_A1 })
+    ).toBe(false);
   });
 
   it("ABAC tutar limiti: FRONT_DESK 500 TL'ye kadar override yapabilir, üstünü yapamaz", () => {
@@ -80,9 +87,11 @@ describe("RBAC + ABAC can() motoru", () => {
 
   it("farklı kiracı kaynağına erişimi her zaman reddeder", () => {
     const admin = makeSubject("TENANT_ADMIN");
-    expect(evaluateCan(admin, PERMISSIONS.TENANT_PROPERTY_READ, { tenantId: TENANT_B }).reason).toBe(
-      "TENANT_ISOLATION_DENIED"
-    );
-    expect(() => assertCan(admin, PERMISSIONS.TENANT_PROPERTY_READ, { tenantId: TENANT_B })).toThrow();
+    expect(
+      evaluateCan(admin, PERMISSIONS.TENANT_PROPERTY_READ, { tenantId: TENANT_B }).reason
+    ).toBe("TENANT_ISOLATION_DENIED");
+    expect(() =>
+      assertCan(admin, PERMISSIONS.TENANT_PROPERTY_READ, { tenantId: TENANT_B })
+    ).toThrow();
   });
 });

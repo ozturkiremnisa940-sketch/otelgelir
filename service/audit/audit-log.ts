@@ -48,7 +48,10 @@ function canonicalize(value: unknown): string {
   return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalize(obj[k])}`).join(",")}}`;
 }
 
-export function computeAuditEntryHash(prevHash: string, entry: Omit<AuditLogEntry, "entryHash" | "prevHash">): string {
+export function computeAuditEntryHash(
+  prevHash: string,
+  entry: Omit<AuditLogEntry, "entryHash" | "prevHash">
+): string {
   const payload = canonicalize({
     id: entry.id,
     tenantId: entry.tenantId,
@@ -72,7 +75,10 @@ export function computeAuditEntryHash(prevHash: string, entry: Omit<AuditLogEntr
 /**
  * Denetim izi zincirinin kurcalanıp kurcalanmadığını doğrular.
  */
-export function verifyAuditChain(entries: readonly AuditLogEntry[]): { valid: boolean; brokenAtId?: UUID } {
+export function verifyAuditChain(entries: readonly AuditLogEntry[]): {
+  valid: boolean;
+  brokenAtId?: UUID;
+} {
   let expectedPrev = GENESIS_AUDIT_HASH;
   for (const entry of entries) {
     if (entry.prevHash !== expectedPrev) {

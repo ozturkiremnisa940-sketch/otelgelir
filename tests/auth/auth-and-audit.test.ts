@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { PHASE2_SEED } from "@/data/seed";
 import { InMemoryAuditStore, verifyAuditChain } from "@/service/audit/audit-log";
 import { AuthService } from "@/service/auth/auth-service";
-import { generateTotpCode, generateTotpSecret, hashSecret, hashToken } from "@/service/auth/crypto-auth";
+import {
+  generateTotpCode,
+  generateTotpSecret,
+  hashSecret,
+  hashToken
+} from "@/service/auth/crypto-auth";
 import { issuePlatformSupportGrant, isPlatformGrantValid } from "@/service/auth/platform-access";
 import { executeIdempotent, InMemoryIdempotencyStore } from "@/service/shared/idempotency";
 import { assertExpectedVersion } from "@/service/shared/optimistic-lock";
@@ -63,7 +68,9 @@ describe("Auth, Audit Log, Idempotency ve Optimistic Locking", () => {
 
     // Uzaktan çıkış
     auth.revokeSession(TENANT_A, s2.id, userId, "127.0.0.1", "vitest", now);
-    expect(auth.listSessions(TENANT_A, userId).find((s) => s.id === s2.id)?.revokedAt).not.toBeNull();
+    expect(
+      auth.listSessions(TENANT_A, userId).find((s) => s.id === s2.id)?.revokedAt
+    ).not.toBeNull();
 
     // Audit zinciri geçerli olmalı
     const logs = audit.listByTenant(TENANT_A);

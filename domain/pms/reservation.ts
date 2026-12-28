@@ -3,11 +3,7 @@ import {
   compareBusinessDate,
   type BusinessDate
 } from "@/domain/shared/business-date";
-import {
-  createMoney,
-  multiplyMoneyBps,
-  type CurrencyCode
-} from "@/domain/shared/money";
+import { createMoney, multiplyMoneyBps, type CurrencyCode } from "@/domain/shared/money";
 import { enumerateStayDates } from "@/domain/pms/inventory";
 import type {
   CancellationPolicy,
@@ -219,9 +215,7 @@ export function filterArrivals(
   businessDate: BusinessDate
 ): readonly Reservation[] {
   return reservations.filter(
-    (r) =>
-      r.checkInDate === businessDate &&
-      (r.status === "OPTION" || r.status === "CONFIRMED")
+    (r) => r.checkInDate === businessDate && (r.status === "OPTION" || r.status === "CONFIRMED")
   );
 }
 
@@ -229,9 +223,7 @@ export function filterDepartures(
   reservations: readonly Reservation[],
   businessDate: BusinessDate
 ): readonly Reservation[] {
-  return reservations.filter(
-    (r) => r.checkOutDate === businessDate && r.status === "CHECKED_IN"
-  );
+  return reservations.filter((r) => r.checkOutDate === businessDate && r.status === "CHECKED_IN");
 }
 
 export function filterInHouse(

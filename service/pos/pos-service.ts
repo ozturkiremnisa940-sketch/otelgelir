@@ -93,11 +93,7 @@ export class InMemoryPosService {
     }
   }
 
-  setPropertyTaxConfig(
-    tenantId: UUID,
-    propertyId: UUID,
-    config: PropertyPosTaxConfig
-  ): void {
+  setPropertyTaxConfig(tenantId: UUID, propertyId: UUID, config: PropertyPosTaxConfig): void {
     this.taxConfigs.set(this.scopeKey(tenantId, propertyId), config);
   }
 
@@ -106,7 +102,12 @@ export class InMemoryPosService {
       this.taxConfigs.get(this.scopeKey(tenantId, propertyId)) ?? {
         taxGroups: [
           { code: "KDV_10", name: "Yiyecek %10", rateBps: 1000, effectiveFrom: "2026-01-01" },
-          { code: "KDV_20", name: "İçecek / Hizmet %20", rateBps: 2000, effectiveFrom: "2026-01-01" }
+          {
+            code: "KDV_20",
+            name: "İçecek / Hizmet %20",
+            rateBps: 2000,
+            effectiveFrom: "2026-01-01"
+          }
         ],
         roundingMode: "HALF_UP",
         discountApprovalLimitMinor: 25_000,
@@ -306,7 +307,11 @@ export class InMemoryPosService {
       },
       () => {
         const outlet = this.outlets.get(params.outletId);
-        if (!outlet || outlet.tenantId !== params.tenantId || outlet.propertyId !== params.propertyId) {
+        if (
+          !outlet ||
+          outlet.tenantId !== params.tenantId ||
+          outlet.propertyId !== params.propertyId
+        ) {
           throw new Error(`Satış noktası bulunamadı: ${params.outletId}`);
         }
 
@@ -529,7 +534,12 @@ export class InMemoryPosService {
 
     const target = this.orders.get(params.targetOrderId);
     const source = this.orders.get(params.sourceOrderId);
-    if (!target || !source || target.tenantId !== params.tenantId || source.tenantId !== params.tenantId) {
+    if (
+      !target ||
+      !source ||
+      target.tenantId !== params.tenantId ||
+      source.tenantId !== params.tenantId
+    ) {
       throw new Error("Birleştirilecek adisyonlar bulunamadı");
     }
     if (target.status !== "OPEN" || source.status !== "OPEN") {
@@ -615,7 +625,11 @@ export class InMemoryPosService {
       },
       () => {
         const order = this.orders.get(params.orderId);
-        if (!order || order.tenantId !== params.tenantId || order.propertyId !== params.propertyId) {
+        if (
+          !order ||
+          order.tenantId !== params.tenantId ||
+          order.propertyId !== params.propertyId
+        ) {
           throw new Error(`Adisyon bulunamadı: ${params.orderId}`);
         }
         if (order.status !== "OPEN") {
@@ -640,8 +654,7 @@ export class InMemoryPosService {
           reservationStatus,
           currentFolioBalanceMinor: currentBalance,
           chargeAmountMinor: order.totalMinor,
-          roomChargeLimitMinor:
-            params.roomChargeLimitMinor ?? taxConfig.defaultRoomChargeLimitMinor
+          roomChargeLimitMinor: params.roomChargeLimitMinor ?? taxConfig.defaultRoomChargeLimitMinor
         });
 
         const folio = this.folioService.getOrCreateReservationFolio({
@@ -737,7 +750,11 @@ export class InMemoryPosService {
       },
       () => {
         const order = this.orders.get(params.orderId);
-        if (!order || order.tenantId !== params.tenantId || order.propertyId !== params.propertyId) {
+        if (
+          !order ||
+          order.tenantId !== params.tenantId ||
+          order.propertyId !== params.propertyId
+        ) {
           throw new Error(`Adisyon bulunamadı: ${params.orderId}`);
         }
         if (order.status !== "OPEN") {
@@ -861,7 +878,11 @@ export class InMemoryPosService {
         idempotencyKey: params.idempotencyKey
       },
       () => {
-        const folio = this.folioService.getFolio(params.tenantId, params.propertyId, order.folioId!);
+        const folio = this.folioService.getFolio(
+          params.tenantId,
+          params.propertyId,
+          order.folioId!
+        );
         const chargeEntry = folio.entries.find(
           (e) => e.entryType === "CHARGE" && e.sourceRefId === order.id
         );

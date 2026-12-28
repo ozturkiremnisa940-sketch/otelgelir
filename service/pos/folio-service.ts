@@ -61,11 +61,7 @@ export class InMemoryFolioService implements FolioGateway {
     return found;
   }
 
-  findFolioByReservation(
-    tenantId: UUID,
-    propertyId: UUID,
-    reservationId: UUID
-  ): Folio | undefined {
+  findFolioByReservation(tenantId: UUID, propertyId: UUID, reservationId: UUID): Folio | undefined {
     for (const folio of this.folios.values()) {
       if (
         folio.tenantId === tenantId &&
@@ -170,8 +166,7 @@ export class InMemoryFolioService implements FolioGateway {
     });
 
     const folio = this.getFolio(params.tenantId, params.propertyId, params.folioId);
-    const nextNumber =
-      folio.windows.reduce((max, w) => Math.max(max, w.windowNumber), 0) + 1;
+    const nextNumber = folio.windows.reduce((max, w) => Math.max(max, w.windowNumber), 0) + 1;
 
     const newWindow: FolioWindow = {
       id: randomUUID(),
@@ -321,7 +316,9 @@ export class InMemoryFolioService implements FolioGateway {
         }
 
         const exchangeRateScaled =
-          params.originalCurrency === folio.currency ? 10_000 : (params.exchangeRateScaled ?? 10_000);
+          params.originalCurrency === folio.currency
+            ? 10_000
+            : (params.exchangeRateScaled ?? 10_000);
 
         const baseAmountMinor = convertCurrencyMinor({
           amountMinor: params.originalAmountMinor,

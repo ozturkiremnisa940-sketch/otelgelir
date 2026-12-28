@@ -56,7 +56,10 @@ export default function FinancePage() {
   ]);
   const [statementLines, setStatementLines] = useState<
     Array<
-      Omit<(typeof PHASE9_DEMO_DATA.bankStatementLines)[number], "status" | "matchedJournalEntryId" | "matchedAt"> & {
+      Omit<
+        (typeof PHASE9_DEMO_DATA.bankStatementLines)[number],
+        "status" | "matchedJournalEntryId" | "matchedAt"
+      > & {
         status: "UNMATCHED" | "MATCHED";
         matchedJournalEntryId: string | null;
         matchedAt: Date | null;
@@ -119,12 +122,7 @@ export default function FinancePage() {
         .filter((c) => c.propertyId === activePropertyId)
         .map((c) => [c.id, c.name])
     );
-    return computeAgingReport(
-      scopedInvoices,
-      cpMap,
-      PHASE3_DEMO_DATA.activeBusinessDate,
-      "TRY"
-    );
+    return computeAgingReport(scopedInvoices, cpMap, PHASE3_DEMO_DATA.activeBusinessDate, "TRY");
   }, [scopedInvoices, activePropertyId]);
 
   const drillDownEntries = useMemo(() => {
@@ -134,7 +132,9 @@ export default function FinancePage() {
 
   const openReceivablesMinor = agingRows.reduce((s, r) => s + r.totalOpenMinor, 0);
   const unmatchedCount = scopedStatementLines.filter((l) => l.status === "UNMATCHED").length;
-  const pendingEInvoices = scopedEInvoices.filter((e) => e.status === "FAILED" || e.status === "QUEUED").length;
+  const pendingEInvoices = scopedEInvoices.filter(
+    (e) => e.status === "FAILED" || e.status === "QUEUED"
+  ).length;
 
   const handleMappingChange = (accountCode: string, nextSection: UsaliSection) => {
     setUsaliMappings((prev) =>
@@ -164,7 +164,13 @@ export default function FinancePage() {
     setEInvoices((prev) =>
       prev.map((d) =>
         d.id === docId
-          ? { ...d, status: "SENT", retryCount: d.retryCount + 1, lastError: null, sentAt: new Date() }
+          ? {
+              ...d,
+              status: "SENT",
+              retryCount: d.retryCount + 1,
+              lastError: null,
+              sentAt: new Date()
+            }
           : d
       )
     );
@@ -192,7 +198,15 @@ export default function FinancePage() {
             padding: "1.25rem 1.5rem"
           }}
         >
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "1rem", alignItems: "center" }}>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "space-between",
+              gap: "1rem",
+              alignItems: "center"
+            }}
+          >
             <div>
               <h1 style={{ margin: 0, fontSize: "1.45rem" }}>{t.finance.title}</h1>
               <p style={{ margin: "0.35rem 0 0", opacity: 0.9 }}>{t.finance.subtitle}</p>
@@ -207,7 +221,9 @@ export default function FinancePage() {
                 className="ui-btn ui-btn-primary"
                 onClick={() => setPeriodDialogOpen(true)}
               >
-                {periodStatus === "OPEN" ? t.finance.actions.lockPeriod : t.finance.actions.unlockPeriod}
+                {periodStatus === "OPEN"
+                  ? t.finance.actions.lockPeriod
+                  : t.finance.actions.unlockPeriod}
               </button>
               <button type="button" className="ui-btn" onClick={handleExportEDefter}>
                 {t.finance.actions.exportEDefter}
@@ -217,10 +233,7 @@ export default function FinancePage() {
         </section>
 
         {!isAuthorized ? (
-          <EmptyState
-            title={t.states.unauthorizedTitle}
-            description={t.states.unauthorizedDesc}
-          />
+          <EmptyState title={t.states.unauthorizedTitle} description={t.states.unauthorizedDesc} />
         ) : isLoading ? (
           <Skeleton rows={4} />
         ) : hasError ? (
@@ -259,26 +272,20 @@ export default function FinancePage() {
             </section>
 
             <div className="tab-strip" role="tablist" aria-label={t.finance.title}>
-              {(
-                [
-                  "trialBalance",
-                  "usali",
-                  "reconciliation",
-                  "invoices",
-                  "compliance"
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab}
-                  className={`ui-btn ${activeTab === tab ? "ui-btn-primary" : ""}`}
-                  onClick={() => setActiveTab(tab)}
-                >
-                  {t.finance.tabs[tab]}
-                </button>
-              ))}
+              {(["trialBalance", "usali", "reconciliation", "invoices", "compliance"] as const).map(
+                (tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab}
+                    className={`ui-btn ${activeTab === tab ? "ui-btn-primary" : ""}`}
+                    onClick={() => setActiveTab(tab)}
+                  >
+                    {t.finance.tabs[tab]}
+                  </button>
+                )
+              )}
             </div>
 
             {activeTab === "trialBalance" && (
@@ -334,7 +341,14 @@ export default function FinancePage() {
 
             {activeTab === "usali" && (
               <section className="ui-card" aria-label={t.finance.tabs.usali}>
-                <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", marginBottom: "1rem" }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gap: "1rem",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                    marginBottom: "1rem"
+                  }}
+                >
                   <div className="ui-card">
                     <strong>Odalar Kârı:</strong>{" "}
                     <span className="tabular-nums">
@@ -350,7 +364,11 @@ export default function FinancePage() {
                   <div className="ui-card">
                     <strong>Dağıtılmamış Giderler:</strong>{" "}
                     <span className="tabular-nums">
-                      {formatMoneyMinor(usaliStatement.totalUndistributedExpensesMinor, "TRY", locale)}
+                      {formatMoneyMinor(
+                        usaliStatement.totalUndistributedExpensesMinor,
+                        "TRY",
+                        locale
+                      )}
                     </span>
                   </div>
                   <div className="ui-card">
@@ -591,7 +609,8 @@ export default function FinancePage() {
               {drillDownEntries.map((entry) => (
                 <div key={entry.id} className="ui-card">
                   <div>
-                    <strong>{entry.entryNumber}</strong> — {formatBusinessDate(entry.businessDate, locale)}
+                    <strong>{entry.entryNumber}</strong> —{" "}
+                    {formatBusinessDate(entry.businessDate, locale)}
                   </div>
                   <div style={{ fontSize: "0.875rem", opacity: 0.8 }}>
                     Kaynak: {entry.sourceType} ({entry.sourceId.slice(0, 8)})
@@ -605,7 +624,9 @@ export default function FinancePage() {
 
         <ReasonDialog
           open={periodDialogOpen}
-          title={periodStatus === "OPEN" ? t.finance.actions.lockPeriod : t.finance.actions.unlockPeriod}
+          title={
+            periodStatus === "OPEN" ? t.finance.actions.lockPeriod : t.finance.actions.unlockPeriod
+          }
           description="Dönem kilidi değişikliği denetim izine kaydedilir."
           onCancel={() => setPeriodDialogOpen(false)}
           onConfirm={(reason) => {

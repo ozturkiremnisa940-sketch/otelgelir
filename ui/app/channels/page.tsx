@@ -6,10 +6,7 @@ import {
   calculateChannelNetRevenue,
   calculateWebBookingQuote
 } from "@/domain/channels/channel-rules";
-import type {
-  OutboundSyncJob,
-  ReconciliationItem
-} from "@/domain/channels/types";
+import type { OutboundSyncJob, ReconciliationItem } from "@/domain/channels/types";
 import type { BusinessDate } from "@/domain/shared/business-date";
 import { AppShell } from "@/ui/components/shell/AppShell";
 import { useTheme } from "@/ui/components/ThemeProvider";
@@ -91,9 +88,7 @@ export default function ChannelsPage() {
   );
 
   const netRevenueSummary = useMemo(() => {
-    const propRes = PHASE12_DEMO_DATA.reservations.filter(
-      (r) => r.propertyId === activePropertyId
-    );
+    const propRes = PHASE12_DEMO_DATA.reservations.filter((r) => r.propertyId === activePropertyId);
     return calculateChannelNetRevenue(
       propRes,
       connections.map((c) => ({
@@ -151,7 +146,8 @@ export default function ChannelsPage() {
   };
 
   const handlePushOutbound = () => {
-    const primaryConn = connections.find((c) => c.providerType === "CHANNEL_MANAGER") ?? connections[0];
+    const primaryConn =
+      connections.find((c) => c.providerType === "CHANNEL_MANAGER") ?? connections[0];
     if (!primaryConn) return;
     const newJob: OutboundSyncJob = {
       id: `job-ui-${Date.now()}`,
@@ -272,10 +268,7 @@ export default function ChannelsPage() {
       </section>
 
       {!isAuthorized ? (
-        <EmptyState
-          title={t.states.unauthorizedTitle}
-          description={t.states.unauthorizedDesc}
-        />
+        <EmptyState title={t.states.unauthorizedTitle} description={t.states.unauthorizedDesc} />
       ) : hasError ? (
         <EmptyState
           title={t.states.errorTitle}
@@ -307,7 +300,11 @@ export default function ChannelsPage() {
               title={t.channels.kpis.activeChannels}
               value={String(connections.length)}
               delta={locale === "tr" ? "Tek CM + Direct Web" : "Single CM + Direct Web"}
-              formula={locale === "tr" ? "Doğrudan OTA sertifikasyonu ertelendi" : "Direct OTA cert deferred"}
+              formula={
+                locale === "tr"
+                  ? "Doğrudan OTA sertifikasyonu ertelendi"
+                  : "Direct OTA cert deferred"
+              }
             />
             <KpiCard
               title={t.channels.kpis.queueAndDlq}
@@ -318,14 +315,18 @@ export default function ChannelsPage() {
             <KpiCard
               title={t.channels.kpis.discrepancies}
               value={String(openDiscCount)}
-              delta={openDiscCount > 0 ? (locale === "tr" ? "Mutabakat açık" : "Needs heal") : "0 fark"}
+              delta={
+                openDiscCount > 0 ? (locale === "tr" ? "Mutabakat açık" : "Needs heal") : "0 fark"
+              }
               formula={locale === "tr" ? "PMS vs Kanal fark sayısı" : "PMS vs Channel mismatches"}
             />
             <KpiCard
               title={t.channels.kpis.netRevenue}
               value={formatMoneyMinor(totalNetRevenueMinor, "TRY", locale)}
               delta={locale === "tr" ? "Komisyon düşüldü" : "Net of commission"}
-              formula={locale === "tr" ? "Brüt Gelir − Kanal Komisyonu" : "Gross − Channel Commission"}
+              formula={
+                locale === "tr" ? "Brüt Gelir − Kanal Komisyonu" : "Gross − Channel Commission"
+              }
             />
           </div>
 
@@ -400,7 +401,13 @@ export default function ChannelsPage() {
                       className="ui-card"
                       style={{ padding: "16px", display: "grid", gap: "8px" }}
                     >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center"
+                        }}
+                      >
                         <strong>{conn.channelName}</strong>
                         <StatusBadge
                           tone={
@@ -430,7 +437,9 @@ export default function ChannelsPage() {
 
               <div className="ui-card" style={{ padding: "16px" }}>
                 <h2 style={{ marginTop: 0, fontSize: "1.05rem" }}>
-                  {locale === "tr" ? "Kanal Bazında Komisyon Sonrası Net Gelir" : "Net Revenue by Channel"}
+                  {locale === "tr"
+                    ? "Kanal Bazında Komisyon Sonrası Net Gelir"
+                    : "Net Revenue by Channel"}
                 </h2>
                 <BarChart
                   data={netRevenueSummary.map((s) => ({
@@ -462,7 +471,10 @@ export default function ChannelsPage() {
                           <td align="right" style={{ fontVariantNumeric: "tabular-nums" }}>
                             {formatMoneyMinor(row.commissionMinor, row.currency, locale)}
                           </td>
-                          <td align="right" style={{ fontVariantNumeric: "tabular-nums", fontWeight: 700 }}>
+                          <td
+                            align="right"
+                            style={{ fontVariantNumeric: "tabular-nums", fontWeight: 700 }}
+                          >
                             {formatMoneyMinor(row.netRevenueMinor, row.currency, locale)}
                           </td>
                         </tr>
@@ -477,9 +489,7 @@ export default function ChannelsPage() {
           {activeTab === "mappings" && (
             <div style={{ display: "grid", gap: "18px" }}>
               <div className="ui-card" style={{ padding: "16px" }}>
-                <h2 style={{ marginTop: 0, fontSize: "1.05rem" }}>
-                  {t.channels.tabs.mappings}
-                </h2>
+                <h2 style={{ marginTop: 0, fontSize: "1.05rem" }}>{t.channels.tabs.mappings}</h2>
                 <div style={{ overflowX: "auto" }}>
                   <table className="ui-table" style={{ width: "100%", borderCollapse: "collapse" }}>
                     <thead>
@@ -581,7 +591,9 @@ export default function ChannelsPage() {
                       style={{ minHeight: "44px", width: "100%" }}
                     />
                   </label>
-                  <label style={{ display: "flex", alignItems: "center", gap: "8px", minHeight: "44px" }}>
+                  <label
+                    style={{ display: "flex", alignItems: "center", gap: "8px", minHeight: "44px" }}
+                  >
                     <input
                       type="checkbox"
                       checked={syncStopSell}
@@ -606,7 +618,9 @@ export default function ChannelsPage() {
             <div style={{ display: "grid", gap: "18px" }}>
               <div className="ui-card" style={{ padding: "16px" }}>
                 <h2 style={{ marginTop: 0, fontSize: "1.05rem" }}>
-                  {locale === "tr" ? "Dışa Senkronizasyon Kuyruğu & Hata Kuyruğu (DLQ)" : "Outbound Queue & DLQ"}
+                  {locale === "tr"
+                    ? "Dışa Senkronizasyon Kuyruğu & Hata Kuyruğu (DLQ)"
+                    : "Outbound Queue & DLQ"}
                 </h2>
                 <div style={{ overflowX: "auto" }}>
                   <table className="ui-table" style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -625,7 +639,9 @@ export default function ChannelsPage() {
                         <tr key={job.id}>
                           <td>{job.syncType}</td>
                           <td>{job.businessDate}</td>
-                          <td>{job.roomTypeCode}/{job.ratePlanCode}</td>
+                          <td>
+                            {job.roomTypeCode}/{job.ratePlanCode}
+                          </td>
                           <td align="right" style={{ fontVariantNumeric: "tabular-nums" }}>
                             {job.attemptCount}/{job.maxAttempts}
                           </td>
@@ -641,7 +657,10 @@ export default function ChannelsPage() {
                               label={job.status}
                             />
                           </td>
-                          <td align="right" style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}>
+                          <td
+                            align="right"
+                            style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}
+                          >
                             <button
                               type="button"
                               className="ui-btn ui-btn-secondary"
@@ -670,7 +689,9 @@ export default function ChannelsPage() {
 
               <div className="ui-card" style={{ padding: "16px" }}>
                 <h2 style={{ marginTop: 0, fontSize: "1.05rem" }}>
-                  {locale === "tr" ? "Periyodik Mutabakat Farkları" : "Reconciliation Discrepancies"}
+                  {locale === "tr"
+                    ? "Periyodik Mutabakat Farkları"
+                    : "Reconciliation Discrepancies"}
                 </h2>
                 <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "10px" }}>
                   <button
@@ -698,7 +719,9 @@ export default function ChannelsPage() {
                       {propReconciliations.map((item) => (
                         <tr key={item.id}>
                           <td>{item.businessDate}</td>
-                          <td>{item.roomTypeCode}/{item.ratePlanCode}</td>
+                          <td>
+                            {item.roomTypeCode}/{item.ratePlanCode}
+                          </td>
                           <td>{item.discrepancyType}</td>
                           <td>{item.pmsValue}</td>
                           <td>{item.channelValue}</td>
@@ -844,11 +867,17 @@ export default function ChannelsPage() {
                   gap: "6px"
                 }}
               >
-                <strong>{locale === "tr" ? "Gecelik Fiyat Dökümü" : "Nightly Price Breakdown"}</strong>
+                <strong>
+                  {locale === "tr" ? "Gecelik Fiyat Dökümü" : "Nightly Price Breakdown"}
+                </strong>
                 {webQuote.nightlyRates.map((n) => (
                   <div
                     key={n.businessDate}
-                    style={{ display: "flex", justifyContent: "space-between", fontVariantNumeric: "tabular-nums" }}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      fontVariantNumeric: "tabular-nums"
+                    }}
                   >
                     <span>{n.businessDate}</span>
                     <span>
@@ -925,7 +954,14 @@ export default function ChannelsPage() {
                 </label>
               </div>
 
-              <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "0.88rem" }}>
+              <label
+                style={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "10px",
+                  fontSize: "0.88rem"
+                }}
+              >
                 <input
                   type="checkbox"
                   checked={webKvkkAccepted}
@@ -961,7 +997,8 @@ export default function ChannelsPage() {
             {inspectedJob && (
               <div style={{ display: "grid", gap: "10px" }}>
                 <div>
-                  <strong>Oda / Plan:</strong> {inspectedJob.roomTypeCode} / {inspectedJob.ratePlanCode}
+                  <strong>Oda / Plan:</strong> {inspectedJob.roomTypeCode} /{" "}
+                  {inspectedJob.ratePlanCode}
                 </div>
                 <div>
                   <strong>Durum:</strong> {inspectedJob.status} ({inspectedJob.attemptCount}/

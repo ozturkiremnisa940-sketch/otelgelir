@@ -45,8 +45,20 @@ export interface SeedDataset {
     tenantId: UUID;
     propertyId: UUID;
   })[];
-  readonly departments: readonly { id: UUID; tenantId: UUID; propertyId: UUID; code: string; name: string }[];
-  readonly users: readonly { id: UUID; tenantId: UUID; email: string; fullName: string; mfaEnabled: boolean }[];
+  readonly departments: readonly {
+    id: UUID;
+    tenantId: UUID;
+    propertyId: UUID;
+    code: string;
+    name: string;
+  }[];
+  readonly users: readonly {
+    id: UUID;
+    tenantId: UUID;
+    email: string;
+    fullName: string;
+    mfaEnabled: boolean;
+  }[];
   readonly memberships: readonly {
     id: UUID;
     tenantId: UUID;
@@ -55,7 +67,12 @@ export interface SeedDataset {
     roleCode: keyof typeof ROLE_TEMPLATES;
     departmentId: UUID | null;
   }[];
-  readonly shiftDevices: readonly { id: UUID; tenantId: UUID; propertyId: UUID; deviceName: string }[];
+  readonly shiftDevices: readonly {
+    id: UUID;
+    tenantId: UUID;
+    propertyId: UUID;
+    deviceName: string;
+  }[];
 }
 
 /**
@@ -64,8 +81,16 @@ export interface SeedDataset {
  */
 export const PHASE2_SEED: SeedDataset = {
   tenants: [
-    { id: "10000000-0000-4000-8000-000000000001", slug: "anadolu-otelleri", name: "Anadolu Otelleri A.Ş." },
-    { id: "20000000-0000-4000-8000-000000000002", slug: "ege-resort-grup", name: "Ege Resort Grubu" }
+    {
+      id: "10000000-0000-4000-8000-000000000001",
+      slug: "anadolu-otelleri",
+      name: "Anadolu Otelleri A.Ş."
+    },
+    {
+      id: "20000000-0000-4000-8000-000000000002",
+      slug: "ege-resort-grup",
+      name: "Ege Resort Grubu"
+    }
   ],
   properties: [
     {
@@ -596,10 +621,38 @@ export const PHASE4_DEMO_DATA = {
       propertyCode: "IST-BOS",
       propertyName: "Anadolu İstanbul Bosphorus",
       roomTypes: [
-        { code: "STD", name: "Standart Oda", baseCapacity: 2, maxCapacity: 2, baseRateMinor: 380000, currency: "TRY" },
-        { code: "SUP", name: "Superior Şehir", baseCapacity: 2, maxCapacity: 3, baseRateMinor: 490000, currency: "TRY" },
-        { code: "DLX", name: "Deluxe Deniz", baseCapacity: 2, maxCapacity: 3, baseRateMinor: 650000, currency: "TRY" },
-        { code: "STE", name: "Bosphorus Suite", baseCapacity: 2, maxCapacity: 4, baseRateMinor: 1150000, currency: "TRY" }
+        {
+          code: "STD",
+          name: "Standart Oda",
+          baseCapacity: 2,
+          maxCapacity: 2,
+          baseRateMinor: 380000,
+          currency: "TRY"
+        },
+        {
+          code: "SUP",
+          name: "Superior Şehir",
+          baseCapacity: 2,
+          maxCapacity: 3,
+          baseRateMinor: 490000,
+          currency: "TRY"
+        },
+        {
+          code: "DLX",
+          name: "Deluxe Deniz",
+          baseCapacity: 2,
+          maxCapacity: 3,
+          baseRateMinor: 650000,
+          currency: "TRY"
+        },
+        {
+          code: "STE",
+          name: "Bosphorus Suite",
+          baseCapacity: 2,
+          maxCapacity: 4,
+          baseRateMinor: 1150000,
+          currency: "TRY"
+        }
       ],
       rooms: [
         { roomNumber: "101", roomTypeCode: "STD", floor: 1, status: "CLEAN" },
@@ -614,8 +667,18 @@ export const PHASE4_DEMO_DATA = {
         { code: "FIN", name: "Muhasebe" }
       ],
       taxes: [
-        { code: "KDV_KONAKLAMA", name: "Konaklama KDV (%10)", rateBps: 1000, effectiveFrom: "2026-01-01" },
-        { code: "KONAKLAMA_VERGISI", name: "Konaklama Vergisi (%2)", rateBps: 200, effectiveFrom: "2026-01-01" }
+        {
+          code: "KDV_KONAKLAMA",
+          name: "Konaklama KDV (%10)",
+          rateBps: 1000,
+          effectiveFrom: "2026-01-01"
+        },
+        {
+          code: "KONAKLAMA_VERGISI",
+          name: "Konaklama Vergisi (%2)",
+          rateBps: 200,
+          effectiveFrom: "2026-01-01"
+        }
       ],
       policies: {
         checkInTime: "14:00",
@@ -633,8 +696,22 @@ export const PHASE4_DEMO_DATA = {
       propertyCode: "ANT-LAR",
       propertyName: "Anadolu Antalya Lara Resort",
       roomTypes: [
-        { code: "STD", name: "Standart Bahçe", baseCapacity: 2, maxCapacity: 3, baseRateMinor: 420000, currency: "TRY" },
-        { code: "FAM", name: "Aile Süiti", baseCapacity: 4, maxCapacity: 5, baseRateMinor: 840000, currency: "TRY" }
+        {
+          code: "STD",
+          name: "Standart Bahçe",
+          baseCapacity: 2,
+          maxCapacity: 3,
+          baseRateMinor: 420000,
+          currency: "TRY"
+        },
+        {
+          code: "FAM",
+          name: "Aile Süiti",
+          baseCapacity: 4,
+          maxCapacity: 5,
+          baseRateMinor: 840000,
+          currency: "TRY"
+        }
       ],
       rooms: [
         { roomNumber: "1001", roomTypeCode: "STD", floor: 1, status: "CLEAN" },
@@ -645,7 +722,12 @@ export const PHASE4_DEMO_DATA = {
         { code: "FB", name: "Yiyecek & İçecek" }
       ],
       taxes: [
-        { code: "KDV_KONAKLAMA", name: "Konaklama KDV (%10)", rateBps: 1000, effectiveFrom: "2026-01-01" }
+        {
+          code: "KDV_KONAKLAMA",
+          name: "Konaklama KDV (%10)",
+          rateBps: 1000,
+          effectiveFrom: "2026-01-01"
+        }
       ],
       policies: {
         checkInTime: "15:00",
@@ -660,8 +742,10 @@ export const PHASE4_DEMO_DATA = {
   ] satisfies readonly PropertyWizardConfig[],
   sampleCsv: {
     ROOM: "roomNumber,roomTypeCode,floor,status\n102,STD,1,CLEAN\n103,STD,1,DIRTY\n209,SUP,2,CLEAN",
-    PRODUCT: "sku,name,category,unitPriceMinor\nFB-001,Türk Kahvesi,İçecek,14000\nFB-002,Serpme Kahvaltı,Restoran,85000",
-    ACCOUNT: "accountCode,name,taxNumber,creditLimitMinor\nCAR-101,Turizm Acentesi A.Ş.,1234567890,50000000\nCAR-102,Gıda Tedarik Ltd.,9876543210,15000000"
+    PRODUCT:
+      "sku,name,category,unitPriceMinor\nFB-001,Türk Kahvesi,İçecek,14000\nFB-002,Serpme Kahvaltı,Restoran,85000",
+    ACCOUNT:
+      "accountCode,name,taxNumber,creditLimitMinor\nCAR-101,Turizm Acentesi A.Ş.,1234567890,50000000\nCAR-102,Gıda Tedarik Ltd.,9876543210,15000000"
   },
   platformSubscriptions: [
     {
@@ -670,7 +754,17 @@ export const PHASE4_DEMO_DATA = {
       tenantSlug: "anadolu-hotels",
       plan: "ENTERPRISE",
       isActive: true,
-      enabledModules: ["pms", "pos", "fb", "finance", "rms", "channels", "energy", "dashboard", "admin"],
+      enabledModules: [
+        "pms",
+        "pos",
+        "fb",
+        "finance",
+        "rms",
+        "channels",
+        "energy",
+        "dashboard",
+        "admin"
+      ],
       usage: {
         propertiesCount: 2,
         roomsCount: 180,
@@ -1000,9 +1094,30 @@ export const PHASE5_DEMO_DATA = {
       children: 0,
       ratePlanCode: "BAR",
       nightlyRates: [
-        { businessDate: "2026-12-27", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" },
-        { businessDate: "2026-12-28", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" },
-        { businessDate: "2026-12-29", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" }
+        {
+          businessDate: "2026-12-27",
+          ratePlanCode: "BAR",
+          baseRateMinor: 420000,
+          taxMinor: 42000,
+          totalMinor: 462000,
+          currency: "TRY"
+        },
+        {
+          businessDate: "2026-12-28",
+          ratePlanCode: "BAR",
+          baseRateMinor: 420000,
+          taxMinor: 42000,
+          totalMinor: 462000,
+          currency: "TRY"
+        },
+        {
+          businessDate: "2026-12-29",
+          ratePlanCode: "BAR",
+          baseRateMinor: 420000,
+          taxMinor: 42000,
+          totalMinor: 462000,
+          currency: "TRY"
+        }
       ],
       totalAmountMinor: 1386000,
       currency: "TRY",
@@ -1047,8 +1162,22 @@ export const PHASE5_DEMO_DATA = {
       children: 0,
       ratePlanCode: "BAR",
       nightlyRates: [
-        { businessDate: "2026-12-26", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" },
-        { businessDate: "2026-12-27", ratePlanCode: "BAR", baseRateMinor: 420000, taxMinor: 42000, totalMinor: 462000, currency: "TRY" }
+        {
+          businessDate: "2026-12-26",
+          ratePlanCode: "BAR",
+          baseRateMinor: 420000,
+          taxMinor: 42000,
+          totalMinor: 462000,
+          currency: "TRY"
+        },
+        {
+          businessDate: "2026-12-27",
+          ratePlanCode: "BAR",
+          baseRateMinor: 420000,
+          taxMinor: 42000,
+          totalMinor: 462000,
+          currency: "TRY"
+        }
       ],
       totalAmountMinor: 924000,
       currency: "TRY",
@@ -1093,8 +1222,22 @@ export const PHASE5_DEMO_DATA = {
       children: 0,
       ratePlanCode: "NONREF",
       nightlyRates: [
-        { businessDate: "2026-12-25", ratePlanCode: "NONREF", baseRateMinor: 360000, taxMinor: 36000, totalMinor: 396000, currency: "TRY" },
-        { businessDate: "2026-12-26", ratePlanCode: "NONREF", baseRateMinor: 360000, taxMinor: 36000, totalMinor: 396000, currency: "TRY" }
+        {
+          businessDate: "2026-12-25",
+          ratePlanCode: "NONREF",
+          baseRateMinor: 360000,
+          taxMinor: 36000,
+          totalMinor: 396000,
+          currency: "TRY"
+        },
+        {
+          businessDate: "2026-12-26",
+          ratePlanCode: "NONREF",
+          baseRateMinor: 360000,
+          taxMinor: 36000,
+          totalMinor: 396000,
+          currency: "TRY"
+        }
       ],
       totalAmountMinor: 792000,
       currency: "TRY",
@@ -1310,7 +1453,12 @@ export const PHASE7_DEMO_DATA = {
       currency: "TRY" as const,
       taxGroupCode: "KDV_10",
       options: [
-        { id: "opt-side-salad", name: "Ekstra Roka Salatası", priceDeltaMinor: 8_500, currency: "TRY" as const }
+        {
+          id: "opt-side-salad",
+          name: "Ekstra Roka Salatası",
+          priceDeltaMinor: 8_500,
+          currency: "TRY" as const
+        }
       ],
       sendToKitchen: true,
       isActive: true
@@ -1327,7 +1475,12 @@ export const PHASE7_DEMO_DATA = {
       currency: "TRY" as const,
       taxGroupCode: "KDV_10",
       options: [
-        { id: "opt-pepper-sauce", name: "Tane Karabiber Sos", priceDeltaMinor: 5_000, currency: "TRY" as const }
+        {
+          id: "opt-pepper-sauce",
+          name: "Tane Karabiber Sos",
+          priceDeltaMinor: 5_000,
+          currency: "TRY" as const
+        }
       ],
       sendToKitchen: true,
       isActive: true
@@ -2035,44 +2188,473 @@ export const PHASE10_DEMO_DATA: {
     }
   ],
   dailyMetrics: [
-    { id: "a2000000-0000-4000-8000-000000000001", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-18", occupiedRooms: 20, totalRooms: 60, occupancyRateBps: 3333, avgTempCelsius: 8, heatingDegreeDays: 10, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
-    { id: "a2000000-0000-4000-8000-000000000002", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-19", occupiedRooms: 26, totalRooms: 60, occupancyRateBps: 4333, avgTempCelsius: 9, heatingDegreeDays: 9, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
-    { id: "a2000000-0000-4000-8000-000000000003", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-20", occupiedRooms: 34, totalRooms: 60, occupancyRateBps: 5667, avgTempCelsius: 7, heatingDegreeDays: 11, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
-    { id: "a2000000-0000-4000-8000-000000000004", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-21", occupiedRooms: 42, totalRooms: 60, occupancyRateBps: 7000, avgTempCelsius: 6, heatingDegreeDays: 12, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
-    { id: "a2000000-0000-4000-8000-000000000005", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-22", occupiedRooms: 48, totalRooms: 60, occupancyRateBps: 8000, avgTempCelsius: 7, heatingDegreeDays: 11, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
-    { id: "a2000000-0000-4000-8000-000000000006", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-23", occupiedRooms: 54, totalRooms: 60, occupancyRateBps: 9000, avgTempCelsius: 8, heatingDegreeDays: 10, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
-    { id: "a2000000-0000-4000-8000-000000000007", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-24", occupiedRooms: 30, totalRooms: 60, occupancyRateBps: 5000, avgTempCelsius: 9, heatingDegreeDays: 9, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
-    { id: "a2000000-0000-4000-8000-000000000008", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-25", occupiedRooms: 56, totalRooms: 60, occupancyRateBps: 9333, avgTempCelsius: 8, heatingDegreeDays: 10, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
-    { id: "a2000000-0000-4000-8000-000000000009", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-26", occupiedRooms: 28, totalRooms: 60, occupancyRateBps: 4667, avgTempCelsius: 7, heatingDegreeDays: 11, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" },
-    { id: "a2000000-0000-4000-8000-000000000010", tenantId: TENANT_A, propertyId: PROP_A1, businessDate: "2026-12-27", occupiedRooms: 24, totalRooms: 60, occupancyRateBps: 4000, avgTempCelsius: 8, heatingDegreeDays: 10, coolingDegreeDays: 0, operatingHours: 24, season: "WINTER" }
+    {
+      id: "a2000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-18",
+      occupiedRooms: 20,
+      totalRooms: 60,
+      occupancyRateBps: 3333,
+      avgTempCelsius: 8,
+      heatingDegreeDays: 10,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    },
+    {
+      id: "a2000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-19",
+      occupiedRooms: 26,
+      totalRooms: 60,
+      occupancyRateBps: 4333,
+      avgTempCelsius: 9,
+      heatingDegreeDays: 9,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    },
+    {
+      id: "a2000000-0000-4000-8000-000000000003",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-20",
+      occupiedRooms: 34,
+      totalRooms: 60,
+      occupancyRateBps: 5667,
+      avgTempCelsius: 7,
+      heatingDegreeDays: 11,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    },
+    {
+      id: "a2000000-0000-4000-8000-000000000004",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-21",
+      occupiedRooms: 42,
+      totalRooms: 60,
+      occupancyRateBps: 7000,
+      avgTempCelsius: 6,
+      heatingDegreeDays: 12,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    },
+    {
+      id: "a2000000-0000-4000-8000-000000000005",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-22",
+      occupiedRooms: 48,
+      totalRooms: 60,
+      occupancyRateBps: 8000,
+      avgTempCelsius: 7,
+      heatingDegreeDays: 11,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    },
+    {
+      id: "a2000000-0000-4000-8000-000000000006",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-23",
+      occupiedRooms: 54,
+      totalRooms: 60,
+      occupancyRateBps: 9000,
+      avgTempCelsius: 8,
+      heatingDegreeDays: 10,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    },
+    {
+      id: "a2000000-0000-4000-8000-000000000007",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-24",
+      occupiedRooms: 30,
+      totalRooms: 60,
+      occupancyRateBps: 5000,
+      avgTempCelsius: 9,
+      heatingDegreeDays: 9,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    },
+    {
+      id: "a2000000-0000-4000-8000-000000000008",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-25",
+      occupiedRooms: 56,
+      totalRooms: 60,
+      occupancyRateBps: 9333,
+      avgTempCelsius: 8,
+      heatingDegreeDays: 10,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    },
+    {
+      id: "a2000000-0000-4000-8000-000000000009",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-26",
+      occupiedRooms: 28,
+      totalRooms: 60,
+      occupancyRateBps: 4667,
+      avgTempCelsius: 7,
+      heatingDegreeDays: 11,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    },
+    {
+      id: "a2000000-0000-4000-8000-000000000010",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      businessDate: "2026-12-27",
+      occupiedRooms: 24,
+      totalRooms: 60,
+      occupancyRateBps: 4000,
+      avgTempCelsius: 8,
+      heatingDegreeDays: 10,
+      coolingDegreeDays: 0,
+      operatingHours: 24,
+      season: "WINTER"
+    }
   ],
   readings: [
     // Ana Su Sayacı (dolulukla orantılı + 2026-12-27'de simüle su kaçağı)
-    { id: "a3000000-0000-4000-8000-000000000001", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-18", readingTimestampUtc: new Date("2026-12-18T23:55:00Z"), rawIndex: 1017, previousIndex: 1000, consumptionUnits: 17, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000002", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-19", readingTimestampUtc: new Date("2026-12-19T23:55:00Z"), rawIndex: 1037, previousIndex: 1017, consumptionUnits: 20, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000003", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-20", readingTimestampUtc: new Date("2026-12-20T23:55:00Z"), rawIndex: 1059, previousIndex: 1037, consumptionUnits: 22, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000004", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-21", readingTimestampUtc: new Date("2026-12-21T23:55:00Z"), rawIndex: 1084, previousIndex: 1059, consumptionUnits: 25, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000005", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-22", readingTimestampUtc: new Date("2026-12-22T23:55:00Z"), rawIndex: 1111, previousIndex: 1084, consumptionUnits: 27, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000006", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-23", readingTimestampUtc: new Date("2026-12-23T23:55:00Z"), rawIndex: 1140, previousIndex: 1111, consumptionUnits: 29, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000007", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-24", readingTimestampUtc: new Date("2026-12-24T23:55:00Z"), rawIndex: 1161, previousIndex: 1140, consumptionUnits: 21, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000008", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-25", readingTimestampUtc: new Date("2026-12-25T23:55:00Z"), rawIndex: 1191, previousIndex: 1161, consumptionUnits: 30, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: "Yüksek doluluk (%93), normal tüketim", createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000009", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-26", readingTimestampUtc: new Date("2026-12-26T23:55:00Z"), rawIndex: 1211, previousIndex: 1191, consumptionUnits: 20, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000010", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_ANA, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 1269, previousIndex: 1211, consumptionUnits: 58, source: "SIMULATOR", qualityFlag: "OK", isInterpolated: false, note: "Simüle su kaçağı artışı", createdByUserId: USER_MGR },
+    {
+      id: "a3000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-18",
+      readingTimestampUtc: new Date("2026-12-18T23:55:00Z"),
+      rawIndex: 1017,
+      previousIndex: 1000,
+      consumptionUnits: 17,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-19",
+      readingTimestampUtc: new Date("2026-12-19T23:55:00Z"),
+      rawIndex: 1037,
+      previousIndex: 1017,
+      consumptionUnits: 20,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000003",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-20",
+      readingTimestampUtc: new Date("2026-12-20T23:55:00Z"),
+      rawIndex: 1059,
+      previousIndex: 1037,
+      consumptionUnits: 22,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000004",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-21",
+      readingTimestampUtc: new Date("2026-12-21T23:55:00Z"),
+      rawIndex: 1084,
+      previousIndex: 1059,
+      consumptionUnits: 25,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000005",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-22",
+      readingTimestampUtc: new Date("2026-12-22T23:55:00Z"),
+      rawIndex: 1111,
+      previousIndex: 1084,
+      consumptionUnits: 27,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000006",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-23",
+      readingTimestampUtc: new Date("2026-12-23T23:55:00Z"),
+      rawIndex: 1140,
+      previousIndex: 1111,
+      consumptionUnits: 29,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000007",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-24",
+      readingTimestampUtc: new Date("2026-12-24T23:55:00Z"),
+      rawIndex: 1161,
+      previousIndex: 1140,
+      consumptionUnits: 21,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000008",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-25",
+      readingTimestampUtc: new Date("2026-12-25T23:55:00Z"),
+      rawIndex: 1191,
+      previousIndex: 1161,
+      consumptionUnits: 30,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: "Yüksek doluluk (%93), normal tüketim",
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000009",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-26",
+      readingTimestampUtc: new Date("2026-12-26T23:55:00Z"),
+      rawIndex: 1211,
+      previousIndex: 1191,
+      consumptionUnits: 20,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000010",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_ANA,
+      businessDate: "2026-12-27",
+      readingTimestampUtc: new Date("2026-12-27T23:55:00Z"),
+      rawIndex: 1269,
+      previousIndex: 1211,
+      consumptionUnits: 58,
+      source: "SIMULATOR",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: "Simüle su kaçağı artışı",
+      createdByUserId: USER_MGR
+    },
     // Su alt sayaçları (2026-12-27 toplamı = 10 + 12 + 16 = 38 m3; ana sayaç 58 m3 → 20 m3 fark!)
-    { id: "a3000000-0000-4000-8000-000000000011", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_KAT1, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 410, previousIndex: 400, consumptionUnits: 10, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000012", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_KAT2, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 512, previousIndex: 500, consumptionUnits: 12, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000013", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_SU_SPA, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 816, previousIndex: 800, consumptionUnits: 16, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
+    {
+      id: "a3000000-0000-4000-8000-000000000011",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_KAT1,
+      businessDate: "2026-12-27",
+      readingTimestampUtc: new Date("2026-12-27T23:55:00Z"),
+      rawIndex: 410,
+      previousIndex: 400,
+      consumptionUnits: 10,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000012",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_KAT2,
+      businessDate: "2026-12-27",
+      readingTimestampUtc: new Date("2026-12-27T23:55:00Z"),
+      rawIndex: 512,
+      previousIndex: 500,
+      consumptionUnits: 12,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000013",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_SU_SPA,
+      businessDate: "2026-12-27",
+      readingTimestampUtc: new Date("2026-12-27T23:55:00Z"),
+      rawIndex: 816,
+      previousIndex: 800,
+      consumptionUnits: 16,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
     // Elektrik ana + alt sayaçlar (2026-12-27)
-    { id: "a3000000-0000-4000-8000-000000000021", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_ELK_ANA, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 5052, previousIndex: 5000, consumptionUnits: 520, source: "IOT_API", qualityFlag: "MULTIPLIER_APPLIED", isInterpolated: false, note: "x10 akım trafosu çarpanı", createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000022", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_ELK_KAT1, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 1140, previousIndex: 1000, consumptionUnits: 140, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000023", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_ELK_KAT2, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 1160, previousIndex: 1000, consumptionUnits: 160, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR },
-    { id: "a3000000-0000-4000-8000-000000000024", tenantId: TENANT_A, propertyId: PROP_A1, meterId: METER_ELK_MUTFAK, businessDate: "2026-12-27", readingTimestampUtc: new Date("2026-12-27T23:55:00Z"), rawIndex: 1205, previousIndex: 1000, consumptionUnits: 205, source: "IOT_API", qualityFlag: "OK", isInterpolated: false, note: null, createdByUserId: USER_MGR }
+    {
+      id: "a3000000-0000-4000-8000-000000000021",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_ELK_ANA,
+      businessDate: "2026-12-27",
+      readingTimestampUtc: new Date("2026-12-27T23:55:00Z"),
+      rawIndex: 5052,
+      previousIndex: 5000,
+      consumptionUnits: 520,
+      source: "IOT_API",
+      qualityFlag: "MULTIPLIER_APPLIED",
+      isInterpolated: false,
+      note: "x10 akım trafosu çarpanı",
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000022",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_ELK_KAT1,
+      businessDate: "2026-12-27",
+      readingTimestampUtc: new Date("2026-12-27T23:55:00Z"),
+      rawIndex: 1140,
+      previousIndex: 1000,
+      consumptionUnits: 140,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000023",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_ELK_KAT2,
+      businessDate: "2026-12-27",
+      readingTimestampUtc: new Date("2026-12-27T23:55:00Z"),
+      rawIndex: 1160,
+      previousIndex: 1000,
+      consumptionUnits: 160,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    },
+    {
+      id: "a3000000-0000-4000-8000-000000000024",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      meterId: METER_ELK_MUTFAK,
+      businessDate: "2026-12-27",
+      readingTimestampUtc: new Date("2026-12-27T23:55:00Z"),
+      rawIndex: 1205,
+      previousIndex: 1000,
+      consumptionUnits: 205,
+      source: "IOT_API",
+      qualityFlag: "OK",
+      isInterpolated: false,
+      note: null,
+      createdByUserId: USER_MGR
+    }
   ],
   tariffSchedules: [
-    { id: "a4000000-0000-4000-8000-000000000001", tenantId: TENANT_A, propertyId: PROP_A1, utilityType: "ELECTRICITY", period: "DAY", startHour: 6, endHour: 17, rateMinorPerUnit: 450, currency: "TRY", effectiveFrom: "2026-01-01" },
-    { id: "a4000000-0000-4000-8000-000000000002", tenantId: TENANT_A, propertyId: PROP_A1, utilityType: "ELECTRICITY", period: "PEAK", startHour: 17, endHour: 22, rateMinorPerUnit: 680, currency: "TRY", effectiveFrom: "2026-01-01" },
-    { id: "a4000000-0000-4000-8000-000000000003", tenantId: TENANT_A, propertyId: PROP_A1, utilityType: "ELECTRICITY", period: "NIGHT", startHour: 22, endHour: 6, rateMinorPerUnit: 240, currency: "TRY", effectiveFrom: "2026-01-01" },
-    { id: "a4000000-0000-4000-8000-000000000004", tenantId: TENANT_A, propertyId: PROP_A1, utilityType: "WATER", period: "DAY", startHour: 0, endHour: 24, rateMinorPerUnit: 4500, currency: "TRY", effectiveFrom: "2026-01-01" }
+    {
+      id: "a4000000-0000-4000-8000-000000000001",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      utilityType: "ELECTRICITY",
+      period: "DAY",
+      startHour: 6,
+      endHour: 17,
+      rateMinorPerUnit: 450,
+      currency: "TRY",
+      effectiveFrom: "2026-01-01"
+    },
+    {
+      id: "a4000000-0000-4000-8000-000000000002",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      utilityType: "ELECTRICITY",
+      period: "PEAK",
+      startHour: 17,
+      endHour: 22,
+      rateMinorPerUnit: 680,
+      currency: "TRY",
+      effectiveFrom: "2026-01-01"
+    },
+    {
+      id: "a4000000-0000-4000-8000-000000000003",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      utilityType: "ELECTRICITY",
+      period: "NIGHT",
+      startHour: 22,
+      endHour: 6,
+      rateMinorPerUnit: 240,
+      currency: "TRY",
+      effectiveFrom: "2026-01-01"
+    },
+    {
+      id: "a4000000-0000-4000-8000-000000000004",
+      tenantId: TENANT_A,
+      propertyId: PROP_A1,
+      utilityType: "WATER",
+      period: "DAY",
+      startHour: 0,
+      endHour: 24,
+      rateMinorPerUnit: 4500,
+      currency: "TRY",
+      effectiveFrom: "2026-01-01"
+    }
   ],
   anomalyTasks: [
     {
@@ -2213,12 +2795,44 @@ export const PHASE11_DEMO_DATA = {
       paceVsLastYearBps: 1200,
       bookingVelocityPerHourX100: 67,
       channelBreakdown: [
-        { key: "DIRECT", soldRooms: 12, roomRevenueMinor: 5_400_000, adrMinor: 450_000, cancelledRooms: 0, noShowRooms: 0, losX100: 210 },
-        { key: "OTA", soldRooms: 15, roomRevenueMinor: 6_750_000, adrMinor: 450_000, cancelledRooms: 1, noShowRooms: 0, losX100: 190 }
+        {
+          key: "DIRECT",
+          soldRooms: 12,
+          roomRevenueMinor: 5_400_000,
+          adrMinor: 450_000,
+          cancelledRooms: 0,
+          noShowRooms: 0,
+          losX100: 210
+        },
+        {
+          key: "OTA",
+          soldRooms: 15,
+          roomRevenueMinor: 6_750_000,
+          adrMinor: 450_000,
+          cancelledRooms: 1,
+          noShowRooms: 0,
+          losX100: 190
+        }
       ],
       segmentBreakdown: [
-        { key: "LEISURE", soldRooms: 20, roomRevenueMinor: 9_000_000, adrMinor: 450_000, cancelledRooms: 1, noShowRooms: 0, losX100: 200 },
-        { key: "CORPORATE", soldRooms: 7, roomRevenueMinor: 3_150_000, adrMinor: 450_000, cancelledRooms: 0, noShowRooms: 0, losX100: 200 }
+        {
+          key: "LEISURE",
+          soldRooms: 20,
+          roomRevenueMinor: 9_000_000,
+          adrMinor: 450_000,
+          cancelledRooms: 1,
+          noShowRooms: 0,
+          losX100: 200
+        },
+        {
+          key: "CORPORATE",
+          soldRooms: 7,
+          roomRevenueMinor: 3_150_000,
+          adrMinor: 450_000,
+          cancelledRooms: 0,
+          noShowRooms: 0,
+          losX100: 200
+        }
       ],
       capturedAtUtc: new Date("2026-12-27T12:00:00Z")
     },
@@ -2302,9 +2916,24 @@ export const PHASE11_DEMO_DATA = {
     }
   ],
   historicalPickupPoints: [
-    { businessDate: "2026-12-20" as const, actualFinalSoldRooms: 26, otbAtSameLeadTime: 22, historicalPickupToArrival: 4 },
-    { businessDate: "2026-12-21" as const, actualFinalSoldRooms: 28, otbAtSameLeadTime: 23, historicalPickupToArrival: 5 },
-    { businessDate: "2026-12-22" as const, actualFinalSoldRooms: 24, otbAtSameLeadTime: 21, historicalPickupToArrival: 3 }
+    {
+      businessDate: "2026-12-20" as const,
+      actualFinalSoldRooms: 26,
+      otbAtSameLeadTime: 22,
+      historicalPickupToArrival: 4
+    },
+    {
+      businessDate: "2026-12-21" as const,
+      actualFinalSoldRooms: 28,
+      otbAtSameLeadTime: 23,
+      historicalPickupToArrival: 5
+    },
+    {
+      businessDate: "2026-12-22" as const,
+      actualFinalSoldRooms: 24,
+      otbAtSameLeadTime: 21,
+      historicalPickupToArrival: 3
+    }
   ],
   heatmap90Days: [
     { weekLabel: "H1", dayLabel: "Pzt", occupancyPct: 62 },
@@ -2705,8 +3334,10 @@ export const PHASE13_DEMO_DATA = {
       category: "STOCK_VARIANCE" as const,
       titleTr: "F&B Antrikot & Zeytinyağı Teorik-Fiili Sapması",
       titleEn: "F&B Ribeye & Olive Oil Theoretical-Actual Variance",
-      descriptionTr: "Ana mutfak kör sayımında teorik reçete tüketimine göre %6.4 fire dışı sapma tespit edildi.",
-      descriptionEn: "Main kitchen blind count detected 6.4% unexplained variance vs theoretical recipe usage.",
+      descriptionTr:
+        "Ana mutfak kör sayımında teorik reçete tüketimine göre %6.4 fire dışı sapma tespit edildi.",
+      descriptionEn:
+        "Main kitchen blind count detected 6.4% unexplained variance vs theoretical recipe usage.",
       impactMinor: 425_000,
       currency: "TRY" as const,
       eventCount: 4,
@@ -2720,8 +3351,10 @@ export const PHASE13_DEMO_DATA = {
       category: "ENERGY_ANOMALY" as const,
       titleTr: "Gece Su Tüketimi Anomalisi (Blok B)",
       titleEn: "Overnight Water Consumption Anomaly (Block B)",
-      descriptionTr: "02:00-05:00 arası baz çizgi üstü +18.5 m³ su tüketimi; tesisat kaçağı şüphesi.",
-      descriptionEn: "+18.5 m³ water usage above baseline between 02:00-05:00; suspected pipe leak.",
+      descriptionTr:
+        "02:00-05:00 arası baz çizgi üstü +18.5 m³ su tüketimi; tesisat kaçağı şüphesi.",
+      descriptionEn:
+        "+18.5 m³ water usage above baseline between 02:00-05:00; suspected pipe leak.",
       impactMinor: 610_000,
       currency: "TRY" as const,
       eventCount: 3,
@@ -2735,7 +3368,8 @@ export const PHASE13_DEMO_DATA = {
       category: "CANCELLATION_OVERRIDE" as const,
       titleTr: "Yetkili Override ve Son Dakika İptal Yoğunluğu",
       titleEn: "Manager Override & Last-Minute Cancellation Spike",
-      descriptionTr: "Son 24 saatte 7 adet folio override ve 3 adet ücretsiz geç iptal işlemi gerçekleşti.",
+      descriptionTr:
+        "Son 24 saatte 7 adet folio override ve 3 adet ücretsiz geç iptal işlemi gerçekleşti.",
       descriptionEn: "7 folio overrides and 3 fee-waived late cancellations in the last 24 hours.",
       impactMinor: 290_000,
       currency: "TRY" as const,
@@ -2750,7 +3384,8 @@ export const PHASE13_DEMO_DATA = {
       category: "CASH_VARIANCE" as const,
       titleTr: "Lobi Bar Vardiya Kasa Farkı",
       titleEn: "Lobby Bar Shift Cash Drawer Variance",
-      descriptionTr: "Akşam vardiyası Z-raporu kapanışında nakit kasada -1.450 TL açık tespit edildi.",
+      descriptionTr:
+        "Akşam vardiyası Z-raporu kapanışında nakit kasada -1.450 TL açık tespit edildi.",
       descriptionEn: "Evening shift Z-report closing recorded -1,450 TRY cash drawer shortage.",
       impactMinor: 145_000,
       currency: "TRY" as const,
@@ -2849,7 +3484,8 @@ export const PHASE14_DEMO_DATA = {
       vector: "XSS / Clickjacking / MIME Sniffing",
       severity: "HIGH" as const,
       status: "REMEDIATED" as const,
-      evidence: "next.config.ts CSP, HSTS, X-Frame-Options: DENY ve X-Content-Type-Options: nosniff."
+      evidence:
+        "next.config.ts CSP, HSTS, X-Frame-Options: DENY ve X-Content-Type-Options: nosniff."
     }
   ],
   keyVersions: [
@@ -2893,7 +3529,8 @@ export const PHASE14_DEMO_DATA = {
       status: "PASSED" as const,
       executedByUserId: USER_A_MANAGER,
       executedAtUtc: "2026-12-27T04:10:00.000Z",
-      reportSummary: "Tatbikat PASSED (RPO/RTO UYUMLU): Süre 412 sn, RPO 4 dk, RTO 7 dk, Doğrulanan kayıt: 14820"
+      reportSummary:
+        "Tatbikat PASSED (RPO/RTO UYUMLU): Süre 412 sn, RPO 4 dk, RTO 7 dk, Doğrulanan kayıt: 14820"
     },
     {
       id: "drill-b1-1",
@@ -2909,7 +3546,8 @@ export const PHASE14_DEMO_DATA = {
       status: "PASSED" as const,
       executedByUserId: USER_B_ADMIN,
       executedAtUtc: "2026-12-27T05:00:00.000Z",
-      reportSummary: "Tatbikat PASSED (RPO/RTO UYUMLU): Süre 640 sn, RPO 9 dk, RTO 18 dk, Doğrulanan kayıt: 5120"
+      reportSummary:
+        "Tatbikat PASSED (RPO/RTO UYUMLU): Süre 640 sn, RPO 9 dk, RTO 18 dk, Doğrulanan kayıt: 5120"
     }
   ],
   incidents: [
@@ -2924,7 +3562,8 @@ export const PHASE14_DEMO_DATA = {
       kvkkBreachNotificationRequired: false,
       kvkkDeadlineUtc: null,
       kvkkNotifiedAtUtc: null,
-      containmentNotes: "Hız sınırı devreye girdi, IP geçici olarak engellendi; veri sızıntısı yok.",
+      containmentNotes:
+        "Hız sınırı devreye girdi, IP geçici olarak engellendi; veri sızıntısı yok.",
       version: 1
     }
   ],
@@ -2975,7 +3614,8 @@ export const PHASE15_DEMO_DATA = {
       monthCloseDurationMinutes: 480, // 8 saat
       parallelRunMatchRateBps: 0,
       rollbackPlanReady: true,
-      rollbackTriggerNotes: "İlk 14 gün eski PMS paralel çalışır; %99.5 mutabakat altında geçiş durdurulur.",
+      rollbackTriggerNotes:
+        "İlk 14 gün eski PMS paralel çalışır; %99.5 mutabakat altında geçiş durdurulur.",
       version: 1
     },
     {
@@ -2992,7 +3632,8 @@ export const PHASE15_DEMO_DATA = {
       monthCloseDurationMinutes: 115, // 1 saat 55 dk
       parallelRunMatchRateBps: 9980, // %99,80
       rollbackPlanReady: true,
-      rollbackTriggerNotes: "Geri dönüş planı hazır: günlük CSV/JSON anlık görüntüsü + son 24 saat yevmiye yedeklemesi.",
+      rollbackTriggerNotes:
+        "Geri dönüş planı hazır: günlük CSV/JSON anlık görüntüsü + son 24 saat yevmiye yedeklemesi.",
       version: 2
     },
     {
@@ -3023,7 +3664,8 @@ export const PHASE15_DEMO_DATA = {
       moduleCode: "PMS",
       severity: "INFO" as const,
       rating: 5 as const,
-      comment: "Sürükle-bırak oda takvimi ve klavye kısayolları yoğun check-in saatinde çok hızlandırdı.",
+      comment:
+        "Sürükle-bırak oda takvimi ve klavye kısayolları yoğun check-in saatinde çok hızlandırdı.",
       status: "TRIAGED" as const,
       createdAtUtc: "2026-12-26T14:20:00.000Z"
     },
@@ -3036,7 +3678,8 @@ export const PHASE15_DEMO_DATA = {
       moduleCode: "FINANCE",
       severity: "IMPROVEMENT" as const,
       rating: 4 as const,
-      comment: "Mizan satırından kaynak adisyona tek tıkla inmek ay sonu kapanışını 8 saatten 2 saatin altına düşürdü.",
+      comment:
+        "Mizan satırından kaynak adisyona tek tıkla inmek ay sonu kapanışını 8 saatten 2 saatin altına düşürdü.",
       status: "OPEN" as const,
       createdAtUtc: "2026-12-27T09:10:00.000Z"
     }

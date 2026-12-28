@@ -43,7 +43,9 @@ export default function PmsPage() {
   const [selectedReservation, setSelectedReservation] = useState<Reservation | null>(null);
 
   const businessDate = PHASE5_DEMO_DATA.businessDate;
-  const [reservations, setReservations] = useState<readonly Reservation[]>(PHASE5_DEMO_DATA.reservations);
+  const [reservations, setReservations] = useState<readonly Reservation[]>(
+    PHASE5_DEMO_DATA.reservations
+  );
   const [guests, setGuests] = useState<readonly GuestProfile[]>(PHASE5_DEMO_DATA.guests);
   const [changeHistory, setChangeHistory] = useState<readonly ReservationChangeHistoryEntry[]>(
     PHASE5_DEMO_DATA.changeHistory
@@ -75,9 +77,18 @@ export default function PmsPage() {
     [activePropertyId]
   );
 
-  const arrivals = useMemo(() => filterArrivals(propReservations, businessDate), [propReservations, businessDate]);
-  const departures = useMemo(() => filterDepartures(propReservations, businessDate), [propReservations, businessDate]);
-  const inHouse = useMemo(() => filterInHouse(propReservations, businessDate), [propReservations, businessDate]);
+  const arrivals = useMemo(
+    () => filterArrivals(propReservations, businessDate),
+    [propReservations, businessDate]
+  );
+  const departures = useMemo(
+    () => filterDepartures(propReservations, businessDate),
+    [propReservations, businessDate]
+  );
+  const inHouse = useMemo(
+    () => filterInHouse(propReservations, businessDate),
+    [propReservations, businessDate]
+  );
 
   const dailyInventory = useMemo(
     () =>
@@ -109,7 +120,9 @@ export default function PmsPage() {
     setReservations((prev) =>
       prev.map((r) => (r.id === resId ? { ...r, status: nextStatus, version: r.version + 1 } : r))
     );
-    setSelectedReservation((prev) => (prev && prev.id === resId ? { ...prev, status: nextStatus } : prev));
+    setSelectedReservation((prev) =>
+      prev && prev.id === resId ? { ...prev, status: nextStatus } : prev
+    );
     notify(`Rezervasyon durumu güncellendi: ${nextStatus}`, "success");
   };
 
@@ -129,7 +142,8 @@ export default function PmsPage() {
             shiftDays: params.shiftDays,
             extendNights: params.extendNights
           });
-          const ratePlan = propRatePlans.find((rp) => rp.code === r.ratePlanCode) ?? propRatePlans[0]!;
+          const ratePlan =
+            propRatePlans.find((rp) => rp.code === r.ratePlanCode) ?? propRatePlans[0]!;
           const pricing = calculateNightlyRates({
             checkInDate: nextDates.checkInDate,
             checkOutDate: nextDates.checkOutDate,
@@ -196,7 +210,12 @@ export default function PmsPage() {
             <button
               type="button"
               className="ui-btn"
-              style={{ backgroundColor: "#ffffff", color: "#1D4ED8", fontWeight: 700, minHeight: "44px" }}
+              style={{
+                backgroundColor: "#ffffff",
+                color: "#1D4ED8",
+                fontWeight: 700,
+                minHeight: "44px"
+              }}
               onClick={() => setWizardOpen(true)}
             >
               + {t.newReservation}
@@ -210,9 +229,24 @@ export default function PmsPage() {
               gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))"
             }}
           >
-            <KpiCard title={t.kpis.arrivals} value={String(arrivals.length)} delta="Bugün" formula="check_in = iş günü" />
-            <KpiCard title={t.kpis.departures} value={String(departures.length)} delta="Bugün" formula="check_out = iş günü" />
-            <KpiCard title={t.kpis.inHouse} value={String(inHouse.length)} delta="Aktif" formula="CHECKED_IN" />
+            <KpiCard
+              title={t.kpis.arrivals}
+              value={String(arrivals.length)}
+              delta="Bugün"
+              formula="check_in = iş günü"
+            />
+            <KpiCard
+              title={t.kpis.departures}
+              value={String(departures.length)}
+              delta="Bugün"
+              formula="check_out = iş günü"
+            />
+            <KpiCard
+              title={t.kpis.inHouse}
+              value={String(inHouse.length)}
+              delta="Aktif"
+              formula="CHECKED_IN"
+            />
             <KpiCard
               title={t.kpis.availableToSell}
               value={String(totalAvailableToSell)}
@@ -221,7 +255,10 @@ export default function PmsPage() {
             />
           </section>
 
-          <nav aria-label="PMS Sekmeleri" style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          <nav
+            aria-label="PMS Sekmeleri"
+            style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}
+          >
             {(["tapeChart", "lists", "inventory", "guests"] as const).map((tabKey) => (
               <button
                 key={tabKey}
@@ -237,7 +274,10 @@ export default function PmsPage() {
 
           {activeTab === "tapeChart" &&
             (propRooms.length === 0 ? (
-              <EmptyState title="Bu tesis için fiziksel oda bulunamadı" description="Yönetim modülünden oda ekleyin." />
+              <EmptyState
+                title="Bu tesis için fiziksel oda bulunamadı"
+                description="Yönetim modülünden oda ekleyin."
+              />
             ) : (
               <TapeChart
                 startDate={addDaysToBusinessDate(businessDate, -1)}
@@ -251,10 +291,26 @@ export default function PmsPage() {
             ))}
 
           {activeTab === "lists" && (
-            <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
+            <div
+              style={{
+                display: "grid",
+                gap: "1rem",
+                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))"
+              }}
+            >
               {[
-                { title: t.lists.arrivals, items: arrivals, actionLabel: "Check-In", nextStatus: "CHECKED_IN" as const },
-                { title: t.lists.departures, items: departures, actionLabel: "Check-Out", nextStatus: "CHECKED_OUT" as const },
+                {
+                  title: t.lists.arrivals,
+                  items: arrivals,
+                  actionLabel: "Check-In",
+                  nextStatus: "CHECKED_IN" as const
+                },
+                {
+                  title: t.lists.departures,
+                  items: departures,
+                  actionLabel: "Check-Out",
+                  nextStatus: "CHECKED_OUT" as const
+                },
                 { title: t.lists.inHouse, items: inHouse, actionLabel: null, nextStatus: null }
               ].map((group) => (
                 <div key={group.title} className="ui-card" style={{ padding: "1rem" }}>
@@ -262,7 +318,9 @@ export default function PmsPage() {
                     {group.title} ({group.items.length})
                   </h2>
                   {group.items.length === 0 ? (
-                    <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem" }}>Kayıt yok.</p>
+                    <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem" }}>
+                      Kayıt yok.
+                    </p>
                   ) : (
                     <div style={{ display: "grid", gap: "0.5rem" }}>
                       {group.items.map((res) => (
@@ -281,7 +339,8 @@ export default function PmsPage() {
                           <div>
                             <div style={{ fontWeight: 600 }}>{res.guestName}</div>
                             <div style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>
-                              {res.confirmationCode} · Oda {res.assignedRoomNumber ?? "Atanmadı"} ({res.roomTypeCode})
+                              {res.confirmationCode} · Oda {res.assignedRoomNumber ?? "Atanmadı"} (
+                              {res.roomTypeCode})
                             </div>
                           </div>
                           {group.actionLabel && group.nextStatus && (
@@ -358,7 +417,9 @@ export default function PmsPage() {
           {activeTab === "guests" && (
             <div style={{ display: "grid", gap: "1rem" }}>
               <div className="ui-card" style={{ padding: "1rem" }}>
-                <h2 style={{ margin: "0 0 0.75rem", fontSize: "1rem" }}>Misafir Profilleri & KVKK</h2>
+                <h2 style={{ margin: "0 0 0.75rem", fontSize: "1rem" }}>
+                  Misafir Profilleri & KVKK
+                </h2>
                 <div style={{ display: "grid", gap: "0.5rem" }}>
                   {propGuests.map((g) => (
                     <div
@@ -389,10 +450,7 @@ export default function PmsPage() {
                           className="ui-btn ui-btn-ghost"
                           style={{ minHeight: "44px" }}
                           onClick={() =>
-                            handleMergeDuplicateGuest(
-                              "64000000-0000-4000-8000-000000000001",
-                              g.id
-                            )
+                            handleMergeDuplicateGuest("64000000-0000-4000-8000-000000000001", g.id)
                           }
                         >
                           Emre Karahan ile Birleştir
@@ -408,7 +466,11 @@ export default function PmsPage() {
 
         <SidePanel
           open={Boolean(selectedReservation)}
-          title={selectedReservation ? `${selectedReservation.confirmationCode} — ${selectedReservation.guestName}` : ""}
+          title={
+            selectedReservation
+              ? `${selectedReservation.confirmationCode} — ${selectedReservation.guestName}`
+              : ""
+          }
           onClose={() => setSelectedReservation(null)}
         >
           {selectedReservation && (
@@ -420,10 +482,16 @@ export default function PmsPage() {
                 </span>
               </div>
               <div className="tabular-nums" style={{ fontSize: "0.875rem" }}>
-                Tarih: {selectedReservation.checkInDate} → {selectedReservation.checkOutDate} ({selectedReservation.nights} gece)
+                Tarih: {selectedReservation.checkInDate} → {selectedReservation.checkOutDate} (
+                {selectedReservation.nights} gece)
               </div>
               <div className="tabular-nums" style={{ fontSize: "0.875rem" }}>
-                Toplam: {formatMoneyMinor(selectedReservation.totalAmountMinor, selectedReservation.currency, locale)}
+                Toplam:{" "}
+                {formatMoneyMinor(
+                  selectedReservation.totalAmountMinor,
+                  selectedReservation.currency,
+                  locale
+                )}
               </div>
               <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                 {selectedReservation.status === "CONFIRMED" && (
@@ -444,7 +512,8 @@ export default function PmsPage() {
                     Check-Out
                   </button>
                 )}
-                {(selectedReservation.status === "OPTION" || selectedReservation.status === "CONFIRMED") && (
+                {(selectedReservation.status === "OPTION" ||
+                  selectedReservation.status === "CONFIRMED") && (
                   <button
                     type="button"
                     className="ui-btn ui-btn-ghost"
@@ -469,7 +538,8 @@ export default function PmsPage() {
           labels={t.wizard}
           onClose={() => setWizardOpen(false)}
           onSubmit={(payload) => {
-            const ratePlan = propRatePlans.find((rp) => rp.code === payload.ratePlanCode) ?? propRatePlans[0]!;
+            const ratePlan =
+              propRatePlans.find((rp) => rp.code === payload.ratePlanCode) ?? propRatePlans[0]!;
             const pricing = calculateNightlyRates({
               checkInDate: payload.checkInDate,
               checkOutDate: payload.checkOutDate,

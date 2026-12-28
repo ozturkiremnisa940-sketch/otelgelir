@@ -24,7 +24,9 @@ export function maskDocumentNumber(raw: string): string {
  */
 export function assertRoomReadyForCheckIn(room: PmsPhysicalRoom): void {
   if (room.status === "OOO" || room.status === "OOS") {
-    throw new Error(`Oda ${room.roomNumber} bakımda veya kapalı (${room.status}); check-in yapılamaz.`);
+    throw new Error(
+      `Oda ${room.roomNumber} bakımda veya kapalı (${room.status}); check-in yapılamaz.`
+    );
   }
   if (room.status === "DIRTY") {
     throw new Error(`Oda ${room.roomNumber} kirli (DIRTY); önce housekeeping temizliği gerekir.`);

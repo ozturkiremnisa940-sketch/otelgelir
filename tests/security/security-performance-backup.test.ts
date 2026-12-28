@@ -11,9 +11,16 @@ import {
   scanTextForSecrets
 } from "@/domain/security/security-rules";
 import { InMemoryAuditStore } from "@/service/audit/audit-log";
-import { decryptAtRest, encryptAtRest, InMemorySecretsManager } from "@/service/security/crypto-kms";
+import {
+  decryptAtRest,
+  encryptAtRest,
+  InMemorySecretsManager
+} from "@/service/security/crypto-kms";
 import { ObservabilityCollector, TtlReadCache } from "@/service/security/observability";
-import { InMemorySecurityOpsService, type SecurityActor } from "@/service/security/security-ops-service";
+import {
+  InMemorySecurityOpsService,
+  type SecurityActor
+} from "@/service/security/security-ops-service";
 import { InMemoryIdempotencyStore } from "@/service/shared/idempotency";
 
 const TENANT_A = PHASE2_SEED.tenants[0]!.id;
@@ -63,7 +70,10 @@ function createService() {
 
 describe("Faz 14: Güvenlik, Performans, Yedekleme ve Veri Yönetişimi", () => {
   it("STRIDE ve sızma testi kabulü: açık CRITICAL veya HIGH güvenlik açığı yoktur", () => {
-    const result = evaluateSecurityPosture(PHASE14_DEMO_DATA.threats, PHASE14_DEMO_DATA.pentestFindings);
+    const result = evaluateSecurityPosture(
+      PHASE14_DEMO_DATA.threats,
+      PHASE14_DEMO_DATA.pentestFindings
+    );
     expect(result.openCriticalCount).toBe(0);
     expect(result.openHighCount).toBe(0);
     expect(result.acceptancePassed).toBe(true);
@@ -89,7 +99,11 @@ describe("Faz 14: Güvenlik, Performans, Yedekleme ve Veri Yönetişimi", () => 
 
   it("AES-256-GCM beklemede şifreleme ve sıfır kesintili anahtar döndürme çalışır", async () => {
     const kms = new InMemorySecretsManager();
-    const v1 = kms.registerInitialKey("folio-pii", "master-secret-v1-32-chars-minimum", "2026-12-27T00:00:00.000Z");
+    const v1 = kms.registerInitialKey(
+      "folio-pii",
+      "master-secret-v1-32-chars-minimum",
+      "2026-12-27T00:00:00.000Z"
+    );
     const envelopeV1 = encryptAtRest("12345678901", v1.rawSecret, v1.keyAlias, v1.version);
     expect(decryptAtRest(envelopeV1, v1.rawSecret)).toBe("12345678901");
 
@@ -107,7 +121,9 @@ describe("Faz 14: Güvenlik, Performans, Yedekleme ve Veri Yönetişimi", () => 
       nowUtc: "2026-12-27T02:00:00.000Z"
     });
     expect(keyRow.version).toBe(2);
-    expect(auditStore.listByTenant(TENANT_A).some((a) => a.action === "security.key.rotated")).toBe(true);
+    expect(auditStore.listByTenant(TENANT_A).some((a) => a.action === "security.key.rotated")).toBe(
+      true
+    );
   });
 
   it("SLO hedefleri (p95 < 500ms, erişilebilirlik >= %99,9), cache ve alarm kuralları doğrulanır", () => {
@@ -126,7 +142,9 @@ describe("Faz 14: Güvenlik, Performans, Yedekleme ve Veri Yönetişimi", () => 
     expect(slo.p95Ms).toBeLessThan(500);
     expect(slo.availabilityPct).toBeGreaterThanOrEqual(99.9);
     expect(slo.compliant).toBe(true);
-    expect(collector.evaluateSystemAlerts("reservations", 4, "2026-12-27T10:01:00.000Z")).toHaveLength(0);
+    expect(
+      collector.evaluateSystemAlerts("reservations", 4, "2026-12-27T10:01:00.000Z")
+    ).toHaveLength(0);
 
     const breachSlo = evaluateSloCompliance("slow-api", [600, 750, 800], 10);
     expect(breachSlo.compliant).toBe(false);
@@ -157,7 +175,9 @@ describe("Faz 14: Güvenlik, Performans, Yedekleme ve Veri Yönetişimi", () => 
     });
     expect(drill.status).toBe("PASSED");
     expect(drill.reportSummary).toContain("Süre 455 sn");
-    expect(auditStore.listByTenant(TENANT_A).some((a) => a.action === "security.backup.restore_drill")).toBe(true);
+    expect(
+      auditStore.listByTenant(TENANT_A).some((a) => a.action === "security.backup.restore_drill")
+    ).toBe(true);
   });
 
   it("olay müdahale ve KVKK 72 saat ihlal bildirimi akışı çalışır", async () => {
@@ -186,16 +206,25 @@ describe("Faz 14: Güvenlik, Performans, Yedekleme ve Veri Yönetişimi", () => 
     });
     expect(notified.status).toBe("CONTAINED");
     expect(notified.version).toBe(2);
-    expect(auditStore.listByTenant(TENANT_A).some((a) => a.action === "security.incident.kvkk_notified")).toBe(true);
+    expect(
+      auditStore.listByTenant(TENANT_A).some((a) => a.action === "security.incident.kvkk_notified")
+    ).toBe(true);
   });
 
   it("veri sınıflandırma, saklama ve legal hold korumasını uygular; RBAC ve tenant izolasyonunu zorlar", async () => {
     const { service } = createService();
-    const gov = service.listDataGovernanceRecords(tenantAdminActor, PROP_A1, "2027-03-01T00:00:00.000Z");
-    expect(gov).toHaveLength(2);
-    expect(evaluateDataRetentionStatus(PHASE14_DEMO_DATA.dataGovernanceRecords[1]!, "2028-01-01T00:00:00.000Z")).toBe(
-      "LEGAL_HOLD"
+    const gov = service.listDataGovernanceRecords(
+      tenantAdminActor,
+      PROP_A1,
+      "2027-03-01T00:00:00.000Z"
     );
+    expect(gov).toHaveLength(2);
+    expect(
+      evaluateDataRetentionStatus(
+        PHASE14_DEMO_DATA.dataGovernanceRecords[1]!,
+        "2028-01-01T00:00:00.000Z"
+      )
+    ).toBe("LEGAL_HOLD");
 
     await expect(
       service.recordDataPurge(tenantAdminActor, {

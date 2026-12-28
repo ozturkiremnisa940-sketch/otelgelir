@@ -64,7 +64,11 @@ function decodeBase32(base32: string): Buffer {
 /**
  * RFC 6238 TOTP kodu üretir (30 sn adım, 6 hane).
  */
-export function generateTotpCode(base32Secret: string, timestampMs = Date.now(), stepSec = 30): string {
+export function generateTotpCode(
+  base32Secret: string,
+  timestampMs = Date.now(),
+  stepSec = 30
+): string {
   const key = decodeBase32(base32Secret);
   const counter = Math.floor(timestampMs / 1000 / stepSec);
   const buf = Buffer.alloc(8);
@@ -115,7 +119,10 @@ export class LoginRateLimiter {
     private readonly windowMs = 15 * 60 * 1000
   ) {}
 
-  checkAndConsume(key: string, nowMs = Date.now()): { allowed: boolean; remaining: number; retryAfterMs: number } {
+  checkAndConsume(
+    key: string,
+    nowMs = Date.now()
+  ): { allowed: boolean; remaining: number; retryAfterMs: number } {
     const current = this.attempts.get(key);
     if (!current || current.resetAt <= nowMs) {
       this.attempts.set(key, { count: 1, resetAt: nowMs + this.windowMs });

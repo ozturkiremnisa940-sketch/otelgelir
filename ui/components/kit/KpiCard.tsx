@@ -69,7 +69,14 @@ export function KpiCard({
           : undefined
       }
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.5rem" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          gap: "0.5rem"
+        }}
+      >
         <span
           style={{
             fontSize: "0.85rem",
@@ -80,7 +87,10 @@ export function KpiCard({
           {resolvedTitle}
         </span>
         {resolvedDelta && (
-          <span className="tabular-nums" style={{ fontSize: "0.78rem", fontWeight: 700, color: deltaColor }}>
+          <span
+            className="tabular-nums"
+            style={{ fontSize: "0.78rem", fontWeight: 700, color: deltaColor }}
+          >
             <span aria-hidden="true">{deltaArrow} </span>
             {resolvedDelta}
           </span>

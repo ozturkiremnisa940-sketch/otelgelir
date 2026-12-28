@@ -3,7 +3,14 @@
 import { useState } from "react";
 import type { AuditLogEntry } from "@/service/audit/audit-log";
 import { diffAuditStates } from "@/service/admin/audit-query-service";
-import { DataTable, FilterBar, SidePanel, StatusBadge, useToast, type TableColumn } from "@/ui/components/kit";
+import {
+  DataTable,
+  FilterBar,
+  SidePanel,
+  StatusBadge,
+  useToast,
+  type TableColumn
+} from "@/ui/components/kit";
 import { getMessages, type Locale } from "@/ui/i18n/messages";
 
 interface AuditLogTabProps {
@@ -23,7 +30,10 @@ export function AuditLogTab({ entries, locale }: AuditLogTabProps) {
     if (actorFilter !== "ALL" && e.actorType !== actorFilter) return false;
     if (search.trim()) {
       const q = search.toLowerCase();
-      if (!`${e.action} ${e.resourceType} ${e.resourceId} ${e.reason ?? ""}`.toLowerCase().includes(q)) return false;
+      if (
+        !`${e.action} ${e.resourceType} ${e.resourceId} ${e.reason ?? ""}`.toLowerCase().includes(q)
+      )
+        return false;
     }
     return true;
   });
@@ -31,7 +41,16 @@ export function AuditLogTab({ entries, locale }: AuditLogTabProps) {
   const handleExport = () => {
     const header = "id,createdAt,actorType,action,resourceType,resourceId,reason,entryHash";
     const lines = filtered.map((r) =>
-      [r.id, r.createdAt.toISOString(), r.actorType, r.action, r.resourceType, r.resourceId, r.reason ?? "", r.entryHash]
+      [
+        r.id,
+        r.createdAt.toISOString(),
+        r.actorType,
+        r.action,
+        r.resourceType,
+        r.resourceId,
+        r.reason ?? "",
+        r.entryHash
+      ]
         .map((c) => `"${String(c).replace(/"/g, '""')}"`)
         .join(",")
     );
@@ -53,7 +72,11 @@ export function AuditLogTab({ entries, locale }: AuditLogTabProps) {
       key: "time",
       header: "Zaman (UTC)",
       sortValue: (r) => r.createdAt.getTime(),
-      render: (r) => <span className="tabular-nums">{r.createdAt.toISOString().slice(0, 19).replace("T", " ")}</span>
+      render: (r) => (
+        <span className="tabular-nums">
+          {r.createdAt.toISOString().slice(0, 19).replace("T", " ")}
+        </span>
+      )
     },
     {
       key: "action",
@@ -86,7 +109,9 @@ export function AuditLogTab({ entries, locale }: AuditLogTabProps) {
     }
   ];
 
-  const diffs = selectedEntry ? diffAuditStates(selectedEntry.beforeState, selectedEntry.afterState) : [];
+  const diffs = selectedEntry
+    ? diffAuditStates(selectedEntry.beforeState, selectedEntry.afterState)
+    : [];
 
   return (
     <section aria-label={t.tabs.audit}>
@@ -109,7 +134,13 @@ export function AuditLogTab({ entries, locale }: AuditLogTabProps) {
         locale={locale}
       />
 
-      <DataTable rows={filtered} columns={columns} getRowId={(r) => r.id} onRowClick={(row) => setSelectedEntry(row)} locale={locale} />
+      <DataTable
+        rows={filtered}
+        columns={columns}
+        getRowId={(r) => r.id}
+        onRowClick={(row) => setSelectedEntry(row)}
+        locale={locale}
+      />
 
       <SidePanel
         open={selectedEntry !== null}

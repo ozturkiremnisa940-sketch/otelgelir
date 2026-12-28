@@ -1,4 +1,8 @@
-import { addDaysToBusinessDate, compareBusinessDate, type BusinessDate } from "@/domain/shared/business-date";
+import {
+  addDaysToBusinessDate,
+  compareBusinessDate,
+  type BusinessDate
+} from "@/domain/shared/business-date";
 import type {
   DailyInventoryRecord,
   PmsPhysicalRoom,
@@ -96,10 +100,7 @@ export function computeDailyInventory(params: {
 /**
  * İstenen oda adedi için envanter müsaitliğini kontrol eder.
  */
-export function hasAvailableInventory(
-  snapshot: DailyInventoryRecord,
-  requestedRooms = 1
-): boolean {
+export function hasAvailableInventory(snapshot: DailyInventoryRecord, requestedRooms = 1): boolean {
   if (requestedRooms <= 0 || !Number.isSafeInteger(requestedRooms)) {
     return false;
   }

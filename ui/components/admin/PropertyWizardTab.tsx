@@ -44,20 +44,56 @@ export function PropertyWizardTab({
   const summaryCols: TableColumn<PropertyWizardConfig>[] = [
     { key: "code", header: "Kod", render: (r) => <code>{r.propertyCode}</code> },
     { key: "name", header: "Tesis Adı", render: (r) => <strong>{r.propertyName}</strong> },
-    { key: "types", header: "Oda Tipi", numeric: true, render: (r) => <span className="tabular-nums">{r.roomTypes.length}</span> },
-    { key: "rooms", header: "Oda", numeric: true, render: (r) => <span className="tabular-nums">{r.rooms.length}</span> },
-    { key: "depts", header: "Departman", numeric: true, render: (r) => <span className="tabular-nums">{r.departments.length}</span> },
-    { key: "tz", header: "Saat Dilimi / Para", render: (r) => `${r.policies.timeZone} · ${r.policies.currency}` }
+    {
+      key: "types",
+      header: "Oda Tipi",
+      numeric: true,
+      render: (r) => <span className="tabular-nums">{r.roomTypes.length}</span>
+    },
+    {
+      key: "rooms",
+      header: "Oda",
+      numeric: true,
+      render: (r) => <span className="tabular-nums">{r.rooms.length}</span>
+    },
+    {
+      key: "depts",
+      header: "Departman",
+      numeric: true,
+      render: (r) => <span className="tabular-nums">{r.departments.length}</span>
+    },
+    {
+      key: "tz",
+      header: "Saat Dilimi / Para",
+      render: (r) => `${r.policies.timeZone} · ${r.policies.currency}`
+    }
   ];
 
   return (
     <section aria-label={t.tabs.wizard} style={{ display: "grid", gap: "1.5rem" }}>
       {/* 1. Tesis Ayarları Sihirbazı (5 Adım) */}
       <div className="ui-card" style={{ padding: "1.25rem" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1rem" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "0.5rem",
+            marginBottom: "1rem"
+          }}
+        >
           <div>
-            <h2 style={{ margin: 0, fontSize: "1.1rem" }}>Tesis Ayarları Sihirbazı — {draft.propertyName}</h2>
-            <p style={{ margin: "0.2rem 0 0 0", fontSize: "0.85rem", color: "var(--text-secondary)" }}>
+            <h2 style={{ margin: 0, fontSize: "1.1rem" }}>
+              Tesis Ayarları Sihirbazı — {draft.propertyName}
+            </h2>
+            <p
+              style={{
+                margin: "0.2rem 0 0 0",
+                fontSize: "0.85rem",
+                color: "var(--text-secondary)"
+              }}
+            >
               Kabul hedefi: Yeni bir otel arayüzden 30 dakikada kurulur.
             </p>
           </div>
@@ -106,10 +142,19 @@ export function PropertyWizardTab({
               <tbody>
                 {draft.roomTypes.map((rt) => (
                   <tr key={rt.code}>
-                    <td><code>{rt.code}</code></td>
+                    <td>
+                      <code>{rt.code}</code>
+                    </td>
                     <td>{rt.name}</td>
-                    <td className="tabular-nums">{rt.baseCapacity}–{rt.maxCapacity} kişi</td>
-                    <td className="tabular-nums">{formatMoney({ amountMinor: rt.baseRateMinor, currency: rt.currency }, locale)}</td>
+                    <td className="tabular-nums">
+                      {rt.baseCapacity}–{rt.maxCapacity} kişi
+                    </td>
+                    <td className="tabular-nums">
+                      {formatMoney(
+                        { amountMinor: rt.baseRateMinor, currency: rt.currency },
+                        locale
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -149,9 +194,13 @@ export function PropertyWizardTab({
               <tbody>
                 {draft.taxes.map((tx) => (
                   <tr key={tx.code}>
-                    <td><code>{tx.code}</code></td>
+                    <td>
+                      <code>{tx.code}</code>
+                    </td>
                     <td>{tx.name}</td>
-                    <td className="tabular-nums">{tx.rateBps} bps (%{(tx.rateBps / 100).toFixed(2)})</td>
+                    <td className="tabular-nums">
+                      {tx.rateBps} bps (%{(tx.rateBps / 100).toFixed(2)})
+                    </td>
                     <td className="tabular-nums">{tx.effectiveFrom}</td>
                   </tr>
                 ))}
@@ -161,13 +210,24 @@ export function PropertyWizardTab({
         )}
 
         {step === 5 && (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "0.75rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+              gap: "0.75rem"
+            }}
+          >
             <label style={{ display: "grid", gap: "0.25rem" }}>
               <span>Check-in Saati</span>
               <input
                 className="ui-input"
                 value={draft.policies.checkInTime}
-                onChange={(e) => setDraft({ ...draft, policies: { ...draft.policies, checkInTime: e.target.value } })}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    policies: { ...draft.policies, checkInTime: e.target.value }
+                  })
+                }
               />
             </label>
             <label style={{ display: "grid", gap: "0.25rem" }}>
@@ -175,7 +235,12 @@ export function PropertyWizardTab({
               <input
                 className="ui-input"
                 value={draft.policies.checkOutTime}
-                onChange={(e) => setDraft({ ...draft, policies: { ...draft.policies, checkOutTime: e.target.value } })}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    policies: { ...draft.policies, checkOutTime: e.target.value }
+                  })
+                }
               />
             </label>
             <label style={{ display: "grid", gap: "0.25rem" }}>
@@ -185,7 +250,10 @@ export function PropertyWizardTab({
                 className="ui-input"
                 value={draft.policies.freeCancellationHours}
                 onChange={(e) =>
-                  setDraft({ ...draft, policies: { ...draft.policies, freeCancellationHours: Number(e.target.value) } })
+                  setDraft({
+                    ...draft,
+                    policies: { ...draft.policies, freeCancellationHours: Number(e.target.value) }
+                  })
                 }
               />
             </label>
@@ -195,8 +263,15 @@ export function PropertyWizardTab({
 
       {/* 2. Çoklu Tesis Özeti ve Şablon Kopyalama */}
       <div className="ui-card" style={{ padding: "1.25rem" }}>
-        <h2 style={{ margin: "0 0 0.75rem 0", fontSize: "1.1rem" }}>Çoklu Tesis Özeti &amp; {t.cloneTemplate}</h2>
-        <DataTable rows={configs} columns={summaryCols} getRowId={(r) => r.propertyId} locale={locale} />
+        <h2 style={{ margin: "0 0 0.75rem 0", fontSize: "1.1rem" }}>
+          Çoklu Tesis Özeti &amp; {t.cloneTemplate}
+        </h2>
+        <DataTable
+          rows={configs}
+          columns={summaryCols}
+          getRowId={(r) => r.propertyId}
+          locale={locale}
+        />
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "1rem" }}>
           <input
             className="ui-input"
@@ -284,7 +359,10 @@ export function PropertyWizardTab({
           <div>
             <div style={{ display: "flex", gap: "0.5rem", marginBottom: "0.5rem" }}>
               <StatusBadge tone="success" label={`Geçerli: ${csvPreview.validCount}`} />
-              <StatusBadge tone={csvPreview.errorCount > 0 ? "danger" : "neutral"} label={`Hatalı: ${csvPreview.errorCount}`} />
+              <StatusBadge
+                tone={csvPreview.errorCount > 0 ? "danger" : "neutral"}
+                label={`Hatalı: ${csvPreview.errorCount}`}
+              />
             </div>
             {csvPreview.rows.some((r) => !r.isValid) && (
               <div className="ui-table-wrap">
@@ -301,7 +379,9 @@ export function PropertyWizardTab({
                       .map((r) => (
                         <tr key={r.rowNumber}>
                           <td className="tabular-nums">#{r.rowNumber}</td>
-                          <td style={{ color: "var(--color-energy-dark)" }}>{r.errors.join("; ")}</td>
+                          <td style={{ color: "var(--color-energy-dark)" }}>
+                            {r.errors.join("; ")}
+                          </td>
                         </tr>
                       ))}
                   </tbody>

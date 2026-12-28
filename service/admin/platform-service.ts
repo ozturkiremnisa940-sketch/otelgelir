@@ -1,4 +1,8 @@
-import type { PlatformModuleCode, SubscriptionPlan, TenantSubscription } from "@/domain/admin/types";
+import type {
+  PlatformModuleCode,
+  SubscriptionPlan,
+  TenantSubscription
+} from "@/domain/admin/types";
 import type { UUID } from "@/domain/shared/types";
 import type { InMemoryAuditStore } from "@/service/audit/audit-log";
 

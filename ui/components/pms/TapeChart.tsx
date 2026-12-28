@@ -1,7 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { addDaysToBusinessDate, compareBusinessDate, type BusinessDate } from "@/domain/shared/business-date";
+import {
+  addDaysToBusinessDate,
+  compareBusinessDate,
+  type BusinessDate
+} from "@/domain/shared/business-date";
 import type { PmsPhysicalRoom, Reservation } from "@/domain/pms/types";
 import { StatusBadge } from "@/ui/components/kit";
 import { formatBusinessDate, formatMoneyMinor } from "@/ui/i18n/format";
@@ -23,7 +27,9 @@ interface TapeChartProps {
   }) => void;
 }
 
-function statusTone(status: Reservation["status"]): "info" | "success" | "warning" | "danger" | "neutral" {
+function statusTone(
+  status: Reservation["status"]
+): "info" | "success" | "warning" | "danger" | "neutral" {
   switch (status) {
     case "CONFIRMED":
       return "info";
@@ -72,8 +78,7 @@ export function TapeChart({
 
     const currentStartIdx = dates.indexOf(res.checkInDate);
     const targetIdx = dates.indexOf(targetDate);
-    const shiftDays =
-      currentStartIdx >= 0 && targetIdx >= 0 ? targetIdx - currentStartIdx : 0;
+    const shiftDays = currentStartIdx >= 0 && targetIdx >= 0 ? targetIdx - currentStartIdx : 0;
 
     onMoveOrExtend({
       reservationId: res.id,
@@ -177,13 +182,23 @@ export function TapeChart({
                             gap: "0.2rem"
                           }}
                         >
-                          <div style={{ fontSize: "0.75rem", fontWeight: 600, whiteSpace: "nowrap" }}>
+                          <div
+                            style={{ fontSize: "0.75rem", fontWeight: 600, whiteSpace: "nowrap" }}
+                          >
                             {res.guestName}
                           </div>
-                          <div style={{ display: "flex", alignItems: "center", gap: "0.25rem", flexWrap: "wrap" }}>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "0.25rem",
+                              flexWrap: "wrap"
+                            }}
+                          >
                             <StatusBadge tone={statusTone(res.status)} label={res.status} />
                             <span className="tabular-nums" style={{ fontSize: "0.7rem" }}>
-                              {res.nights}G · {formatMoneyMinor(res.totalAmountMinor, res.currency, locale)}
+                              {res.nights}G ·{" "}
+                              {formatMoneyMinor(res.totalAmountMinor, res.currency, locale)}
                             </span>
                           </div>
                         </div>

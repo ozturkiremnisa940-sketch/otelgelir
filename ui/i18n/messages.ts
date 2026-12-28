@@ -110,7 +110,8 @@ export const MESSAGES = {
     },
     admin: {
       title: "Modül 9: Yönetim & Altyapı",
-      subtitle: "Kullanıcılar, rol-izin matrisi, onay motoru, bildirimler, denetim izi ve tesis kurulumu.",
+      subtitle:
+        "Kullanıcılar, rol-izin matrisi, onay motoru, bildirimler, denetim izi ve tesis kurulumu.",
       tabs: {
         users: "Kullanıcılar",
         matrix: "Rol-İzin Matrisi",
@@ -141,7 +142,8 @@ export const MESSAGES = {
     },
     pms: {
       title: "Modül 1A: PMS Oda Envanteri & Rezervasyon",
-      subtitle: "Sürükle-bırak oda takvimi, tarih bazlı envanter, 3 adımda rezervasyon ve misafir profilleri.",
+      subtitle:
+        "Sürükle-bırak oda takvimi, tarih bazlı envanter, 3 adımda rezervasyon ve misafir profilleri.",
       newReservation: "Yeni Rezervasyon",
       tabs: {
         tapeChart: "Oda Takvimi (Tape Chart)",
@@ -245,7 +247,8 @@ export const MESSAGES = {
     },
     fbCost: {
       title: "F&B Maliyet Kontrol",
-      subtitle: "Reçete maliyeti, değişmez stok defteri, FEFO lot takibi, satın alma, sayım ve sapma analizi",
+      subtitle:
+        "Reçete maliyeti, değişmez stok defteri, FEFO lot takibi, satın alma, sayım ve sapma analizi",
       tabs: {
         recipes: "Reçete & Maliyet",
         stock: "Stok & FEFO Lot",
@@ -319,7 +322,8 @@ export const MESSAGES = {
     },
     rms: {
       title: "RMS Gelir Yönetimi",
-      subtitle: "90 günlük ısı takvimi, pickup eğrisi, rakip analizi, kural motoru ve onaylı fiyatlama",
+      subtitle:
+        "90 günlük ısı takvimi, pickup eğrisi, rakip analizi, kural motoru ve onaylı fiyatlama",
       tabs: {
         calendar: "90 Günlük Takvim & Rakip",
         recommendations: "Fiyat Önerileri & Onay",
@@ -343,7 +347,8 @@ export const MESSAGES = {
     },
     channels: {
       title: "Kanal Entegrasyonları & Web Rezervasyon",
-      subtitle: "Tek channel manager bağlantısı, oda/fiyat eşleme, senkron kuyruğu, mutabakat ve doğrudan web rezervasyon motoru",
+      subtitle:
+        "Tek channel manager bağlantısı, oda/fiyat eşleme, senkron kuyruğu, mutabakat ve doğrudan web rezervasyon motoru",
       tabs: {
         health: "Sağlık & Net Gelir",
         mappings: "Oda & Fiyat Eşleme",
@@ -394,7 +399,8 @@ export const MESSAGES = {
     },
     security: {
       title: "Güvenlik, Performans ve Güvenilirlik",
-      subtitle: "STRIDE tehdit modeli, OWASP başlıkları, SLO izleme, PITR restore tatbikatı, KVKK olay müdahalesi ve veri yönetişimi",
+      subtitle:
+        "STRIDE tehdit modeli, OWASP başlıkları, SLO izleme, PITR restore tatbikatı, KVKK olay müdahalesi ve veri yönetişimi",
       tabs: {
         posture: "STRIDE & OWASP",
         slo: "SLO & Gözlemlenebilirlik",
@@ -411,7 +417,8 @@ export const MESSAGES = {
     },
     pilot: {
       title: "Pilot Operasyon ve Demo Merkezi",
-      subtitle: "12 aylık gerçekçi demo verisi, tek tuşla sıfırlama, rol bazlı tur, başlangıç ölçümü, paralel çalışma ve 7 dakikalık sunum",
+      subtitle:
+        "12 aylık gerçekçi demo verisi, tek tuşla sıfırlama, rol bazlı tur, başlangıç ölçümü, paralel çalışma ve 7 dakikalık sunum",
       tabs: {
         demo: "12 Aylık Demo & Sıfırlama",
         tour: "Rol Turu & Kılavuz",
@@ -427,7 +434,8 @@ export const MESSAGES = {
     },
     landing: {
       title: "OtelOS — Otel İşletme ve Kârlılık Platformu",
-      subtitle: "Ciroyu değil net kârı yönetin: 9 entegre modül, tek veri omurgası, sıfır kör nokta",
+      subtitle:
+        "Ciroyu değil net kârı yönetin: 9 entegre modül, tek veri omurgası, sıfır kör nokta",
       tabs: {
         overview: "Değer Vaadi & 9 Modül",
         packages: "Paketler",
@@ -545,7 +553,8 @@ export const MESSAGES = {
     },
     admin: {
       title: "Module 9: Administration",
-      subtitle: "Users, role-permission matrix, approval engine, notifications, audit log, and property setup.",
+      subtitle:
+        "Users, role-permission matrix, approval engine, notifications, audit log, and property setup.",
       tabs: {
         users: "Users",
         matrix: "Role-Permission Matrix",
@@ -576,7 +585,8 @@ export const MESSAGES = {
     },
     pms: {
       title: "Module 1A: PMS Room Inventory & Reservations",
-      subtitle: "Drag-and-drop tape chart, date-based inventory, 3-step booking wizard and guest profiles.",
+      subtitle:
+        "Drag-and-drop tape chart, date-based inventory, 3-step booking wizard and guest profiles.",
       newReservation: "New Reservation",
       tabs: {
         tapeChart: "Tape Chart",
@@ -680,7 +690,8 @@ export const MESSAGES = {
     },
     fbCost: {
       title: "F&B Cost Control",
-      subtitle: "Recipe costing, immutable stock ledger, FEFO lot tracking, procurement, counts and variance",
+      subtitle:
+        "Recipe costing, immutable stock ledger, FEFO lot tracking, procurement, counts and variance",
       tabs: {
         recipes: "Recipes & Cost",
         stock: "Stock & FEFO Lots",
@@ -778,7 +789,8 @@ export const MESSAGES = {
     },
     channels: {
       title: "Channel Integrations & Web Booking",
-      subtitle: "Single channel manager hub, room/rate mapping, sync queue, reconciliation and direct web booking engine",
+      subtitle:
+        "Single channel manager hub, room/rate mapping, sync queue, reconciliation and direct web booking engine",
       tabs: {
         health: "Health & Net Revenue",
         mappings: "Room & Rate Mapping",
@@ -802,7 +814,8 @@ export const MESSAGES = {
     },
     dashboard: {
       title: "Executive Dashboard",
-      subtitle: "Revenue-to-Net-Profit bridge, USALI alignment, leak radar and multi-property overview",
+      subtitle:
+        "Revenue-to-Net-Profit bridge, USALI alignment, leak radar and multi-property overview",
       tabs: {
         overview: "At a Glance",
         bridge: "Net Profit Bridge",
@@ -829,7 +842,8 @@ export const MESSAGES = {
     },
     security: {
       title: "Security, Performance & Reliability",
-      subtitle: "STRIDE threat model, OWASP headers, SLO monitoring, PITR restore drills, KVKK incident response and data governance",
+      subtitle:
+        "STRIDE threat model, OWASP headers, SLO monitoring, PITR restore drills, KVKK incident response and data governance",
       tabs: {
         posture: "STRIDE & OWASP",
         slo: "SLO & Observability",
@@ -846,7 +860,8 @@ export const MESSAGES = {
     },
     pilot: {
       title: "Pilot Operations & Demo Hub",
-      subtitle: "12-month realistic demo data, one-click reset, role onboarding tour, baseline measurement, parallel run and 7-minute pitch",
+      subtitle:
+        "12-month realistic demo data, one-click reset, role onboarding tour, baseline measurement, parallel run and 7-minute pitch",
       tabs: {
         demo: "12-Month Demo & Reset",
         tour: "Role Tour & Guide",
@@ -862,7 +877,8 @@ export const MESSAGES = {
     },
     landing: {
       title: "OtelOS — Hotel Operations & Profitability Platform",
-      subtitle: "Manage net profit, not just top-line revenue: 9 integrated modules, single data backbone",
+      subtitle:
+        "Manage net profit, not just top-line revenue: 9 integrated modules, single data backbone",
       tabs: {
         overview: "Value Prop & 9 Modules",
         packages: "Packages",

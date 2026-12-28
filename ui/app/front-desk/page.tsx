@@ -29,13 +29,7 @@ import type {
 import { addDaysToBusinessDate } from "@/domain/shared/business-date";
 import { StateView } from "@/ui/components/StateView";
 import { useTheme } from "@/ui/components/ThemeProvider";
-import {
-  EmptyState,
-  KpiCard,
-  SidePanel,
-  StatusBadge,
-  useToast
-} from "@/ui/components/kit";
+import { EmptyState, KpiCard, SidePanel, StatusBadge, useToast } from "@/ui/components/kit";
 import { AppShell } from "@/ui/components/shell/AppShell";
 import type { BusinessDate } from "@/domain/shared/business-date";
 import { formatBusinessDate, formatMoneyMinor } from "@/ui/i18n/format";
@@ -58,9 +52,7 @@ export default function FrontDeskPage() {
   const [loading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<FrontDeskTab>("overview");
-  const [activePropertyId, setActivePropertyId] = useState<string>(
-    PHASE2_SEED.properties[0]!.id
-  );
+  const [activePropertyId, setActivePropertyId] = useState<string>(PHASE2_SEED.properties[0]!.id);
   const [businessDate, setBusinessDate] = useState<BusinessDate>(PHASE5_DEMO_DATA.businessDate);
 
   const [rooms, setRooms] = useState<readonly PmsPhysicalRoom[]>(PHASE5_DEMO_DATA.rooms);
@@ -205,7 +197,10 @@ export default function FrontDeskPage() {
         status: "ACKNOWLEDGED",
         idType,
         idNumberMasked: masked,
-        payloadSummary: { confirmationCode: res.confirmationCode, roomNumber: targetRoom.roomNumber },
+        payloadSummary: {
+          confirmationCode: res.confirmationCode,
+          roomNumber: targetRoom.roomNumber
+        },
         externalReference: `KBS-IST-${res.confirmationCode}-CHECK_IN`,
         errorMessage: null,
         submittedAt: new Date(),
@@ -213,7 +208,10 @@ export default function FrontDeskPage() {
         version: 1
       };
       setKbsList((prev) => [kbs, ...prev]);
-      notify(`${res.confirmationCode} check-in tamamlandı (Oda ${targetRoom.roomNumber}).`, "success");
+      notify(
+        `${res.confirmationCode} check-in tamamlandı (Oda ${targetRoom.roomNumber}).`,
+        "success"
+      );
     } catch (err) {
       notify(err instanceof Error ? err.message : "Check-in hatası", "error");
     }
@@ -335,9 +333,7 @@ export default function FrontDeskPage() {
 
     setHkTasks((prev) =>
       prev.map((item) =>
-        item.id === task.id
-          ? { ...item, status: nextStatus, version: item.version + 1 }
-          : item
+        item.id === task.id ? { ...item, status: nextStatus, version: item.version + 1 } : item
       )
     );
     const roomStatus: PhysicalRoomStatus | null =
@@ -558,14 +554,7 @@ export default function FrontDeskPage() {
           {/* Sekme Çubuğu */}
           <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }} role="tablist">
             {(
-              [
-                "overview",
-                "housekeeping",
-                "maintenance",
-                "lostFound",
-                "kbs",
-                "nightAudit"
-              ] as const
+              ["overview", "housekeeping", "maintenance", "lostFound", "kbs", "nightAudit"] as const
             ).map((tab) => (
               <button
                 key={tab}

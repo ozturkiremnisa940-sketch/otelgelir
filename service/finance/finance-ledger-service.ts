@@ -175,7 +175,11 @@ export class InMemoryFinanceLedgerService {
     assertCan(subject, PERMISSIONS.FINANCE_PERIOD_LOCK, { propertyId: input.propertyId });
 
     const existing = this.periods.get(input.periodId);
-    if (!existing || existing.tenantId !== input.tenantId || existing.propertyId !== input.propertyId) {
+    if (
+      !existing ||
+      existing.tenantId !== input.tenantId ||
+      existing.propertyId !== input.propertyId
+    ) {
       throw new Error("Dönem bulunamadı");
     }
     assertExpectedVersion(existing.version, input.expectedVersion);
@@ -221,7 +225,11 @@ export class InMemoryFinanceLedgerService {
     assertCan(subject, PERMISSIONS.FINANCE_PERIOD_LOCK, { propertyId: input.propertyId });
 
     const existing = this.periods.get(input.periodId);
-    if (!existing || existing.tenantId !== input.tenantId || existing.propertyId !== input.propertyId) {
+    if (
+      !existing ||
+      existing.tenantId !== input.tenantId ||
+      existing.propertyId !== input.propertyId
+    ) {
       throw new Error("Dönem bulunamadı");
     }
     assertExpectedVersion(existing.version, input.expectedVersion);
@@ -383,7 +391,11 @@ export class InMemoryFinanceLedgerService {
     assertCan(subject, PERMISSIONS.FINANCE_JOURNAL_WRITE, { propertyId: input.propertyId });
 
     const original = this.journalEntries.get(input.journalEntryId);
-    if (!original || original.tenantId !== input.tenantId || original.propertyId !== input.propertyId) {
+    if (
+      !original ||
+      original.tenantId !== input.tenantId ||
+      original.propertyId !== input.propertyId
+    ) {
       throw new Error("Ters kayıt yapılacak yevmiye fişi bulunamadı");
     }
     if (original.status === "REVERSED") {
@@ -556,7 +568,11 @@ export class InMemoryFinanceLedgerService {
     });
   }
 
-  listJournalEntries(subject: AuthSubject, tenantId: UUID, propertyId: UUID): readonly JournalEntry[] {
+  listJournalEntries(
+    subject: AuthSubject,
+    tenantId: UUID,
+    propertyId: UUID
+  ): readonly JournalEntry[] {
     this.assertScope(subject, tenantId, propertyId);
     assertCan(subject, PERMISSIONS.FINANCE_REPORT_READ, { propertyId });
     return Array.from(this.journalEntries.values()).filter(
@@ -673,7 +689,11 @@ export class InMemoryFinanceLedgerService {
     return cp;
   }
 
-  listCounterparties(subject: AuthSubject, tenantId: UUID, propertyId: UUID): readonly Counterparty[] {
+  listCounterparties(
+    subject: AuthSubject,
+    tenantId: UUID,
+    propertyId: UUID
+  ): readonly Counterparty[] {
     this.assertScope(subject, tenantId, propertyId);
     assertCan(subject, PERMISSIONS.FINANCE_REPORT_READ, { propertyId });
     return Array.from(this.counterparties.values()).filter(

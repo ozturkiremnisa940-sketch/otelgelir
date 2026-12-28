@@ -61,7 +61,11 @@ export class InMemorySecurityOpsService {
       this.keyVersions.push(...seed.keyVersions);
       for (const kv of seed.keyVersions) {
         if (kv.status === "ACTIVE") {
-          this.secretsManager.registerInitialKey(kv.keyAlias, `seed-secret-${kv.keyAlias}-v${kv.version}`, kv.createdAtUtc);
+          this.secretsManager.registerInitialKey(
+            kv.keyAlias,
+            `seed-secret-${kv.keyAlias}-v${kv.version}`,
+            kv.createdAtUtc
+          );
         }
       }
     }
@@ -138,7 +142,9 @@ export class InMemorySecurityOpsService {
           rotatedAtUtc: input.nowUtc
         };
 
-        const expiresDate = new Date(Date.parse(input.nowUtc) + 90 * 24 * 60 * 60 * 1000).toISOString();
+        const expiresDate = new Date(
+          Date.parse(input.nowUtc) + 90 * 24 * 60 * 60 * 1000
+        ).toISOString();
         const created: SecretKeyVersion = {
           id: randomUUID(),
           tenantId: ctx.tenantId,
@@ -179,7 +185,9 @@ export class InMemorySecurityOpsService {
       throw new Error("Farklı tesis için yedekleme tatbikatı listelenemez.");
     }
     assertCan(ctx, PERMISSIONS.SECURITY_POSTURE_READ, { tenantId: ctx.tenantId, propertyId });
-    return this.restoreDrills.filter((d) => d.tenantId === ctx.tenantId && d.propertyId === propertyId);
+    return this.restoreDrills.filter(
+      (d) => d.tenantId === ctx.tenantId && d.propertyId === propertyId
+    );
   }
 
   async executeRestoreDrill(
@@ -197,7 +205,10 @@ export class InMemorySecurityOpsService {
       readonly nowUtc: string;
     }
   ): Promise<BackupRestoreDrill> {
-    assertCan(ctx, PERMISSIONS.SECURITY_BACKUP_DRILL, { tenantId: ctx.tenantId, propertyId: input.propertyId });
+    assertCan(ctx, PERMISSIONS.SECURITY_BACKUP_DRILL, {
+      tenantId: ctx.tenantId,
+      propertyId: input.propertyId
+    });
 
     const { body } = await executeIdempotent(
       this.idempotencyStore,
@@ -274,7 +285,10 @@ export class InMemorySecurityOpsService {
       readonly idempotencyKey: string;
     }
   ): Promise<SecurityIncident> {
-    assertCan(ctx, PERMISSIONS.SECURITY_INCIDENT_MANAGE, { tenantId: ctx.tenantId, propertyId: input.propertyId });
+    assertCan(ctx, PERMISSIONS.SECURITY_INCIDENT_MANAGE, {
+      tenantId: ctx.tenantId,
+      propertyId: input.propertyId
+    });
 
     const { body } = await executeIdempotent(
       this.idempotencyStore,
@@ -339,10 +353,16 @@ export class InMemorySecurityOpsService {
       readonly containmentNotes: string;
     }
   ): Promise<SecurityIncident> {
-    assertCan(ctx, PERMISSIONS.SECURITY_INCIDENT_MANAGE, { tenantId: ctx.tenantId, propertyId: input.propertyId });
+    assertCan(ctx, PERMISSIONS.SECURITY_INCIDENT_MANAGE, {
+      tenantId: ctx.tenantId,
+      propertyId: input.propertyId
+    });
 
     const idx = this.incidents.findIndex(
-      (i) => i.id === input.incidentId && i.tenantId === ctx.tenantId && i.propertyId === input.propertyId
+      (i) =>
+        i.id === input.incidentId &&
+        i.tenantId === ctx.tenantId &&
+        i.propertyId === input.propertyId
     );
     if (idx < 0) {
       throw new Error("Güvenlik olayı bulunamadı.");
@@ -394,10 +414,14 @@ export class InMemorySecurityOpsService {
       readonly purgedAtUtc: string;
     }
   ): Promise<DataGovernanceRecord> {
-    assertCan(ctx, PERMISSIONS.SECURITY_DATA_GOVERNANCE, { tenantId: ctx.tenantId, propertyId: input.propertyId });
+    assertCan(ctx, PERMISSIONS.SECURITY_DATA_GOVERNANCE, {
+      tenantId: ctx.tenantId,
+      propertyId: input.propertyId
+    });
 
     const idx = this.dataGovernanceRecords.findIndex(
-      (r) => r.id === input.recordId && r.tenantId === ctx.tenantId && r.propertyId === input.propertyId
+      (r) =>
+        r.id === input.recordId && r.tenantId === ctx.tenantId && r.propertyId === input.propertyId
     );
     if (idx < 0) {
       throw new Error("Veri yönetişimi kaydı bulunamadı.");
@@ -429,7 +453,10 @@ export class InMemorySecurityOpsService {
       ipAddress: ctx.ipAddress,
       userAgent: ctx.userAgent,
       beforeState: { lastPurgedAtUtc: existing.lastPurgedAtUtc },
-      afterState: { lastPurgedAtUtc: updated.lastPurgedAtUtc, destructionMethod: updated.destructionMethod }
+      afterState: {
+        lastPurgedAtUtc: updated.lastPurgedAtUtc,
+        destructionMethod: updated.destructionMethod
+      }
     });
 
     return updated;

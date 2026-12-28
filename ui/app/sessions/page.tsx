@@ -23,7 +23,14 @@ export default function SessionsPage() {
   }
 
   return (
-    <main style={{ maxWidth: "48rem", margin: "0 auto", padding: "1.5rem", fontFamily: "system-ui, sans-serif" }}>
+    <main
+      style={{
+        maxWidth: "48rem",
+        margin: "0 auto",
+        padding: "1.5rem",
+        fontFamily: "system-ui, sans-serif"
+      }}
+    >
       <h1>{t.title}</h1>
       <p>{t.subtitle}</p>
 
@@ -54,7 +61,11 @@ export default function SessionsPage() {
                 </div>
               </div>
               {s.active && (
-                <button type="button" onClick={() => revoke(s.id)} style={{ padding: "0.5rem 0.75rem", cursor: "pointer" }}>
+                <button
+                  type="button"
+                  onClick={() => revoke(s.id)}
+                  style={{ padding: "0.5rem 0.75rem", cursor: "pointer" }}
+                >
                   {t.revoke}
                 </button>
               )}

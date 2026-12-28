@@ -1,8 +1,14 @@
 import type { BusinessDate } from "@/domain/shared/business-date";
 import type { CurrencyCode, Money } from "@/domain/shared/money";
-import type { PropertyScopedRecord as SharedPropertyScopedRecord, UUID } from "@/domain/shared/types";
+import type {
+  PropertyScopedRecord as SharedPropertyScopedRecord,
+  UUID
+} from "@/domain/shared/types";
 
-type PropertyScopedRecord = Omit<SharedPropertyScopedRecord, "createdAt" | "updatedAt" | "createdBy"> & {
+type PropertyScopedRecord = Omit<
+  SharedPropertyScopedRecord,
+  "createdAt" | "updatedAt" | "createdBy"
+> & {
   readonly createdAt: string | Date;
   readonly updatedAt: string | Date;
   readonly createdBy?: UUID | null;
@@ -28,7 +34,11 @@ export type StockMovementType =
 
 export type PurchaseRequisitionStatus = "DRAFT" | "SUBMITTED" | "APPROVED" | "REJECTED" | "ORDERED";
 export type PurchaseOrderStatus = "OPEN" | "PARTIALLY_RECEIVED" | "RECEIVED" | "CANCELLED";
-export type ThreeWayMatchStatus = "MATCHED" | "QUANTITY_MISMATCH" | "PRICE_MISMATCH" | "BOTH_MISMATCH";
+export type ThreeWayMatchStatus =
+  | "MATCHED"
+  | "QUANTITY_MISMATCH"
+  | "PRICE_MISMATCH"
+  | "BOTH_MISMATCH";
 export type StockCountStatus = "OPEN" | "SUBMITTED" | "APPROVED" | "REJECTED";
 export type VarianceTaskStatus = "OPEN" | "IN_REVIEW" | "RESOLVED";
 

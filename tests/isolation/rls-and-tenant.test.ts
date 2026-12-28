@@ -16,7 +16,10 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       "utf8"
     );
     const migration03 = readFileSync(
-      path.resolve(process.cwd(), "service/db/migrations/0003_phase5_pms_inventory_reservations.sql"),
+      path.resolve(
+        process.cwd(),
+        "service/db/migrations/0003_phase5_pms_inventory_reservations.sql"
+      ),
       "utf8"
     );
     const migration04 = readFileSync(
@@ -36,7 +39,10 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       "utf8"
     );
     const migration08 = readFileSync(
-      path.resolve(process.cwd(), "service/db/migrations/0008_phase10_energy_and_leak_detection.sql"),
+      path.resolve(
+        process.cwd(),
+        "service/db/migrations/0008_phase10_energy_and_leak_detection.sql"
+      ),
       "utf8"
     );
     const migration09 = readFileSync(
@@ -52,7 +58,10 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
       "utf8"
     );
     const migration12 = readFileSync(
-      path.resolve(process.cwd(), "service/db/migrations/0012_phase14_security_performance_backup.sql"),
+      path.resolve(
+        process.cwd(),
+        "service/db/migrations/0012_phase14_security_performance_backup.sql"
+      ),
       "utf8"
     );
     const migration13 = readFileSync(
@@ -125,7 +134,10 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
     const tenantB = PHASE2_SEED.tenants[1]!.id;
 
     // Seed verisinden her kiracıya ait kayıtları tablo bazında simüle et
-    const recordsByTable: Record<(typeof TENANT_SCOPED_TABLES)[number], Array<{ tenantId: string }>> = {
+    const recordsByTable: Record<
+      (typeof TENANT_SCOPED_TABLES)[number],
+      Array<{ tenantId: string }>
+    > = {
       properties: [...PHASE2_SEED.properties],
       property_settings: [...PHASE2_SEED.propertySettings],
       departments: [...PHASE2_SEED.departments],
@@ -238,7 +250,8 @@ describe("Tenant İzolasyonu ve RLS Doğrulaması", () => {
     const queryWithRls = (activeTenantId: string, table: (typeof TENANT_SCOPED_TABLES)[number]) =>
       recordsByTable[table].filter((row) => row.tenantId === activeTenantId);
 
-    const writeWithRls = (activeTenantId: string, targetTenantId: string) => activeTenantId === targetTenantId;
+    const writeWithRls = (activeTenantId: string, targetTenantId: string) =>
+      activeTenantId === targetTenantId;
 
     for (const table of TENANT_SCOPED_TABLES) {
       const visibleToA = queryWithRls(tenantA, table);

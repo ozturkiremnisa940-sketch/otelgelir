@@ -44,7 +44,11 @@ export default function LoginPage() {
           {t.loginTitle}
         </h1>
 
-        <div role="tablist" aria-label="Giriş yöntemi" style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}>
+        <div
+          role="tablist"
+          aria-label="Giriş yöntemi"
+          style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}
+        >
           <button
             type="button"
             role="tab"
@@ -95,11 +99,22 @@ export default function LoginPage() {
               </label>
               <label style={{ display: "grid", gap: "0.25rem" }}>
                 <span>{t.password}</span>
-                <input type="password" required autoComplete="current-password" style={{ padding: "0.5rem" }} />
+                <input
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  style={{ padding: "0.5rem" }}
+                />
               </label>
               <label style={{ display: "grid", gap: "0.25rem" }}>
                 <span>{t.totpCode}</span>
-                <input type="text" inputMode="numeric" pattern="\d{6}" maxLength={6} style={{ padding: "0.5rem" }} />
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  pattern="\d{6}"
+                  maxLength={6}
+                  style={{ padding: "0.5rem" }}
+                />
               </label>
               <p style={{ margin: 0, fontSize: "0.875rem", color: "#4b5563" }}>{t.mfaNotice}</p>
               <button type="submit" style={{ padding: "0.625rem", cursor: "pointer" }}>
@@ -114,7 +129,13 @@ export default function LoginPage() {
               </label>
               <label style={{ display: "grid", gap: "0.25rem" }}>
                 <span>{t.pinCode}</span>
-                <input type="password" inputMode="numeric" pattern="\d{4,6}" required style={{ padding: "0.5rem" }} />
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  pattern="\d{4,6}"
+                  required
+                  style={{ padding: "0.5rem" }}
+                />
               </label>
               <button type="submit" style={{ padding: "0.625rem", cursor: "pointer" }}>
                 {t.submitPin}

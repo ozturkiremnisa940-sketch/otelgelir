@@ -19,6 +19,7 @@
 **Kabul:** 360, 768, 1440 px'te taşma yok; axe taramasında kritik hata yok.
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

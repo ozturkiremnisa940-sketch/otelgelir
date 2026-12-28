@@ -295,7 +295,11 @@ export class InMemoryFbProcurementService {
         const updatedPoLines = [...po.lines];
 
         for (const rl of input.lines) {
-          const item = this.stockService.getStockItem(input.tenantId, input.propertyId, rl.stockItemId);
+          const item = this.stockService.getStockItem(
+            input.tenantId,
+            input.propertyId,
+            rl.stockItemId
+          );
           if (!item) {
             throw new Error(`Stok kartı bulunamadı: ${rl.stockItemId}`);
           }
@@ -379,7 +383,10 @@ export class InMemoryFbProcurementService {
           action: "fb.goods_receipt.created",
           entityType: "fb_goods_receipt",
           entityId: receipt.id,
-          afterState: { receiptNo: receipt.receiptNo, poStatus: allReceived ? "RECEIVED" : "PARTIALLY_RECEIVED" }
+          afterState: {
+            receiptNo: receipt.receiptNo,
+            poStatus: allReceived ? "RECEIVED" : "PARTIALLY_RECEIVED"
+          }
         });
 
         return receipt;
@@ -538,7 +545,11 @@ export class InMemoryFbProcurementService {
 
     const updatedLines: StockCountLine[] = count.lines.map((line) => {
       const entry = input.countedLines.find((c) => c.stockItemId === line.stockItemId);
-      const item = this.stockService.getStockItem(input.tenantId, input.propertyId, line.stockItemId);
+      const item = this.stockService.getStockItem(
+        input.tenantId,
+        input.propertyId,
+        line.stockItemId
+      );
       if (!item) {
         throw new Error(`Stok kartı bulunamadı: ${line.stockItemId}`);
       }
@@ -626,9 +637,7 @@ export class InMemoryFbProcurementService {
         });
       } else if (diff > 0) {
         const unitCost =
-          bal.quantityBase > 0
-            ? Math.round((bal.totalValueMinor * diff) / bal.quantityBase)
-            : 0;
+          bal.quantityBase > 0 ? Math.round((bal.totalValueMinor * diff) / bal.quantityBase) : 0;
         this.stockService.receiveStockInternal({
           actorUserId: subject.userId,
           tenantId: input.tenantId,
@@ -708,7 +717,11 @@ export class InMemoryFbProcurementService {
     const createdTasks: VarianceTask[] = [];
 
     for (const snap of input.snapshots) {
-      const item = this.stockService.getStockItem(input.tenantId, input.propertyId, snap.stockItemId);
+      const item = this.stockService.getStockItem(
+        input.tenantId,
+        input.propertyId,
+        snap.stockItemId
+      );
       if (!item) continue;
 
       const v = computeTheoreticalVsActualVariance({
@@ -753,7 +766,11 @@ export class InMemoryFbProcurementService {
     return { variances, createdTasks };
   }
 
-  listVarianceTasks(subject: AuthSubject, tenantId: UUID, propertyId: UUID): readonly VarianceTask[] {
+  listVarianceTasks(
+    subject: AuthSubject,
+    tenantId: UUID,
+    propertyId: UUID
+  ): readonly VarianceTask[] {
     this.assertScope(subject, tenantId, propertyId);
     assertCan(subject, PERMISSIONS.FB_STOCK_READ, { propertyId });
     return Array.from(this.varianceTasks.values()).filter(
@@ -761,7 +778,11 @@ export class InMemoryFbProcurementService {
     );
   }
 
-  listPurchaseOrders(subject: AuthSubject, tenantId: UUID, propertyId: UUID): readonly PurchaseOrder[] {
+  listPurchaseOrders(
+    subject: AuthSubject,
+    tenantId: UUID,
+    propertyId: UUID
+  ): readonly PurchaseOrder[] {
     this.assertScope(subject, tenantId, propertyId);
     assertCan(subject, PERMISSIONS.FB_STOCK_READ, { propertyId });
     return Array.from(this.purchaseOrders.values()).filter(

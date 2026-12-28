@@ -9,7 +9,11 @@ import {
   evaluateSloCompliance,
   formatRestoreDrillSummary
 } from "@/domain/security/security-rules";
-import type { BackupRestoreDrill, SecretKeyVersion, SecurityIncident } from "@/domain/security/types";
+import type {
+  BackupRestoreDrill,
+  SecretKeyVersion,
+  SecurityIncident
+} from "@/domain/security/types";
 import { EmptyState, KpiCard, Skeleton, StatusBadge, useToast } from "@/ui/components/kit";
 import { AppShell } from "@/ui/components/shell/AppShell";
 import { useTheme } from "@/ui/components/ThemeProvider";
@@ -23,12 +27,20 @@ export default function SecurityReliabilityPage() {
   const t = getMessages(locale);
 
   const [activeTab, setActiveTab] = useState<SecurityTab>("posture");
-  const [viewState, setViewState] = useState<"ready" | "loading" | "empty" | "error" | "unauthorized">("ready");
-  const [activePropertyId, setActivePropertyId] = useState<string>(PHASE2_SEED.properties[0]?.id ?? "");
+  const [viewState, setViewState] = useState<
+    "ready" | "loading" | "empty" | "error" | "unauthorized"
+  >("ready");
+  const [activePropertyId, setActivePropertyId] = useState<string>(
+    PHASE2_SEED.properties[0]?.id ?? ""
+  );
 
   const [keys, setKeys] = useState<SecretKeyVersion[]>(() => [...PHASE14_DEMO_DATA.keyVersions]);
-  const [drills, setDrills] = useState<BackupRestoreDrill[]>(() => [...PHASE14_DEMO_DATA.restoreDrills]);
-  const [incidents, _setIncidents] = useState<SecurityIncident[]>(() => [...PHASE14_DEMO_DATA.incidents]);
+  const [drills, setDrills] = useState<BackupRestoreDrill[]>(() => [
+    ...PHASE14_DEMO_DATA.restoreDrills
+  ]);
+  const [incidents, _setIncidents] = useState<SecurityIncident[]>(() => [
+    ...PHASE14_DEMO_DATA.incidents
+  ]);
 
   const posture = useMemo(
     () => evaluateSecurityPosture(PHASE14_DEMO_DATA.threats, PHASE14_DEMO_DATA.pentestFindings),
@@ -70,7 +82,9 @@ export default function SecurityReliabilityPage() {
       rotatedAtUtc: null
     };
     setKeys((prev) => [
-      ...prev.map((k) => (k.id === keyId ? { ...k, status: "ROTATED" as const, rotatedAtUtc: nowIso } : k)),
+      ...prev.map((k) =>
+        k.id === keyId ? { ...k, status: "ROTATED" as const, rotatedAtUtc: nowIso } : k
+      ),
       nextKey
     ]);
     notify(`${target.keyAlias} v${nextKey.version} aktif edildi`, "success");
@@ -104,7 +118,10 @@ export default function SecurityReliabilityPage() {
 
   return (
     <AppShell activePropertyId={activePropertyId} onPropertyChange={setActivePropertyId}>
-      <div className="module-header" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem" }}>
+      <div
+        className="module-header"
+        style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem" }}
+      >
         <div>
           <h1 style={{ margin: 0 }}>{t.security.title}</h1>
           <p style={{ margin: "0.25rem 0 0", opacity: 0.85 }}>{t.security.subtitle}</p>
@@ -141,7 +158,9 @@ export default function SecurityReliabilityPage() {
         </div>
       )}
 
-      {viewState === "empty" && <EmptyState title={t.security.empty} description={t.security.subtitle} />}
+      {viewState === "empty" && (
+        <EmptyState title={t.security.empty} description={t.security.subtitle} />
+      )}
 
       {viewState === "error" && (
         <EmptyState
@@ -176,7 +195,11 @@ export default function SecurityReliabilityPage() {
             <KpiCard
               title="Son Restore Tatbikatı"
               value={propDrills[0] ? `${propDrills[0].durationSeconds} sn` : "-"}
-              delta={propDrills[0] ? `RPO ${propDrills[0].rpoMinutes}dk / RTO ${propDrills[0].rtoMinutes}dk` : "-"}
+              delta={
+                propDrills[0]
+                  ? `RPO ${propDrills[0].rpoMinutes}dk / RTO ${propDrills[0].rtoMinutes}dk`
+                  : "-"
+              }
               tone="info"
               formula="Hedef: RPO <= 15dk, RTO <= 120dk"
             />
@@ -189,7 +212,11 @@ export default function SecurityReliabilityPage() {
             />
           </div>
 
-          <div role="tablist" aria-label="Güvenlik Sekmeleri" style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", margin: "1.25rem 0" }}>
+          <div
+            role="tablist"
+            aria-label="Güvenlik Sekmeleri"
+            style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", margin: "1.25rem 0" }}
+          >
             {(["posture", "slo", "backup", "incidents", "governance"] as const).map((tab) => (
               <button
                 key={tab}
@@ -244,12 +271,23 @@ export default function SecurityReliabilityPage() {
                     </li>
                   ))}
                 </ul>
-                <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
+                <div
+                  style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}
+                >
                   {propKeys.map((k) => (
-                    <div key={k.id} className="ui-card" style={{ padding: "0.75rem", minWidth: "240px" }}>
-                      <div><strong>{k.keyAlias}</strong> (v{k.version})</div>
+                    <div
+                      key={k.id}
+                      className="ui-card"
+                      style={{ padding: "0.75rem", minWidth: "240px" }}
+                    >
+                      <div>
+                        <strong>{k.keyAlias}</strong> (v{k.version})
+                      </div>
                       <div style={{ margin: "0.25rem 0" }}>
-                        <StatusBadge label={k.status} tone={k.status === "ACTIVE" ? "success" : "neutral"} />
+                        <StatusBadge
+                          label={k.status}
+                          tone={k.status === "ACTIVE" ? "success" : "neutral"}
+                        />
                       </div>
                       {k.status === "ACTIVE" && (
                         <button
@@ -272,12 +310,13 @@ export default function SecurityReliabilityPage() {
             <div className="ui-card" style={{ padding: "1rem" }}>
               <h2 style={{ marginTop: 0 }}>SLO, k6 Yük/Soak/Stres & Gözlemlenebilirlik</h2>
               <p>
-                p50: <strong>{sloSample.p50Ms} ms</strong> | p95: <strong>{sloSample.p95Ms} ms</strong> | p99:{" "}
-                <strong>{sloSample.p99Ms} ms</strong> | Erişilebilirlik:{" "}
-                <strong>%{sloSample.availabilityPct}</strong>
+                p50: <strong>{sloSample.p50Ms} ms</strong> | p95:{" "}
+                <strong>{sloSample.p95Ms} ms</strong> | p99: <strong>{sloSample.p99Ms} ms</strong> |
+                Erişilebilirlik: <strong>%{sloSample.availabilityPct}</strong>
               </p>
               <p style={{ opacity: 0.8 }}>
-                k6 senaryoları: <code>tests/perf/k6-load-soak-stress.js</code> (50 VU Load, 200 VU Stress, 30 VU Soak).
+                k6 senaryoları: <code>tests/perf/k6-load-soak-stress.js</code> (50 VU Load, 200 VU
+                Stress, 30 VU Soak).
               </p>
             </div>
           )}
@@ -303,10 +342,15 @@ export default function SecurityReliabilityPage() {
                         <td>{d.backupId}</td>
                         <td>{d.backupType}</td>
                         <td className="tabular-nums">{d.durationSeconds}</td>
-                        <td className="tabular-nums">{d.rpoMinutes} dk / {d.rtoMinutes} dk</td>
+                        <td className="tabular-nums">
+                          {d.rpoMinutes} dk / {d.rtoMinutes} dk
+                        </td>
                         <td>{d.reportSummary}</td>
                         <td>
-                          <StatusBadge label={d.status} tone={d.status === "PASSED" ? "success" : "danger"} />
+                          <StatusBadge
+                            label={d.status}
+                            tone={d.status === "PASSED" ? "success" : "danger"}
+                          />
                         </td>
                       </tr>
                     ))}
@@ -320,12 +364,18 @@ export default function SecurityReliabilityPage() {
             <div className="ui-card" style={{ padding: "1rem" }}>
               <h2 style={{ marginTop: 0 }}>Olay Müdahale & KVKK 72 Saat Bildirim Takibi</h2>
               {propIncidents.length === 0 ? (
-                <EmptyState title={t.security.empty} description="Açık güvenlik olayı bulunmuyor." />
+                <EmptyState
+                  title={t.security.empty}
+                  description="Açık güvenlik olayı bulunmuyor."
+                />
               ) : (
                 <ul style={{ paddingLeft: "1.25rem" }}>
                   {propIncidents.map((inc) => (
                     <li key={inc.id} style={{ marginBottom: "0.75rem" }}>
-                      <strong>[{inc.severity}] {inc.title}</strong> — <StatusBadge label={inc.status} tone="info" />
+                      <strong>
+                        [{inc.severity}] {inc.title}
+                      </strong>{" "}
+                      — <StatusBadge label={inc.status} tone="info" />
                       <div>{inc.containmentNotes}</div>
                     </li>
                   ))}
@@ -353,7 +403,9 @@ export default function SecurityReliabilityPage() {
                     {propGovernance.map((g) => (
                       <tr key={g.id}>
                         <td>{g.assetName}</td>
-                        <td><StatusBadge label={g.classification} tone="warning" /></td>
+                        <td>
+                          <StatusBadge label={g.classification} tone="warning" />
+                        </td>
                         <td>{g.ownerRole}</td>
                         <td className="tabular-nums">{g.retentionDays} gün</td>
                         <td>{g.destructionMethod}</td>

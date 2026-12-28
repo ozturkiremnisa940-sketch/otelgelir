@@ -77,12 +77,26 @@ export default function AdminPage() {
 
   const currentUser = PHASE4_DEMO_DATA.users[0]!;
   const [users, setUsers] = useState<readonly UserMembershipSummary[]>(PHASE4_DEMO_DATA.users);
-  const [approvals, setApprovals] = useState<readonly ApprovalRequest[]>(PHASE4_DEMO_DATA.approvals);
-  const [notifications, setNotifications] = useState<readonly NotificationItem[]>(PHASE4_DEMO_DATA.notifications);
-  const [propertyConfigs, setPropertyConfigs] = useState<readonly PropertyWizardConfig[]>(PHASE4_DEMO_DATA.propertyConfigs);
-  const [auditEntries, setAuditEntries] = useState<readonly AuditLogEntry[]>(createInitialAuditEntries);
+  const [approvals, setApprovals] = useState<readonly ApprovalRequest[]>(
+    PHASE4_DEMO_DATA.approvals
+  );
+  const [notifications, setNotifications] = useState<readonly NotificationItem[]>(
+    PHASE4_DEMO_DATA.notifications
+  );
+  const [propertyConfigs, setPropertyConfigs] = useState<readonly PropertyWizardConfig[]>(
+    PHASE4_DEMO_DATA.propertyConfigs
+  );
+  const [auditEntries, setAuditEntries] =
+    useState<readonly AuditLogEntry[]>(createInitialAuditEntries);
 
-  const appendAudit = (action: string, resourceType: string, resourceId: string, beforeState?: unknown, afterState?: unknown, reason?: string) => {
+  const appendAudit = (
+    action: string,
+    resourceType: string,
+    resourceId: string,
+    beforeState?: unknown,
+    afterState?: unknown,
+    reason?: string
+  ) => {
     const store = new InMemoryAuditStore();
     for (const e of auditEntries) {
       store.append(e.id, e);
@@ -141,12 +155,23 @@ export default function AdminPage() {
         }}
       >
         <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.25rem" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              marginBottom: "0.25rem"
+            }}
+          >
             <StatusBadge tone="vivid" label="Modül 9 · Yönetim" />
             <StatusBadge tone="info" label="Pembe Vurgu" />
           </div>
           <h1 style={{ margin: 0, fontSize: "1.5rem" }}>{t.title}</h1>
-          <p style={{ margin: "0.25rem 0 0 0", color: "var(--text-secondary)", fontSize: "0.9rem" }}>{t.subtitle}</p>
+          <p
+            style={{ margin: "0.25rem 0 0 0", color: "var(--text-secondary)", fontSize: "0.9rem" }}
+          >
+            {t.subtitle}
+          </p>
         </div>
 
         <Link href="/platform-admin" className="ui-btn">
@@ -156,14 +181,48 @@ export default function AdminPage() {
 
       {/* 4 KPI Kartı */}
       <section className="kpi-grid" style={{ marginBottom: "1rem" }}>
-        <KpiCard label={t.kpis.activeUsers} value={String(activeUsersCount)} delta="+1 bu hafta" tone="info" locale={locale} />
-        <KpiCard label={t.kpis.pendingApprovals} value={String(pendingApprovalsCount)} delta="5 onay tipi aktif" tone="warning" locale={locale} />
-        <KpiCard label={t.kpis.unreadNotifications} value={String(unreadNotificationsCount)} delta="Uygulama + E-posta" tone="vivid" locale={locale} />
-        <KpiCard label={t.kpis.setupReadiness} value="%100" delta="< 30 dk kurulum" tone="success" locale={locale} />
+        <KpiCard
+          label={t.kpis.activeUsers}
+          value={String(activeUsersCount)}
+          delta="+1 bu hafta"
+          tone="info"
+          locale={locale}
+        />
+        <KpiCard
+          label={t.kpis.pendingApprovals}
+          value={String(pendingApprovalsCount)}
+          delta="5 onay tipi aktif"
+          tone="warning"
+          locale={locale}
+        />
+        <KpiCard
+          label={t.kpis.unreadNotifications}
+          value={String(unreadNotificationsCount)}
+          delta="Uygulama + E-posta"
+          tone="vivid"
+          locale={locale}
+        />
+        <KpiCard
+          label={t.kpis.setupReadiness}
+          value="%100"
+          delta="< 30 dk kurulum"
+          tone="success"
+          locale={locale}
+        />
       </section>
 
       {/* Bugün ilgilenmen gerekenler */}
-      <section className="ui-card" style={{ padding: "0.75rem 1rem", marginBottom: "1rem", display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
+      <section
+        className="ui-card"
+        style={{
+          padding: "0.75rem 1rem",
+          marginBottom: "1rem",
+          display: "flex",
+          gap: "0.5rem",
+          flexWrap: "wrap",
+          alignItems: "center"
+        }}
+      >
         <strong style={{ fontSize: "0.875rem" }}>Bugün ilgilenmen gerekenler:</strong>
         <button type="button" className="ui-btn" onClick={() => setActiveTab("approvals")}>
           {pendingApprovalsCount} bekleyen onay talebi
@@ -174,7 +233,10 @@ export default function AdminPage() {
       </section>
 
       {/* Sekmeler */}
-      <nav aria-label="Yönetim Sekmeleri" style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+      <nav
+        aria-label="Yönetim Sekmeleri"
+        style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}
+      >
         {(
           [
             ["users", t.tabs.users],
@@ -219,22 +281,44 @@ export default function AdminPage() {
               invitedAt: new Date()
             };
             setUsers((prev) => [newUser, ...prev]);
-            appendAudit("admin.user.invited", "user", newUser.userId, null, { email: newUser.email, roleCode: newUser.roleCode });
+            appendAudit("admin.user.invited", "user", newUser.userId, null, {
+              email: newUser.email,
+              roleCode: newUser.roleCode
+            });
           }}
           onDeactivate={(userId, reason) => {
-            setUsers((prev) => prev.map((u) => (u.userId === userId ? { ...u, isActive: false } : u)));
-            appendAudit("admin.user.deactivated", "user", userId, { isActive: true }, { isActive: false }, reason);
+            setUsers((prev) =>
+              prev.map((u) => (u.userId === userId ? { ...u, isActive: false } : u))
+            );
+            appendAudit(
+              "admin.user.deactivated",
+              "user",
+              userId,
+              { isActive: true },
+              { isActive: false },
+              reason
+            );
           }}
           onAssignRole={(userId, propertyId, roleCode, departmentCode) => {
             const prop = PHASE2_SEED.properties.find((p) => p.id === propertyId);
             setUsers((prev) =>
               prev.map((u) =>
                 u.userId === userId
-                  ? { ...u, propertyId, propertyName: prop?.name ?? u.propertyName, roleCode, departmentCode }
+                  ? {
+                      ...u,
+                      propertyId,
+                      propertyName: prop?.name ?? u.propertyName,
+                      roleCode,
+                      departmentCode
+                    }
                   : u
               )
             );
-            appendAudit("admin.user.role_assigned", "membership", userId, null, { propertyId, roleCode, departmentCode });
+            appendAudit("admin.user.role_assigned", "membership", userId, null, {
+              propertyId,
+              roleCode,
+              departmentCode
+            });
           }}
         />
       )}
@@ -273,7 +357,13 @@ export default function AdminPage() {
               prev.map((r) => {
                 if (r.id !== requestId) return r;
                 const next = applyApprovalRequest(r);
-                appendAudit("admin.approval.applied", "approval_request", requestId, { status: r.status }, { status: next.status });
+                appendAudit(
+                  "admin.approval.applied",
+                  "approval_request",
+                  requestId,
+                  { status: r.status },
+                  { status: next.status }
+                );
                 return next;
               })
             );
@@ -286,7 +376,9 @@ export default function AdminPage() {
           notifications={notifications}
           locale={locale}
           onMarkRead={(id) =>
-            setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true, readAt: new Date() } : n)))
+            setNotifications((prev) =>
+              prev.map((n) => (n.id === id ? { ...n, isRead: true, readAt: new Date() } : n))
+            )
           }
         />
       )}
@@ -299,7 +391,9 @@ export default function AdminPage() {
           activePropertyId={activePropertyId}
           locale={locale}
           onSaveWizard={(cfg) => {
-            setPropertyConfigs((prev) => prev.map((p) => (p.propertyId === cfg.propertyId ? cfg : p)));
+            setPropertyConfigs((prev) =>
+              prev.map((p) => (p.propertyId === cfg.propertyId ? cfg : p))
+            );
             appendAudit("admin.property.wizard_saved", "property_wizard", cfg.propertyId, null, {
               rooms: cfg.rooms.length,
               roomTypes: cfg.roomTypes.length
@@ -315,10 +409,16 @@ export default function AdminPage() {
               includeRooms: false
             });
             setPropertyConfigs((prev) => [...prev, cloned]);
-            appendAudit("admin.property.cloned_from_template", "property", cloned.propertyId, null, {
-              sourcePropertyId,
-              propertyCode: cloned.propertyCode
-            });
+            appendAudit(
+              "admin.property.cloned_from_template",
+              "property",
+              cloned.propertyId,
+              null,
+              {
+                sourcePropertyId,
+                propertyCode: cloned.propertyCode
+              }
+            );
           }}
           onCommitCsv={(kind: CsvImportKind, csvText: string) => {
             const lineCount = csvText.trim().split(/\r?\n/).length - 1;

@@ -101,7 +101,11 @@ export class InMemoryPilotDemoService {
   getPilotDelta(
     actor: PilotActor,
     propertyId: UUID
-  ): { baseline: PilotBaselineMeasurement; current: PilotBaselineMeasurement; delta: PilotDeltaReport } | null {
+  ): {
+    baseline: PilotBaselineMeasurement;
+    current: PilotBaselineMeasurement;
+    delta: PilotDeltaReport;
+  } | null {
     assertCan(actor, PERMISSIONS.PILOT_READ, { propertyId });
     const items = this.listBaselines(actor, propertyId);
     if (items.length < 2) return null;
@@ -152,7 +156,11 @@ export class InMemoryPilotDemoService {
         tenantId: actor.tenantId,
         key: input.idempotencyKey,
         action: "pilot.demo.reset",
-        payload: { propertyId: input.propertyId, baseYear: input.baseYear, roomCount: input.roomCount }
+        payload: {
+          propertyId: input.propertyId,
+          baseYear: input.baseYear,
+          roomCount: input.roomCount
+        }
       },
       async () => {
         const series = generateTwelveMonthDemoSeries(input.baseYear, input.roomCount);

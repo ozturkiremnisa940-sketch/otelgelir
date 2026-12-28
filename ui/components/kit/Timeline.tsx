@@ -49,14 +49,25 @@ export function Timeline({ items }: { readonly items: readonly TimelineItem[] })
               <strong style={{ fontSize: "0.9rem" }}>{item.action}</strong>
               {item.tone && <StatusBadge tone={item.tone} label={item.actor} />}
               {!item.tone && (
-                <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>{item.actor}</span>
+                <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+                  {item.actor}
+                </span>
               )}
-              <span className="tabular-nums" style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
+              <span
+                className="tabular-nums"
+                style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}
+              >
                 {item.timestamp}
               </span>
             </div>
             {item.detail && (
-              <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.85rem", color: "var(--text-secondary)" }}>
+              <p
+                style={{
+                  margin: "0.25rem 0 0 0",
+                  fontSize: "0.85rem",
+                  color: "var(--text-secondary)"
+                }}
+              >
                 {item.detail}
               </p>
             )}

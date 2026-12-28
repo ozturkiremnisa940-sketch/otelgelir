@@ -23,6 +23,7 @@
 **Kabul:** Mizan dengede; rapor satırından kaynak işleme kadar inilebiliyor.
 
 ## Bu fazın "bitti" kontrolü
+
 - [x] Kabul kriteri gösterilebiliyor
 - [x] Tenant izolasyonu ve yetki testleri geçiyor
 - [x] Kritik işlemler audit log'da

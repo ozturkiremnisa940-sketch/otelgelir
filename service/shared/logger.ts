@@ -20,7 +20,10 @@ const REDACT_PATHS = [
 /**
  * Kişisel veri (PII) ve gizli anahtarları maskeleyen yapılandırılmış JSON logger üretir.
  */
-export function createLogger(name = "otel-platform", level = process.env.LOG_LEVEL ?? "info"): Logger {
+export function createLogger(
+  name = "otel-platform",
+  level = process.env.LOG_LEVEL ?? "info"
+): Logger {
   return pino({
     name,
     level,

@@ -130,7 +130,10 @@ async function setupService() {
 describe("Faz 12 — Kanal Entegrasyonları ve Web Rezervasyon Motoru", () => {
   it("KABUL 1: Aynı içe gelen rezervasyon mesajı 5 kez gelse tek rezervasyon oluşur", async () => {
     const { service, mgr } = await setupService();
-    const payload = buildSignedInbound({ messageId: "msg-dup-5x", externalReservationId: "EXT-5X" });
+    const payload = buildSignedInbound({
+      messageId: "msg-dup-5x",
+      externalReservationId: "EXT-5X"
+    });
 
     const results = [];
     for (let i = 0; i < 5; i += 1) {
@@ -186,13 +189,19 @@ describe("Faz 12 — Kanal Entegrasyonları ve Web Rezervasyon Motoru", () => {
     const run2 = await service.processDueOutboundJobs(mgr, TENANT_A, PROP_A1, tAfterBackoff);
     expect(run2.succeeded).toBe(1);
 
-    const health = service.getChannelHealth(mgr, TENANT_A, PROP_A1).find(
-      (h) => h.channelCode === "ANATOLIA_CM"
-    )!;
+    const health = service
+      .getChannelHealth(mgr, TENANT_A, PROP_A1)
+      .find((h) => h.channelCode === "ANATOLIA_CM")!;
     expect(health.status).toBe("HEALTHY");
     expect(health.deadLetterJobs).toBe(0);
 
-    const remote = await adapter.fetchRemoteSnapshot("CM-STD", "CM-BAR", "STD", "BAR", "2026-12-28");
+    const remote = await adapter.fetchRemoteSnapshot(
+      "CM-STD",
+      "CM-BAR",
+      "STD",
+      "BAR",
+      "2026-12-28"
+    );
     expect(remote?.availableRooms).toBe(8);
   });
 
@@ -340,7 +349,13 @@ describe("Faz 12 — Kanal Entegrasyonları ve Web Rezervasyon Motoru", () => {
     expect(items.every((i) => i.status === "AUTO_HEALED")).toBe(true);
 
     await service.processDueOutboundJobs(mgr, TENANT_A, PROP_A1, new Date());
-    const healed = await adapter.fetchRemoteSnapshot("CM-STD", "CM-BAR", "STD", "BAR", "2026-12-30");
+    const healed = await adapter.fetchRemoteSnapshot(
+      "CM-STD",
+      "CM-BAR",
+      "STD",
+      "BAR",
+      "2026-12-30"
+    );
     expect(healed?.availableRooms).toBe(9);
     expect(healed?.rateMinor).toBe(450_000);
     expect(healed?.stopSell).toBe(true);

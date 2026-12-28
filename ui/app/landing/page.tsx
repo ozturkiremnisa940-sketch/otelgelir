@@ -3,11 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { PHASE2_SEED, PHASE15_DEMO_DATA } from "@/data/seed";
-import {
-  calculateRoi,
-  NINE_MODULES_SHOWCASE,
-  PACKAGE_TIERS
-} from "@/domain/pilot/pilot-rules";
+import { calculateRoi, NINE_MODULES_SHOWCASE, PACKAGE_TIERS } from "@/domain/pilot/pilot-rules";
 import type { DemoLeadRequest, PackageTierCode } from "@/domain/pilot/types";
 import { StatusBadge, useToast } from "@/ui/components/kit";
 import { AppShell } from "@/ui/components/shell/AppShell";
@@ -48,7 +44,16 @@ export default function LandingMarketingPage() {
         monthlyClosingHours: Math.max(0, closingHours),
         selectedPackage
       }),
-    [roomCount, occupancyPct, adrTl, fbRevenueTl, energyCostTl, foodWastePct, closingHours, selectedPackage]
+    [
+      roomCount,
+      occupancyPct,
+      adrTl,
+      fbRevenueTl,
+      energyCostTl,
+      foodWastePct,
+      closingHours,
+      selectedPackage
+    ]
   );
 
   const handleLeadSubmit = (e: React.FormEvent) => {
@@ -104,7 +109,9 @@ export default function LandingMarketingPage() {
               {t.landing.tabs.demoRequest}
             </a>
             <Link href="/pilot" className="ui-btn ui-btn-secondary">
-              {locale === "tr" ? "7 Dakikalık Canlı Senaryoyu Başlat →" : "Launch 7-Min Live Pitch →"}
+              {locale === "tr"
+                ? "7 Dakikalık Canlı Senaryoyu Başlat →"
+                : "Launch 7-Min Live Pitch →"}
             </Link>
           </div>
         </div>
@@ -113,15 +120,29 @@ export default function LandingMarketingPage() {
       {/* 9 Modül ve Ekran Görüntüsü Önizlemeleri */}
       <section className="ui-card" style={{ marginBottom: "1.5rem" }}>
         <h2 style={{ marginTop: 0 }}>{t.landing.tabs.overview}</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1rem" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+            gap: "1rem"
+          }}
+        >
           {NINE_MODULES_SHOWCASE.map((mod) => (
             <div
               key={mod.id}
               className="ui-card"
-              style={{ margin: 0, borderTop: `4px solid ${mod.accentHex}`, display: "flex", flexDirection: "column", justifyContent: "space-between" }}
+              style={{
+                margin: 0,
+                borderTop: `4px solid ${mod.accentHex}`,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between"
+              }}
             >
               <div>
-                <h3 style={{ margin: "0 0 0.35rem" }}>{locale === "tr" ? mod.nameTr : mod.nameEn}</h3>
+                <h3 style={{ margin: "0 0 0.35rem" }}>
+                  {locale === "tr" ? mod.nameTr : mod.nameEn}
+                </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 0.6rem" }}>
                   {locale === "tr" ? mod.summaryTr : mod.summaryEn}
                 </p>
@@ -151,7 +172,13 @@ export default function LandingMarketingPage() {
       {/* Paketler: Temel, Pro, Kurumsal */}
       <section className="ui-card" style={{ marginBottom: "1.5rem" }}>
         <h2 style={{ marginTop: 0 }}>{t.landing.tabs.packages}</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: "1rem"
+          }}
+        >
           {PACKAGE_TIERS.map((pkg) => (
             <div
               key={pkg.code}
@@ -161,20 +188,30 @@ export default function LandingMarketingPage() {
                 border: selectedPackage === pkg.code ? "2px solid #2563EB" : undefined
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div
+                style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
+              >
                 <h3 style={{ margin: 0 }}>{locale === "tr" ? pkg.nameTr : pkg.nameEn}</h3>
                 {pkg.code === "KURUMSAL" && <StatusBadge tone="info" label="ROI Max" />}
               </div>
               <p style={{ fontSize: "0.88rem", opacity: 0.85 }}>
                 {locale === "tr" ? pkg.taglineTr : pkg.taglineEn}
               </p>
-              <div className="tabular-nums" style={{ fontSize: "1.35rem", fontWeight: 700, marginBottom: "0.5rem" }}>
-                {formatMoney({ amountMinor: pkg.monthlyPricePerRoomMinor, currency: "TRY" }, locale)}{" "}
+              <div
+                className="tabular-nums"
+                style={{ fontSize: "1.35rem", fontWeight: 700, marginBottom: "0.5rem" }}
+              >
+                {formatMoney(
+                  { amountMinor: pkg.monthlyPricePerRoomMinor, currency: "TRY" },
+                  locale
+                )}{" "}
                 <span style={{ fontSize: "0.8rem", fontWeight: 400 }}>/ oda / ay</span>
               </div>
               <ul style={{ paddingLeft: "1.1rem", fontSize: "0.88rem" }}>
                 {(locale === "tr" ? pkg.highlightsTr : pkg.highlightsEn).map((h) => (
-                  <li key={h} style={{ marginBottom: "0.25rem" }}>{h}</li>
+                  <li key={h} style={{ marginBottom: "0.25rem" }}>
+                    {h}
+                  </li>
                 ))}
               </ul>
               <button
@@ -183,8 +220,12 @@ export default function LandingMarketingPage() {
                 onClick={() => setSelectedPackage(pkg.code)}
               >
                 {selectedPackage === pkg.code
-                  ? locale === "tr" ? "Seçili Paket" : "Selected"
-                  : locale === "tr" ? "ROI'da Seç" : "Select in ROI"}
+                  ? locale === "tr"
+                    ? "Seçili Paket"
+                    : "Selected"
+                  : locale === "tr"
+                    ? "ROI'da Seç"
+                    : "Select in ROI"}
               </button>
             </div>
           ))}
@@ -194,57 +235,125 @@ export default function LandingMarketingPage() {
       {/* ROI Hesaplayıcı (Varsayımlar Açıkça Yazılı) */}
       <section className="ui-card" style={{ marginBottom: "1.5rem" }}>
         <h2 style={{ marginTop: 0 }}>{t.landing.tabs.roi}</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem", marginBottom: "1rem" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: "0.75rem",
+            marginBottom: "1rem"
+          }}
+        >
           <label>
             <span>Oda Sayısı</span>
-            <input className="ui-input" type="number" min={1} value={roomCount} onChange={(e) => setRoomCount(Number(e.target.value))} />
+            <input
+              className="ui-input"
+              type="number"
+              min={1}
+              value={roomCount}
+              onChange={(e) => setRoomCount(Number(e.target.value))}
+            />
           </label>
           <label>
             <span>Doluluk (%)</span>
-            <input className="ui-input" type="number" min={0} max={100} value={occupancyPct} onChange={(e) => setOccupancyPct(Number(e.target.value))} />
+            <input
+              className="ui-input"
+              type="number"
+              min={0}
+              max={100}
+              value={occupancyPct}
+              onChange={(e) => setOccupancyPct(Number(e.target.value))}
+            />
           </label>
           <label>
             <span>ADR (TL)</span>
-            <input className="ui-input" type="number" min={100} value={adrTl} onChange={(e) => setAdrTl(Number(e.target.value))} />
+            <input
+              className="ui-input"
+              type="number"
+              min={100}
+              value={adrTl}
+              onChange={(e) => setAdrTl(Number(e.target.value))}
+            />
           </label>
           <label>
             <span>Aylık F&B Cirosu (TL)</span>
-            <input className="ui-input" type="number" min={0} value={fbRevenueTl} onChange={(e) => setFbRevenueTl(Number(e.target.value))} />
+            <input
+              className="ui-input"
+              type="number"
+              min={0}
+              value={fbRevenueTl}
+              onChange={(e) => setFbRevenueTl(Number(e.target.value))}
+            />
           </label>
           <label>
             <span>Aylık Enerji Faturası (TL)</span>
-            <input className="ui-input" type="number" min={0} value={energyCostTl} onChange={(e) => setEnergyCostTl(Number(e.target.value))} />
+            <input
+              className="ui-input"
+              type="number"
+              min={0}
+              value={energyCostTl}
+              onChange={(e) => setEnergyCostTl(Number(e.target.value))}
+            />
           </label>
           <label>
             <span>Mevcut Fire Oranı (%)</span>
-            <input className="ui-input" type="number" min={0} max={50} value={foodWastePct} onChange={(e) => setFoodWastePct(Number(e.target.value))} />
+            <input
+              className="ui-input"
+              type="number"
+              min={0}
+              max={50}
+              value={foodWastePct}
+              onChange={(e) => setFoodWastePct(Number(e.target.value))}
+            />
           </label>
           <label>
             <span>Aylık Kapanış Süresi (Saat)</span>
-            <input className="ui-input" type="number" min={0} value={closingHours} onChange={(e) => setClosingHours(Number(e.target.value))} />
+            <input
+              className="ui-input"
+              type="number"
+              min={0}
+              value={closingHours}
+              onChange={(e) => setClosingHours(Number(e.target.value))}
+            />
           </label>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "0.75rem", marginBottom: "1rem" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+            gap: "0.75rem",
+            marginBottom: "1rem"
+          }}
+        >
           <div className="ui-card" style={{ margin: 0 }}>
             <div style={{ fontSize: "0.8rem" }}>Aylık Yazılım Bedeli</div>
-            <strong className="tabular-nums">{formatMoney({ amountMinor: roi.monthlySoftwareCostMinor, currency: "TRY" }, locale)}</strong>
+            <strong className="tabular-nums">
+              {formatMoney({ amountMinor: roi.monthlySoftwareCostMinor, currency: "TRY" }, locale)}
+            </strong>
           </div>
           <div className="ui-card" style={{ margin: 0 }}>
             <div style={{ fontSize: "0.8rem" }}>Toplam Aylık Katkı</div>
-            <strong className="tabular-nums">{formatMoney({ amountMinor: roi.totalMonthlyBenefitMinor, currency: "TRY" }, locale)}</strong>
+            <strong className="tabular-nums">
+              {formatMoney({ amountMinor: roi.totalMonthlyBenefitMinor, currency: "TRY" }, locale)}
+            </strong>
           </div>
           <div className="ui-card" style={{ margin: 0 }}>
             <div style={{ fontSize: "0.8rem" }}>Net Aylık Kazanç</div>
-            <strong className="tabular-nums">{formatMoney({ amountMinor: roi.netMonthlyGainMinor, currency: "TRY" }, locale)}</strong>
+            <strong className="tabular-nums">
+              {formatMoney({ amountMinor: roi.netMonthlyGainMinor, currency: "TRY" }, locale)}
+            </strong>
           </div>
           <div className="ui-card" style={{ margin: 0 }}>
             <div style={{ fontSize: "0.8rem" }}>Geri Ödeme / ROI</div>
-            <strong className="tabular-nums">{roi.paybackDays} gün · %{roi.roiPercent}</strong>
+            <strong className="tabular-nums">
+              {roi.paybackDays} gün · %{roi.roiPercent}
+            </strong>
           </div>
         </div>
 
-        <h3>{locale === "tr" ? "Hesaplama Varsayımları (Şeffaf Model)" : "Explicit ROI Assumptions"}</h3>
+        <h3>
+          {locale === "tr" ? "Hesaplama Varsayımları (Şeffaf Model)" : "Explicit ROI Assumptions"}
+        </h3>
         <ul>
           {roi.assumptions.map((a) => (
             <li key={a.key}>
@@ -257,7 +366,10 @@ export default function LandingMarketingPage() {
       {/* Demo Talebi Formu */}
       <section id="demo-request" className="ui-card">
         <h2 style={{ marginTop: 0 }}>{t.landing.tabs.demoRequest}</h2>
-        <form onSubmit={handleLeadSubmit} style={{ display: "grid", gap: "0.75rem", maxWidth: "620px" }}>
+        <form
+          onSubmit={handleLeadSubmit}
+          style={{ display: "grid", gap: "0.75rem", maxWidth: "620px" }}
+        >
           <input
             className="ui-input"
             required
@@ -288,7 +400,9 @@ export default function LandingMarketingPage() {
           <textarea
             className="ui-input"
             rows={2}
-            placeholder={locale === "tr" ? "Öncelikli modül veya notlarınız" : "Priority modules or notes"}
+            placeholder={
+              locale === "tr" ? "Öncelikli modül veya notlarınız" : "Priority modules or notes"
+            }
             value={leadNotes}
             onChange={(e) => setLeadNotes(e.target.value)}
           />
@@ -299,11 +413,14 @@ export default function LandingMarketingPage() {
           </div>
         </form>
 
-        <h3 style={{ marginTop: "1.25rem" }}>{locale === "tr" ? "Son Demo Talepleri" : "Recent Demo Requests"}</h3>
+        <h3 style={{ marginTop: "1.25rem" }}>
+          {locale === "tr" ? "Son Demo Talepleri" : "Recent Demo Requests"}
+        </h3>
         <ul>
           {leads.map((l) => (
             <li key={l.id}>
-              <StatusBadge tone="info" label={l.status} /> <strong>{l.hotelName}</strong> ({l.roomCount} oda · {l.interestedPackage}) — {l.contactEmail}
+              <StatusBadge tone="info" label={l.status} /> <strong>{l.hotelName}</strong> (
+              {l.roomCount} oda · {l.interestedPackage}) — {l.contactEmail}
             </li>
           ))}
         </ul>

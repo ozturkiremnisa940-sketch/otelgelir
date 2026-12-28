@@ -1,5 +1,8 @@
 import { previewCsvImport } from "@/domain/admin/csv-import";
-import { clonePropertyTemplate, validatePropertyWizardConfig } from "@/domain/admin/property-wizard";
+import {
+  clonePropertyTemplate,
+  validatePropertyWizardConfig
+} from "@/domain/admin/property-wizard";
 import type { CsvImportKind, CsvImportPreview, PropertyWizardConfig } from "@/domain/admin/types";
 import { assertCan, type AuthSubject } from "@/domain/rbac/can";
 import { PERMISSIONS } from "@/domain/rbac/permissions";
@@ -33,7 +36,10 @@ export class InMemoryPropertySetupService {
     }
   }
 
-  listMultiPropertySummary(subject: AuthSubject, tenantId: UUID): readonly MultiPropertySummaryItem[] {
+  listMultiPropertySummary(
+    subject: AuthSubject,
+    tenantId: UUID
+  ): readonly MultiPropertySummaryItem[] {
     assertCan(subject, PERMISSIONS.TENANT_PROPERTY_READ, { tenantId });
 
     const items: MultiPropertySummaryItem[] = [];
@@ -85,7 +91,11 @@ export class InMemoryPropertySetupService {
       ipAddress: meta.ipAddress,
       userAgent: meta.userAgent,
       beforeState: prev
-        ? { roomTypes: prev.roomTypes.length, rooms: prev.rooms.length, departments: prev.departments.length }
+        ? {
+            roomTypes: prev.roomTypes.length,
+            rooms: prev.rooms.length,
+            departments: prev.departments.length
+          }
         : null,
       afterState: {
         roomTypes: config.roomTypes.length,
@@ -102,7 +112,12 @@ export class InMemoryPropertySetupService {
     subject: AuthSubject,
     tenantId: UUID,
     sourcePropertyId: UUID,
-    target: { propertyId: UUID; propertyCode: string; propertyName: string; includeRooms?: boolean },
+    target: {
+      propertyId: UUID;
+      propertyCode: string;
+      propertyName: string;
+      includeRooms?: boolean;
+    },
     meta: { ipAddress: string; userAgent: string },
     now = new Date()
   ): PropertyWizardConfig {
@@ -153,7 +168,9 @@ export class InMemoryPropertySetupService {
 
     const preview = previewCsvImport(kind, csvText);
     if (preview.errorCount > 0) {
-      throw new Error(`CSV içe aktarımında ${preview.errorCount} hatalı satır var; önce hataları düzeltin.`);
+      throw new Error(
+        `CSV içe aktarımında ${preview.errorCount} hatalı satır var; önce hataları düzeltin.`
+      );
     }
 
     this.auditStore.append(crypto.randomUUID(), {

@@ -231,11 +231,11 @@ describe("Faz 6 — Housekeeping, Teknik Servis, Kayıp Eşya ve Gece Denetimi",
       meta
     );
     expect(rerun.run.status).toBe("COMPLETED");
-    expect(
-      folioGateway.getFolioBalance(tenantId, propertyId, stayRes.id).chargesMinor
-    ).toBe(expectedNightlyMinor);
-    expect(nightAuditService.listPostings(managerUser, tenantId, propertyId, "2026-12-27").length).toBe(
-      2
+    expect(folioGateway.getFolioBalance(tenantId, propertyId, stayRes.id).chargesMinor).toBe(
+      expectedNightlyMinor
     );
+    expect(
+      nightAuditService.listPostings(managerUser, tenantId, propertyId, "2026-12-27").length
+    ).toBe(2);
   });
 });

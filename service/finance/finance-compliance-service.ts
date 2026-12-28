@@ -223,7 +223,11 @@ export class InMemoryFinanceComplianceService {
     assertCan(subject, PERMISSIONS.FINANCE_EINVOICE_SEND, { propertyId: input.propertyId });
 
     const existing = this.einvoices.get(input.eInvoiceId);
-    if (!existing || existing.tenantId !== input.tenantId || existing.propertyId !== input.propertyId) {
+    if (
+      !existing ||
+      existing.tenantId !== input.tenantId ||
+      existing.propertyId !== input.propertyId
+    ) {
       throw new Error("e-Fatura / e-Arşiv belgesi bulunamadı");
     }
 

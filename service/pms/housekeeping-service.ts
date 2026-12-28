@@ -309,9 +309,7 @@ export class InMemoryHousekeepingService {
     });
 
     const list = this.tasksByTenant.get(params.tenantId) ?? [];
-    const idx = list.findIndex(
-      (t) => t.id === params.taskId && t.propertyId === params.propertyId
-    );
+    const idx = list.findIndex((t) => t.id === params.taskId && t.propertyId === params.propertyId);
     if (idx === -1) {
       throw new Error("Housekeeping görevi bulunamadı.");
     }
@@ -480,10 +478,7 @@ export class InMemoryHousekeepingService {
     };
     list[idx] = updated;
 
-    if (
-      current.blocksRoomAsOoo &&
-      (nextStatus === "RESOLVED" || nextStatus === "CLOSED")
-    ) {
+    if (current.blocksRoomAsOoo && (nextStatus === "RESOLVED" || nextStatus === "CLOSED")) {
       this.inventoryService.updateRoomStatusInternal(
         tenantId,
         propertyId,
@@ -616,7 +611,8 @@ export class InMemoryHousekeepingService {
     const updated: LostAndFoundItem = {
       ...current,
       status: nextStatus,
-      claimedByGuestName: nextStatus === "CLAIMED" ? claimedByGuestName : current.claimedByGuestName,
+      claimedByGuestName:
+        nextStatus === "CLAIMED" ? claimedByGuestName : current.claimedByGuestName,
       claimedAt: nextStatus === "CLAIMED" ? now : current.claimedAt,
       version: current.version + 1
     };

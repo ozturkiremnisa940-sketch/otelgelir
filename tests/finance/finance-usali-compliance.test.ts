@@ -60,17 +60,72 @@ function setupFinance() {
   );
 
   const accountSeeds = [
-    { code: "102", name: "Bankalar", accountType: "ASSET" as const, normalBalance: "DEBIT" as const },
-    { code: "120", name: "Alıcılar", accountType: "ASSET" as const, normalBalance: "DEBIT" as const },
-    { code: "150", name: "Stoklar", accountType: "ASSET" as const, normalBalance: "DEBIT" as const },
-    { code: "191", name: "İndirilecek KDV", accountType: "ASSET" as const, normalBalance: "DEBIT" as const },
-    { code: "320", name: "Satıcılar", accountType: "LIABILITY" as const, normalBalance: "CREDIT" as const },
-    { code: "391", name: "Hesaplanan KDV", accountType: "LIABILITY" as const, normalBalance: "CREDIT" as const },
-    { code: "392", name: "Konaklama Vergisi", accountType: "LIABILITY" as const, normalBalance: "CREDIT" as const },
-    { code: "600", name: "Oda Gelirleri", accountType: "REVENUE" as const, normalBalance: "CREDIT" as const },
-    { code: "601", name: "F&B Gelirleri", accountType: "REVENUE" as const, normalBalance: "CREDIT" as const },
-    { code: "740", name: "F&B Giderleri", accountType: "EXPENSE" as const, normalBalance: "DEBIT" as const },
-    { code: "770", name: "Genel Yönetim", accountType: "EXPENSE" as const, normalBalance: "DEBIT" as const }
+    {
+      code: "102",
+      name: "Bankalar",
+      accountType: "ASSET" as const,
+      normalBalance: "DEBIT" as const
+    },
+    {
+      code: "120",
+      name: "Alıcılar",
+      accountType: "ASSET" as const,
+      normalBalance: "DEBIT" as const
+    },
+    {
+      code: "150",
+      name: "Stoklar",
+      accountType: "ASSET" as const,
+      normalBalance: "DEBIT" as const
+    },
+    {
+      code: "191",
+      name: "İndirilecek KDV",
+      accountType: "ASSET" as const,
+      normalBalance: "DEBIT" as const
+    },
+    {
+      code: "320",
+      name: "Satıcılar",
+      accountType: "LIABILITY" as const,
+      normalBalance: "CREDIT" as const
+    },
+    {
+      code: "391",
+      name: "Hesaplanan KDV",
+      accountType: "LIABILITY" as const,
+      normalBalance: "CREDIT" as const
+    },
+    {
+      code: "392",
+      name: "Konaklama Vergisi",
+      accountType: "LIABILITY" as const,
+      normalBalance: "CREDIT" as const
+    },
+    {
+      code: "600",
+      name: "Oda Gelirleri",
+      accountType: "REVENUE" as const,
+      normalBalance: "CREDIT" as const
+    },
+    {
+      code: "601",
+      name: "F&B Gelirleri",
+      accountType: "REVENUE" as const,
+      normalBalance: "CREDIT" as const
+    },
+    {
+      code: "740",
+      name: "F&B Giderleri",
+      accountType: "EXPENSE" as const,
+      normalBalance: "DEBIT" as const
+    },
+    {
+      code: "770",
+      name: "Genel Yönetim",
+      accountType: "EXPENSE" as const,
+      normalBalance: "DEBIT" as const
+    }
   ];
 
   for (const acc of accountSeeds) {
@@ -159,8 +214,20 @@ describe("Faz 9: Finans, USALI ve Türkiye Mevzuat Uyumu", () => {
         sourceType: "MANUAL",
         sourceId: "a0000000-0000-4000-8000-000000000099",
         lines: [
-          { accountCode: "102", debitMinor: 50_000, creditMinor: 0, currency: "TRY", description: "Borç" },
-          { accountCode: "600", debitMinor: 0, creditMinor: 40_000, currency: "TRY", description: "Alacak" }
+          {
+            accountCode: "102",
+            debitMinor: 50_000,
+            creditMinor: 0,
+            currency: "TRY",
+            description: "Borç"
+          },
+          {
+            accountCode: "600",
+            debitMinor: 0,
+            creditMinor: 40_000,
+            currency: "TRY",
+            description: "Alacak"
+          }
         ],
         idempotencyKey: "unbalanced-1"
       })
@@ -337,11 +404,42 @@ describe("Faz 9: Finans, USALI ve Türkiye Mevzuat Uyumu", () => {
       sourceType: "MANUAL",
       sourceId: "a0000000-0000-4000-8000-000000000010",
       lines: [
-        { accountCode: "102", debitMinor: 600_000, creditMinor: 0, currency: "TRY", description: "Banka" },
-        { accountCode: "600", costCenterId: ccRooms.id, debitMinor: 0, creditMinor: 600_000, currency: "TRY", description: "Oda Geliri" },
-        { accountCode: "740", debitMinor: 100_000, creditMinor: 0, currency: "TRY", description: "F&B Gider" },
-        { accountCode: "770", debitMinor: 150_000, creditMinor: 0, currency: "TRY", description: "Admin Gider" },
-        { accountCode: "102", debitMinor: 0, creditMinor: 250_000, currency: "TRY", description: "Banka Çıkış" }
+        {
+          accountCode: "102",
+          debitMinor: 600_000,
+          creditMinor: 0,
+          currency: "TRY",
+          description: "Banka"
+        },
+        {
+          accountCode: "600",
+          costCenterId: ccRooms.id,
+          debitMinor: 0,
+          creditMinor: 600_000,
+          currency: "TRY",
+          description: "Oda Geliri"
+        },
+        {
+          accountCode: "740",
+          debitMinor: 100_000,
+          creditMinor: 0,
+          currency: "TRY",
+          description: "F&B Gider"
+        },
+        {
+          accountCode: "770",
+          debitMinor: 150_000,
+          creditMinor: 0,
+          currency: "TRY",
+          description: "Admin Gider"
+        },
+        {
+          accountCode: "102",
+          debitMinor: 0,
+          creditMinor: 250_000,
+          currency: "TRY",
+          description: "Banka Çıkış"
+        }
       ],
       idempotencyKey: "usali-je-1"
     });
@@ -425,7 +523,12 @@ describe("Faz 9: Finans, USALI ve Türkiye Mevzuat Uyumu", () => {
     });
     expect(retry.status).toBe("SENT");
 
-    const accepted = await compliance.refreshEInvoiceStatus(accountantSubject, tenantA, propA1, doc.id);
+    const accepted = await compliance.refreshEInvoiceStatus(
+      accountantSubject,
+      tenantA,
+      propA1,
+      doc.id
+    );
     expect(accepted.status).toBe("ACCEPTED");
 
     // e-Defter paketi
@@ -482,24 +585,14 @@ describe("Faz 9: Finans, USALI ve Türkiye Mevzuat Uyumu", () => {
   it("yetki ve kiracı/tesis izolasyonu: yetkisiz rol veya farklı tesis finans işlemi yapamaz", async () => {
     const { ledger } = setupFinance();
 
-    expect(() =>
-      ledger.listAccounts(frontDeskSubject, tenantA, propA1)
-    ).toThrow();
+    expect(() => ledger.listAccounts(frontDeskSubject, tenantA, propA1)).toThrow();
 
     expect(() =>
-      ledger.listAccounts(
-        { ...accountantSubject, activePropertyId: propA2 },
-        tenantA,
-        propA1
-      )
+      ledger.listAccounts({ ...accountantSubject, activePropertyId: propA2 }, tenantA, propA1)
     ).toThrow("kapsamı uyuşmazlığı");
 
     expect(() =>
-      ledger.listAccounts(
-        { ...accountantSubject, tenantId: tenantB },
-        tenantA,
-        propA1
-      )
+      ledger.listAccounts({ ...accountantSubject, tenantId: tenantB }, tenantA, propA1)
     ).toThrow("kapsamı uyuşmazlığı");
   });
 });
